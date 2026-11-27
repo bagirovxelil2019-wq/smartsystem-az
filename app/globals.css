@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-white text-ink-800 antialiased;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+::selection {
+  @apply bg-brand-600 text-white;
+}
+
+/* Fokus görünüşü — klaviatura ilə naviqasiya üçün (əlçatanlıq) */
+:focus-visible {
+  @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-card hover:bg-brand-700 hover:shadow-lift active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply btn border border-brand-200 bg-white text-brand-800 hover:border-brand-400 hover:bg-brand-50;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  .btn-white {
+    @apply btn bg-white text-brand-800 shadow-card hover:bg-brand-50;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-200/70 bg-white p-6 shadow-card transition-all duration-300;
+  }
+  .card-hover {
+    @apply card hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700;
+  }
+
+  .h1 {
+    @apply text-4xl font-bold leading-[1.1] tracking-tight text-ink-950 sm:text-5xl lg:text-6xl;
+  }
+  .h2 {
+    @apply text-3xl font-bold leading-tight tracking-tight text-ink-950 sm:text-4xl;
+  }
+  .h3 {
+    @apply text-xl font-semibold leading-snug tracking-tight text-ink-950 sm:text-2xl;
+  }
+  .lead {
+    @apply text-base leading-relaxed text-ink-600 sm:text-lg;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition-all hover:gap-2.5 hover:text-brand-800;
+  }
+
+  .prose-az {
+    @apply max-w-none text-[17px] leading-[1.75] text-ink-700;
+  }
+  .prose-az h2 {
+    @apply mb-3 mt-10 text-2xl font-bold tracking-tight text-ink-950;
+  }
+  .prose-az h3 {
+    @apply mb-2 mt-7 text-lg font-semibold text-ink-950;
+  }
+  .prose-az p {
+    @apply mb-4;
+  }
+  .prose-az ul {
+    @apply mb-5 space-y-2;
+  }
+  .prose-az strong {
+    @apply font-semibold text-ink-900;
+  }
+}
+
+/* Hareket azaldılması seçimi aktiv olan istifadəçilər üçün */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
