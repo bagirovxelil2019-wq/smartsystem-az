@@ -216,6 +216,14 @@ function layout(ctx, t, W, H, sizeOverride) {
     out.lines.push({ words: items, width: lw, index: li });
   });
   out.charCount = charIdx; out.wordCount = wordIdx;
+  // ən uzun sözün indeksi (vurğu üçün)
+  let best = -1, bestLen = 0;
+  for (const ln of out.lines) for (const w of ln.words) {
+    if (w.isSpace) continue;
+    const len = w.text.replace(/[^\p{L}\p{N}]/gu, '').length;
+    if (len > bestLen) { bestLen = len; best = w.i; }
+  }
+  out.__longest = best;
   return out;
 }
 
@@ -469,6 +477,18 @@ export function renderText(canvas, t, { localT = 0, dur = 3, W, H }) {
         roundRect(ctx, ox + w.x - size * 0.08, lineY - size * 0.78, w.w + size * 0.16, size * 1.02, size * 0.12);
         ctx.fill(); ctx.restore();
       }
+
+      // vurğulanan sözlər (accent rəngi)
+      let accentColor = null;
+      if (t.accent?.color && !hiColor) {
+        const sel = t.accent.words;
+        if (Array.isArray(sel)) { if (sel.includes(w.i)) accentColor = t.accent.color; }
+        else if (sel === 'numbers') { if (/\d/.test(w.text)) accentColor = t.accent.color; }
+        else if (sel === 'longest') { if (w.i === L.__longest) accentColor = t.accent.color; }
+        else if (sel === 'last') { if (w.i === L.wordCount - 1) accentColor = t.accent.color; }
+        else if (sel === 'first') { if (w.i === 0) accentColor = t.accent.color; }
+      }
+      if (accentColor) hiColor = accentColor;
 
       const unit = TEXT_ANIMS[anim]?.unit || 'all';
       if (unit === 'char') {

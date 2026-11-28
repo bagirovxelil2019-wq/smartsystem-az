@@ -1,17 +1,9 @@
-# Montaj Studio v3
+# Montaj AI
 
-Brauzerdə işləyən video montaj proqramı (CapCut tipli). Server tələb etmir — bütün emal
-istifadəçinin cihazında, WebGL2 + WebCodecs ilə aparılır.
+Mətndən video: mövzunu yazırsan — ssenari, mətn animasiyaları, keçidlər və rəng işi
+avtomatik qurulur, MP4 çıxır. Hər şey brauzerdə işləyir, server tələb etmir.
 
-- 80 effekt, 81 keçid, 86 motion preseti, 29 mətn animasiyası
-- Çoxlaylı timeline, keyframe animasiya (21 easing), maska, blend rejimləri
-- AI Rejissor: mətndən ssenari + avtomatik montaj (oflayn və ya öz API açarınla)
-- Avto montaj: səssizlik kəsimi, ritm (BPM) sinxronu, şablonlar
-- MP4 (H.264, kadr-dəqiq), GIF və PNG ixracı
-
-## İşə salmaq
-Statik fayllardır, build lazım deyil. İstənilən statik hostinqə qoyulur.
-
-```
-npx serve .
-```
+- 32 vizual üslub, 80 effekt, 81 keçid, 86 hərəkət preseti, 29 mətn animasiyası
+- Kompozisiya sistemi: böyük tipoqrafiya, vurğu zolaqları, nömrələr, kartlar, brend sətri
+- Öz videolarını at — montaja qoşulur; musiqi atsan ritmə oturur
+- `studio.html` — peşəkar rejim: timeline, keyframe, maska, effekt zənciri

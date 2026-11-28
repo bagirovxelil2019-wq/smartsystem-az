@@ -3,137 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Montaj Studio v3 — brauzerdə video montaj</title>
-<meta name="theme-color" content="#0b0d12">
-<meta name="description" content="CapCut tipli brauzer montaj proqramı: çoxlaylı timeline, 60+ effekt, 50+ keçid, keyframe animasiya, mətn animasiyaları, MP4 ixrac.">
-<link rel="stylesheet" href="css/app.css">
+<title>Montaj AI — mətni videoya çevir</title>
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="Mətn yaz — AI ssenarini qurur, videonu canlandırır, MP4 verir. 32 vizual üslub, 80 effekt, brauzerdə işləyir.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/gen.css">
 </head>
 <body>
-<div id="app">
 
-  <div class="topbar">
-    <div class="logo"><b>◆</b><span class="t">Montaj Studio</span><span class="v">v3</span></div>
-    <input id="projName" type="text" value="Yeni layihə" style="width:130px" title="Layihənin adı">
-    <select id="aspect" style="width:150px" title="Kadr formatı"></select>
-    <span class="sep"></span>
-    <button class="btn icon" id="undo" title="Geri (Ctrl+Z)">↶</button>
-    <button class="btn icon" id="redo" title="İrəli (Ctrl+Shift+Z)">↷</button>
-    <span class="spacer"></span>
-    <button class="btn sm" id="saveProj" title="Layihəni fayla yaz">💾</button>
-    <button class="btn sm" id="loadProj" title="Layihə faylını aç">📂</button>
-    <button class="btn sm" id="shotBtn" title="Kadrı şəkil kimi yaz">📷</button>
-    <button class="btn pri" id="exportBtn">İxrac ▾</button>
-  </div>
+<header class="top">
+  <div class="brand"><span class="mark">◆</span> Montaj <b>AI</b></div>
+  <div class="grow"></div>
+  <a class="ghost" href="studio.html" title="Timeline, keyframe, effekt zənciri">Peşəkar rejim ↗</a>
+</header>
 
-  <div class="mid">
-    <!-- ================= SOL PANEL ================= -->
-    <div class="panel" id="left">
-      <div class="tabs" id="leftTabs">
-        <button class="tab on" data-p="media">🎬 Media</button>
-        <button class="tab" data-p="text">🅣 Mətn</button>
-        <button class="tab" data-p="fx">✨ Effekt</button>
-        <button class="tab" data-p="trans">⇄ Keçid</button>
-        <button class="tab" data-p="motion">🏃 Motion</button>
-        <button class="tab" data-p="look">🎨 Görünüş</button>
-        <button class="tab" data-p="shape">◆ Forma</button>
-        <button class="tab" data-p="auto">⚡ Avto</button>
-        <button class="tab" data-p="ai">🤖 AI</button>
-      </div>
-      <div class="pane hide" id="pane-ai"></div>
-      <div class="pane" id="pane-media"></div>
-      <div class="pane hide" id="pane-text"></div>
-      <div class="pane hide" id="pane-fx"></div>
-      <div class="pane hide" id="pane-trans"></div>
-      <div class="pane hide" id="pane-motion"></div>
-      <div class="pane hide" id="pane-look"></div>
-      <div class="pane hide" id="pane-shape"></div>
-      <div class="pane hide" id="pane-auto"></div>
-    </div>
+<main id="main">
+  <!-- ============ 1. YAZMA ============ -->
+  <section class="hero" id="hero">
+    <h1>Yaz. <span class="g">Canlandır.</span></h1>
+    <p class="sub">Mövzunu yaz — ssenari, mətn animasiyaları, keçidlər və rəng işi avtomatik qurulur. Videonu MP4 kimi yüklə.</p>
 
-    <!-- ================= MƏRKƏZ ================= -->
-    <div id="center">
-      <div class="stage" id="stage">
-        <div id="canvasWrap">
-          <canvas id="view" width="1080" height="1920"></canvas>
-          <div class="guides" id="guides">
-            <i class="safe"></i><i class="title"></i><i class="cross-v"></i><i class="cross-h"></i>
-          </div>
-        </div>
-      </div>
-      <div class="playbar">
-        <button class="btn icon" id="playBtn" title="Oynat (Space)">▶</button>
-        <button class="btn icon" id="prevFrame" title="Əvvəlki kadr (←)">◀|</button>
-        <button class="btn icon" id="nextFrame" title="Növbəti kadr (→)">|▶</button>
-        <span class="t mono" id="timeLbl">00:00.00 / 00:00.00</span>
-        <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0">
-        <button class="btn sm" id="guideBtn" title="Təhlükəsiz sahə">⊞</button>
-        <span class="badge" id="fpsBadge">—</span>
+    <div class="promptbox">
+      <textarea id="prompt" rows="3" placeholder="Məs: Mr.Fix Aqualastic su izolyasiyası, ustalara satış, 10 il zəmanət, pulsuz ölçü"></textarea>
+      <div class="prow">
+        <button class="go" id="go">✨ Videonu yarat</button>
+        <button class="chip" id="dropBtn" title="Video/şəkil əlavə et">＋ Öz videon</button>
+        <button class="chip" id="musicBtn" title="Musiqi əlavə et">♪ Musiqi</button>
+        <span class="hintline" id="mediaInfo"></span>
       </div>
     </div>
 
-    <!-- ================= SAĞ PANEL ================= -->
-    <div class="panel" id="right">
-      <div class="tabs" id="rightTabs">
-        <button class="tab on" data-i="transform">⤢ Forma</button>
-        <button class="tab" data-i="fx">✨ Effekt</button>
-        <button class="tab" data-i="anim">🏃 Anim</button>
-        <button class="tab" data-i="mask">◐ Maska</button>
-        <button class="tab" data-i="speed">⏱ Sürət</button>
-        <button class="tab" data-i="audio">🔊 Səs</button>
-        <button class="tab" data-i="text">🅣 Mətn</button>
+    <div class="opts" id="opts">
+      <div class="opt">
+        <label>Format</label>
+        <div class="seg" id="segAspect"></div>
       </div>
-      <div class="pane" id="insp"></div>
+      <div class="opt">
+        <label>Uzunluq</label>
+        <div class="seg" id="segLen"></div>
+      </div>
+      <div class="opt">
+        <label>Məqsəd</label>
+        <select id="selGoal"></select>
+      </div>
+      <div class="opt">
+        <label>Dil</label>
+        <select id="selLang"></select>
+      </div>
+      <div class="opt wide">
+        <label>Vacib məqamlar <i>(hər sətirdə biri — ekranda belə görünür)</i></label>
+        <textarea id="bullets" rows="2" placeholder="10 il zəmanət&#10;1 saata quraşdırma&#10;Pulsuz ölçü"></textarea>
+      </div>
     </div>
-  </div>
 
-  <!-- ================= TIMELINE ================= -->
-  <div id="tl"></div>
-
-  <div id="mobTabs">
-    <button data-m="left" class="on"><b>🎬</b>Kitabxana</button>
-    <button data-m="center"><b>▶</b>Önizləmə</button>
-    <button data-m="right"><b>⚙</b>Tənzimlə</button>
-  </div>
-</div>
-
-<!-- ================= MODALLAR ================= -->
-<div class="modal hide" id="exportModal">
-  <div class="mbox">
-    <h3>Videonu ixrac et</h3>
-    <div class="row"><label>Keyfiyyət</label><select id="exQuality"></select></div>
-    <div class="row"><label>FPS</label><select id="exFps">
-      <option value="24">24</option><option value="25">25</option>
-      <option value="30" selected>30</option><option value="50">50</option><option value="60">60</option>
-    </select></div>
-    <div class="row"><label>Ölçü</label><select id="exScale">
-      <option value="1">Tam (layihə ölçüsü)</option>
-      <option value="0.6667">2/3</option><option value="0.5">Yarım</option>
-    </select></div>
-    <div class="row"><label>Səs</label><label class="chk"><input type="checkbox" id="exAudio" checked> Daxil et</label></div>
-    <div class="hint" id="exInfo"></div>
-    <div class="bar"><i id="exBar"></i></div>
-    <div class="hint mono" id="exStatus">Hazır</div>
-    <div class="ft">
-      <button class="btn" id="exCancel">Bağla</button>
-      <button class="btn" id="exGif">GIF</button>
-      <button class="btn pri" id="exStart">Başla</button>
+    <div class="styles-head">
+      <h2>Üslub seç <span class="count" id="styleCount"></span></h2>
+      <input type="text" id="styleSearch" placeholder="Üslub axtar (neon, lüks, inşaat…)">
     </div>
-  </div>
-</div>
+    <div class="styles" id="styles"></div>
+  </section>
 
-<div class="modal hide" id="infoModal">
-  <div class="mbox">
-    <h3 id="infoTitle">Məlumat</h3>
-    <div id="infoBody" class="hint"></div>
-    <div class="ft"><button class="btn pri" id="infoOk">Bağla</button></div>
-  </div>
-</div>
+  <!-- ============ 2. NƏTİCƏ ============ -->
+  <section class="result hide" id="result">
+    <div class="stage">
+      <div class="player" id="player">
+        <canvas id="view" width="1080" height="1920"></canvas>
+        <div class="ovl" id="ovl"><div class="spin"></div><span id="ovlText">Hazırlanır…</span></div>
+      </div>
+      <div class="pctl">
+        <button id="play">▶</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0">
+        <span class="t mono" id="time">0.0 / 0.0</span>
+      </div>
+      <div class="pacts">
+        <button class="go sm" id="dl">⬇ MP4 yüklə</button>
+        <button class="chip" id="variant">🎲 Başqa variant</button>
+        <button class="chip" id="restyle">🎨 Üslubu dəyiş</button>
+        <button class="chip" id="openStudio">Timeline-da aç ↗</button>
+        <button class="chip" id="shot">📷 Kadr</button>
+      </div>
+      <div class="prog hide" id="prog"><i></i><span></span></div>
+    </div>
 
+    <aside class="scenes">
+      <div class="shead">
+        <h3>Səhnələr</h3>
+        <button class="chip sm" id="back">← Yenidən yaz</button>
+      </div>
+      <div id="sceneList"></div>
+      <div class="shead" style="margin-top:14px">
+        <h3>Üslub</h3>
+      </div>
+      <div class="styles mini" id="stylesMini"></div>
+    </aside>
+  </section>
+</main>
+
+<input type="file" id="filePick" multiple accept="video/*,image/*" style="display:none">
+<input type="file" id="musicPick" accept="audio/*" style="display:none">
 <div id="toasts"></div>
-<input type="file" id="filePick" multiple accept="video/*,image/*,audio/*" style="display:none">
-<input type="file" id="projPick" accept=".montaj,.json" style="display:none">
-<script type="module" src="js/main.js"></script>
+<div class="dropzone" id="dropzone"><div>Buraxın — videolar montaja əlavə olunacaq</div></div>
+
+<script type="module" src="js/gen.js"></script>
 </body>
 </html>

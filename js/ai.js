@@ -195,12 +195,12 @@ function parsePrompt(prompt) {
 /* ========================================== OFLAYN SSENARİ GENERATORU */
 export function generateScript({
   prompt = '', seconds = 30, goal = 'sell', tone = 'energetic', lang = 'az',
-  platform = 'tiktok', sceneCount = 0, bullets = '',
+  platform = 'tiktok', sceneCount = 0, bullets = '', variant = 0,
 } = {}) {
   const T = TONES[tone] || TONES.energetic;
   const lib = L[lang] || L.az;
   const P = parsePrompt(prompt);
-  const seed = (prompt || 'x').length + seconds + goal.length;
+  const seed = (prompt || 'x').length + seconds + goal.length + variant * 7;
   const topic = P.short;
   const sub = (s) => s.replace(/\{T\}/g, topic).replace(/\{B\}/g, P.brand || topic);
 
@@ -344,10 +344,10 @@ const PALETTES = [
 export function buildEdit(project, media, script, opts = {}) {
   const {
     useMedia = true, captions = true, beats = null, paletteIndex = 0,
-    addShapes = true, mediaIds = null,
+    addShapes = true, mediaIds = null, style = null,
   } = opts;
-  const T = TONES[script.tone] || TONES.energetic;
-  const pal = PALETTES[paletteIndex % PALETTES.length];
+  const T = style ? { ...(TONES[script.tone] || TONES.energetic), ...style } : (TONES[script.tone] || TONES.energetic);
+  const pal = style?.palette || PALETTES[paletteIndex % PALETTES.length];
 
   // trekləri təmizlə (səs trekindən başqa)
   for (const tr of project.tracks) {
@@ -362,7 +362,7 @@ export function buildEdit(project, media, script, opts = {}) {
     .filter(m => m && (m.type === 'video' || m.type === 'image'));
   const hasMedia = useMedia && pool.length > 0;
 
-  let t = 0;
+  let t = 0, numIdx = 1;
   script.scenes.forEach((sc, i) => {
     const dur = Math.max(0.6, sc.dur);
     // ---- fon qatı
@@ -388,20 +388,30 @@ export function buildEdit(project, media, script, opts = {}) {
       const bg = newClip({
         type: 'shape', name: 'fon ' + sc.role, start: t, dur, fit: 'stretch',
         shape: {
-          kind: 'gradientBg', from: pal[0], to: pal[1], angle: 120 + i * 25,
-          grain: 0.1, x: 0, y: 0, size: 1, opacity: 1,
+          kind: 'gradientBg', from: i % 2 ? pal[1] : pal[0], to: i % 2 ? pal[0] : pal[1],
+          angle: 120 + i * 25, grain: T.grain ?? 0.1, x: 0, y: 0, size: 1, opacity: 1,
         },
         animLoop: { id: 'kenBurnsIn', amount: 0.5, speed: 1 },
+        fx: (T.bgFx || []).map(f => ({ id: f.id, amount: f.amount ?? 1, on: true, params: { ...f.params } })),
       });
       if (i > 0) bg.transIn = { id: T.trans[i % T.trans.length], dur: Math.min(0.45, dur * 0.5), amount: 1, params: {} };
       vt.clips.push(bg);
+      if (T.texture) {
+        ot.clips.push(newClip({
+          type: 'shape', name: 'tekstura', start: t, dur, fit: 'stretch',
+          shape: {
+            kind: T.texture, color: pal[2], size: T.textureSize ?? 0.06,
+            strokeW: 0.0015, opacity: T.textureOpacity ?? 0.12,
+          },
+        }));
+      }
       if (addShapes) {
         ot.clips.push(newClip({
           type: 'shape', name: 'aksent', start: t, dur, fit: 'stretch',
           shape: {
             kind: ['ring', 'burst', 'blob', 'waveLine', 'chevron'][i % 5],
-            x: i % 2 ? 0.3 : -0.3, y: 0.34 - (i % 3) * 0.1, size: 0.5,
-            color: pal[2], strokeColor: pal[2], strokeW: 0.009, filled: i % 5 === 2, animate: true, opacity: 0.35,
+            x: i % 2 ? 0.26 : -0.26, y: -0.28 - (i % 3) * 0.05, size: 0.62,
+            color: pal[2], strokeColor: pal[2], strokeW: 0.008, filled: i % 5 === 2, animate: true, opacity: 0.5,
             points: 10,
           },
           animIn: { id: 'popIn', dur: 0.4, amount: 1 },
@@ -410,16 +420,77 @@ export function buildEdit(project, media, script, opts = {}) {
       }
     }
 
+    // ---- kompozisiya (layout) elementləri
+    const LO = layoutFor(sc.role, i, T);
+    const accent = pal[2];
+    if (LO.bar && sc.onScreen) {
+      ot.clips.push(newClip({
+        type: 'shape', name: 'zolaq', start: t + 0.08, dur: Math.max(0.4, dur - 0.1), fit: 'stretch',
+        shape: {
+          kind: 'rect', x: LO.barX ?? (LO.align === 'left' ? -0.26 : 0), y: LO.barY ?? (LO.y - 0.075),
+          size: LO.barSize ?? 0.1, ratio: LO.barRatio ?? 4.2, color: accent, filled: true,
+          radius: 0.12, opacity: 0.95,
+        },
+        animIn: { id: 'unfoldIn', dur: 0.35, amount: 1 },
+      }));
+    }
+    if (LO.card) {
+      ot.clips.push(newClip({
+        type: 'shape', name: 'kart', start: t + 0.04, dur: Math.max(0.4, dur - 0.08), fit: 'stretch',
+        shape: {
+          kind: 'rect', x: 0, y: LO.y, size: LO.cardSize ?? 0.62, ratio: LO.cardRatio ?? 1.5,
+          color: T.cardColor || pal[0], filled: true, radius: 0.07, opacity: LO.cardOpacity ?? 0.82,
+        },
+        animIn: { id: 'popIn', dur: 0.35, amount: 1 },
+      }));
+      ot.clips.push(newClip({
+        type: 'shape', name: 'kart kənar', start: t + 0.04, dur: Math.max(0.4, dur - 0.08), fit: 'stretch',
+        shape: {
+          kind: 'rect', x: 0, y: LO.y, size: LO.cardSize ?? 0.62, ratio: LO.cardRatio ?? 1.5,
+          color: accent, strokeColor: accent, strokeW: 0.004, filled: false, radius: 0.07, opacity: 0.6,
+        },
+        animIn: { id: 'popIn', dur: 0.4, amount: 1 },
+      }));
+    }
+    if (LO.num) {
+      const nt = newText();
+      nt.content = String(numIdx++).padStart(2, '0');
+      nt.font = T.font || '"Arial Black", Arial, sans-serif';
+      nt.weight = 900; nt.size = 0.085; nt.color = accent;
+      nt.stroke = { w: 0, color: '#000' };
+      nt.shadow = { x: 0, y: 0, blur: 0, color: '#000', op: 0 };
+      nt.align = 'left'; nt.x = LO.numX ?? -0.3; nt.y = (LO.y ?? 0) + (LO.numDy ?? 0.11);
+      nt.anim = 'charPop'; nt.animDur = 0.4; nt.uppercase = false;
+      tt.clips.push(newClip({
+        type: 'text', name: 'nömrə', start: t + 0.06, dur: Math.max(0.4, dur - 0.1), text: nt, fit: 'stretch',
+      }));
+    }
+
     // ---- mətn qatı
     if (sc.onScreen) {
       const txt = newText();
-      (TEXT_STYLES[sc.style] || TEXT_STYLES.tiktok).apply(txt);
+      const styleName = T.textStyle && sc.role !== 'hook' && sc.role !== 'cta' ? T.textStyle : sc.style;
+      (TEXT_STYLES[styleName] || TEXT_STYLES.tiktok).apply(txt);
+      if (T.textColor) txt.color = T.textColor;
+      if (T.strokeColor != null) txt.stroke = { w: T.strokeW ?? txt.stroke?.w ?? 0, color: T.strokeColor };
+      if (T.font) txt.font = T.font;
+      if (T.uppercase != null) txt.uppercase = T.uppercase;
+      if (sc.role === 'cta' && T.ctaColor) { txt.bg = { on: true, color: T.ctaColor, op: 1, pad: 0.026, radius: 0.5 }; txt.color = T.ctaTextColor || '#111111'; txt.stroke = { w: 0, color: '#000' }; }
+      if (T.highlightColor) txt.highlight = { on: txt.highlight?.on ?? false, color: T.highlightColor, mode: 'word' };
       txt.content = sc.onScreen;
-      txt.anim = sc.anim || 'charPop';
+      txt.anim = (T.textAnimOverride && sc.role !== 'hook') ? T.textAnimOverride : (sc.anim || 'charPop');
       txt.animDur = Math.min(0.75, dur * 0.45);
       txt.animOut = 'fade'; txt.animOutDur = 0.25;
-      txt.y = sc.role === 'hook' ? 0.12 : sc.role === 'cta' ? -0.02 : -0.26;
-      if (sc.role === 'cta') { txt.size = Math.max(txt.size, 0.055); }
+      // kompozisiya
+      txt.size = LO.size;
+      txt.align = LO.align;
+      txt.x = LO.x ?? 0;
+      txt.y = LO.y ?? 0;
+      txt.maxWidth = LO.maxWidth ?? 0.84;
+      txt.lineHeight = LO.lineHeight ?? 1.08;
+      if (txt.size > 0.06 && (txt.letterSpacing || 0) > 0.02) txt.letterSpacing = 0.02;
+      if (LO.accentWords && accent) txt.accent = { color: accent, words: LO.accentWords };
+      if (sc.role === 'cta' && !T.ctaColor) { txt.bg = { on: true, color: accent, op: 1, pad: 0.026, radius: 0.5 }; txt.color = pal[0]; txt.stroke = { w: 0, color: '#000' }; }
       tt.clips.push(newClip({
         type: 'text', name: sc.onScreen.slice(0, 16), start: t + Math.min(0.12, dur * 0.1),
         dur: Math.max(0.5, dur - 0.12), text: txt, fit: 'stretch',
@@ -428,6 +499,27 @@ export function buildEdit(project, media, script, opts = {}) {
     }
     t += dur;
   });
+
+  // brend sətri (kadrın yuxarısında, bütün video boyu)
+  const brandName = (script.brand || script.topic || '').trim();
+  if (addShapes && brandName && t > 3) {
+    const bt = newText();
+    bt.content = brandName;
+    bt.font = T.font || 'system-ui, sans-serif';
+    bt.weight = 700; bt.size = 0.021; bt.color = T.textColor || '#ffffff';
+    bt.letterSpacing = 0.16; bt.uppercase = true;
+    bt.stroke = { w: 0, color: '#000' };
+    bt.shadow = { x: 0, y: 0.002, blur: 0.01, color: '#000000', op: 0.45 };
+    bt.align = 'center'; bt.x = 0; bt.y = 0.44; bt.anim = 'fade'; bt.animDur = 0.6;
+    tt.clips.push(newClip({
+      type: 'text', name: 'brend', start: 0, dur: t, text: bt, fit: 'stretch', opacity: 0.75,
+    }));
+    ot.clips.push(newClip({
+      type: 'shape', name: 'brend xətt', start: 0, dur: t, fit: 'stretch',
+      shape: { kind: 'line', x: 0, y: 0.415, size: 0.12, color: pal[2], strokeW: 0.0035, opacity: 0.8, animate: false },
+      animIn: { id: 'unfoldIn', dur: 0.5, amount: 1 },
+    }));
+  }
 
   // proqres zolağı
   if (addShapes && t > 3) {
@@ -453,6 +545,47 @@ export function buildEdit(project, media, script, opts = {}) {
 
   for (const tr of project.tracks) sortClips(tr);
   return { duration: t, scenes: script.scenes.length, withMedia: hasMedia };
+}
+
+/* ------------------------------------------------ KOMPOZİSİYA (layout) */
+// Hər səhnə rolu üçün kadr quruluşu: mətnin ölçüsü, yeri, vurğu elementləri
+function layoutFor(role, i, T) {
+  const C = T.center === true;      // üslub mərkəzə düzülməyi tələb edirsə
+  const L = {
+    hook: {
+      size: 0.1, align: C ? 'center' : 'left', x: C ? 0 : -0.04, y: 0.17,
+      maxWidth: 0.86, lineHeight: 1.02, accentWords: 'longest',
+      bar: true, barY: -0.015, barX: C ? 0 : -0.26, barSize: 0.019, barRatio: 13,
+    },
+    problem: {
+      size: 0.072, align: C ? 'center' : 'left', x: C ? 0 : -0.02, y: -0.02,
+      maxWidth: 0.8, num: !C, numX: -0.32, numDy: 0.13, accentWords: 'numbers',
+    },
+    solution: {
+      size: 0.078, align: 'center', x: 0, y: 0, maxWidth: 0.74,
+      card: true, cardSize: 0.52, cardRatio: 1.55, accentWords: 'longest',
+    },
+    benefit: {
+      size: 0.072, align: C ? 'center' : 'left', x: C ? 0 : -0.02, y: -0.02,
+      maxWidth: 0.8, num: !C, numX: -0.32, numDy: 0.13, accentWords: 'numbers',
+    },
+    fact: { size: 0.075, align: 'center', y: 0, maxWidth: 0.8, accentWords: 'numbers' },
+    offer: { size: 0.085, align: 'center', y: 0.02, maxWidth: 0.8, bar: true, barY: -0.085, barSize: 0.018, barRatio: 10, accentWords: 'numbers' },
+    step: {
+      size: 0.07, align: C ? 'center' : 'left', x: C ? 0 : -0.02, y: -0.02,
+      maxWidth: 0.78, num: true, numX: C ? 0 : -0.32, numDy: 0.13,
+    },
+    proof: { size: 0.115, align: 'center', y: 0.04, maxWidth: 0.82, lineHeight: 1, accentWords: 'numbers' },
+    result: { size: 0.1, align: 'center', y: 0.03, maxWidth: 0.82, accentWords: 'numbers' },
+    peak: { size: 0.105, align: 'center', y: 0.02, maxWidth: 0.84, accentWords: 'longest' },
+    who: { size: 0.095, align: 'center', y: 0.05, maxWidth: 0.8, bar: true, barY: -0.05, barSize: 0.017, barRatio: 9 },
+    what: { size: 0.075, align: 'center', y: 0, maxWidth: 0.76, card: true, cardSize: 0.5, cardRatio: 1.6 },
+    urgency: { size: 0.082, align: 'center', y: 0, maxWidth: 0.8, accentWords: 'last' },
+    cta: { size: 0.058, align: 'center', y: -0.02, maxWidth: 0.74 },
+  }[role] || { size: 0.075, align: 'center', y: 0, maxWidth: 0.8, accentWords: 'longest' };
+  // kiçik variasiya ki, hər səhnə eyni görünməsin
+  if (!L.card && !L.bar && i % 2 === 1 && L.align === 'left') L.y = (L.y ?? 0) - 0.06;
+  return { ...L, ...(T.layoutOverrides?.[role] || {}) };
 }
 
 /* -------------------------------------- səsləndirmə mətni (kopyalamaq üçün) */

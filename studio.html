@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Montaj Studio — peşəkar rejim</title>
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="CapCut tipli brauzer montaj proqramı: çoxlaylı timeline, 60+ effekt, 50+ keçid, keyframe animasiya, mətn animasiyaları, MP4 ixrac.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <a class="logo" href="index.html" style="text-decoration:none;color:inherit" title="Generatora qayıt"><b>◆</b><span class="t">Montaj Studio</span><span class="v">peşəkar</span></a>
+    <input id="projName" type="text" value="Yeni layihə" style="width:130px" title="Layihənin adı">
+    <select id="aspect" style="width:150px" title="Kadr formatı"></select>
+    <span class="sep"></span>
+    <button class="btn icon" id="undo" title="Geri (Ctrl+Z)">↶</button>
+    <button class="btn icon" id="redo" title="İrəli (Ctrl+Shift+Z)">↷</button>
+    <span class="spacer"></span>
+    <button class="btn sm" id="saveProj" title="Layihəni fayla yaz">💾</button>
+    <button class="btn sm" id="loadProj" title="Layihə faylını aç">📂</button>
+    <button class="btn sm" id="shotBtn" title="Kadrı şəkil kimi yaz">📷</button>
+    <button class="btn pri" id="exportBtn">İxrac ▾</button>
+  </div>
+
+  <div class="mid">
+    <!-- ================= SOL PANEL ================= -->
+    <div class="panel" id="left">
+      <div class="tabs" id="leftTabs">
+        <button class="tab on" data-p="media">🎬 Media</button>
+        <button class="tab" data-p="text">🅣 Mətn</button>
+        <button class="tab" data-p="fx">✨ Effekt</button>
+        <button class="tab" data-p="trans">⇄ Keçid</button>
+        <button class="tab" data-p="motion">🏃 Motion</button>
+        <button class="tab" data-p="look">🎨 Görünüş</button>
+        <button class="tab" data-p="shape">◆ Forma</button>
+        <button class="tab" data-p="auto">⚡ Avto</button>
+        <button class="tab" data-p="ai">🤖 AI</button>
+      </div>
+      <div class="pane hide" id="pane-ai"></div>
+      <div class="pane" id="pane-media"></div>
+      <div class="pane hide" id="pane-text"></div>
+      <div class="pane hide" id="pane-fx"></div>
+      <div class="pane hide" id="pane-trans"></div>
+      <div class="pane hide" id="pane-motion"></div>
+      <div class="pane hide" id="pane-look"></div>
+      <div class="pane hide" id="pane-shape"></div>
+      <div class="pane hide" id="pane-auto"></div>
+    </div>
+
+    <!-- ================= MƏRKƏZ ================= -->
+    <div id="center">
+      <div class="stage" id="stage">
+        <div id="canvasWrap">
+          <canvas id="view" width="1080" height="1920"></canvas>
+          <div class="guides" id="guides">
+            <i class="safe"></i><i class="title"></i><i class="cross-v"></i><i class="cross-h"></i>
+          </div>
+        </div>
+      </div>
+      <div class="playbar">
+        <button class="btn icon" id="playBtn" title="Oynat (Space)">▶</button>
+        <button class="btn icon" id="prevFrame" title="Əvvəlki kadr (←)">◀|</button>
+        <button class="btn icon" id="nextFrame" title="Növbəti kadr (→)">|▶</button>
+        <span class="t mono" id="timeLbl">00:00.00 / 00:00.00</span>
+        <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0">
+        <button class="btn sm" id="guideBtn" title="Təhlükəsiz sahə">⊞</button>
+        <span class="badge" id="fpsBadge">—</span>
+      </div>
+    </div>
+
+    <!-- ================= SAĞ PANEL ================= -->
+    <div class="panel" id="right">
+      <div class="tabs" id="rightTabs">
+        <button class="tab on" data-i="transform">⤢ Forma</button>
+        <button class="tab" data-i="fx">✨ Effekt</button>
+        <button class="tab" data-i="anim">🏃 Anim</button>
+        <button class="tab" data-i="mask">◐ Maska</button>
+        <button class="tab" data-i="speed">⏱ Sürət</button>
+        <button class="tab" data-i="audio">🔊 Səs</button>
+        <button class="tab" data-i="text">🅣 Mətn</button>
+      </div>
+      <div class="pane" id="insp"></div>
+    </div>
+  </div>
+
+  <!-- ================= TIMELINE ================= -->
+  <div id="tl"></div>
+
+  <div id="mobTabs">
+    <button data-m="left" class="on"><b>🎬</b>Kitabxana</button>
+    <button data-m="center"><b>▶</b>Önizləmə</button>
+    <button data-m="right"><b>⚙</b>Tənzimlə</button>
+  </div>
+</div>
+
+<!-- ================= MODALLAR ================= -->
+<div class="modal hide" id="exportModal">
+  <div class="mbox">
+    <h3>Videonu ixrac et</h3>
+    <div class="row"><label>Keyfiyyət</label><select id="exQuality"></select></div>
+    <div class="row"><label>FPS</label><select id="exFps">
+      <option value="24">24</option><option value="25">25</option>
+      <option value="30" selected>30</option><option value="50">50</option><option value="60">60</option>
+    </select></div>
+    <div class="row"><label>Ölçü</label><select id="exScale">
+      <option value="1">Tam (layihə ölçüsü)</option>
+      <option value="0.6667">2/3</option><option value="0.5">Yarım</option>
+    </select></div>
+    <div class="row"><label>Səs</label><label class="chk"><input type="checkbox" id="exAudio" checked> Daxil et</label></div>
+    <div class="hint" id="exInfo"></div>
+    <div class="bar"><i id="exBar"></i></div>
+    <div class="hint mono" id="exStatus">Hazır</div>
+    <div class="ft">
+      <button class="btn" id="exCancel">Bağla</button>
+      <button class="btn" id="exGif">GIF</button>
+      <button class="btn pri" id="exStart">Başla</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hide" id="infoModal">
+  <div class="mbox">
+    <h3 id="infoTitle">Məlumat</h3>
+    <div id="infoBody" class="hint"></div>
+    <div class="ft"><button class="btn pri" id="infoOk">Bağla</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<input type="file" id="filePick" multiple accept="video/*,image/*,audio/*" style="display:none">
+<input type="file" id="projPick" accept=".montaj,.json" style="display:none">
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
