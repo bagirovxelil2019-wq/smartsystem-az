@@ -51,6 +51,14 @@
         <label>Dil</label>
         <select id="selLang"></select>
       </div>
+      <div class="opt">
+        <label>AI görüntü <i id="imgNote"></i></label>
+        <select id="selImg"></select>
+      </div>
+      <div class="opt hide" id="keyWrap">
+        <label>API açarı <i>(yalnız bu brauzerdə saxlanılır)</i></label>
+        <input type="password" id="imgKey" placeholder="sk-… / AIza… / fal_…">
+      </div>
       <div class="opt wide">
         <label>Vacib məqamlar <i>(hər sətirdə biri — ekranda belə görünür)</i></label>
         <textarea id="bullets" rows="2" placeholder="10 il zəmanət&#10;1 saata quraşdırma&#10;Pulsuz ölçü"></textarea>
@@ -79,6 +87,7 @@
       <div class="pacts">
         <button class="go sm" id="dl">⬇ MP4 yüklə</button>
         <button class="chip" id="variant">🎲 Başqa variant</button>
+        <button class="chip" id="aiimg">🖼 AI şəkilləri yenilə</button>
         <button class="chip" id="restyle">🎨 Üslubu dəyiş</button>
         <button class="chip" id="openStudio">Timeline-da aç ↗</button>
         <button class="chip" id="shot">📷 Kadr</button>

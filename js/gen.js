@@ -5,6 +5,7 @@ import { Engine } from './engine.js';
 import { generateScript, buildEdit, GOALS } from './ai.js';
 import { STYLES, styleList } from './styles.js';
 import { exportVideo, exportFrame } from './export.js';
+import { IMG_PROVIDERS, generateSceneImages, generateImage, imagePrompt } from './aiimg.js';
 
 const $ = s => document.querySelector(s);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
@@ -16,6 +17,7 @@ const S = {
   goal: 'sell', lang: 'az', variant: 0,
   script: null, project: null, media: new MediaStore(), engine: null,
   playing: false, time: 0, t0: 0, from: 0, audio: [], beats: null, busy: false,
+  imgProvider: 'free', imgKey: '', sceneMedia: [], imgPrompts: [],
 };
 window.S = S;
 
@@ -61,6 +63,19 @@ function init() {
   sln.value = S.lang;
   sln.onchange = () => { S.lang = sln.value; if (S.script) generate(true); };
 
+  // AI görüntü
+  const si = $('#selImg');
+  Object.entries(IMG_PROVIDERS).forEach(([id, v]) => { const o = el('option', '', v.label); o.value = id; si.appendChild(o); });
+  si.value = S.imgProvider;
+  const syncImgUI = () => {
+    const p = IMG_PROVIDERS[S.imgProvider];
+    $('#keyWrap').classList.toggle('hide', !p?.key);
+    $('#imgNote').textContent = p?.note ? '· ' + p.note : '';
+  };
+  si.onchange = () => { S.imgProvider = si.value; syncImgUI(); persist(); };
+  $('#imgKey').oninput = e => { S.imgKey = e.target.value.trim(); persist(); };
+  syncImgUI();
+
   renderStyles();
   $('#styleCount').textContent = `· ${styleList().length} üslub`;
   $('#styleSearch').oninput = () => renderStyles($('#styleSearch').value.toLowerCase());
@@ -89,6 +104,7 @@ function init() {
     save(b, 'kadr.png'); toast('Kadr yazıldı', 'ok');
   };
   $('#variant').onclick = () => { S.variant++; generate(true); };
+  $('#aiimg').onclick = () => makeImages();
   $('#restyle').onclick = () => { $('#hero').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#styles').scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); };
   $('#back').onclick = () => { pause(); $('#result').classList.add('hide'); $('#hero').classList.remove('hide'); };
   $('#openStudio').onclick = openStudio;
@@ -116,11 +132,20 @@ function init() {
   // yadda qalan seçimlər
   try {
     const saved = JSON.parse(localStorage.getItem('montajai') || '{}');
+    if (saved.imgProvider && IMG_PROVIDERS[saved.imgProvider]) { S.imgProvider = saved.imgProvider; si.value = saved.imgProvider; }
+    if (saved.imgKey) { S.imgKey = saved.imgKey; $('#imgKey').value = saved.imgKey; }
+    syncImgUI();
     if (saved.styleId && STYLES[saved.styleId]) { S.styleId = saved.styleId; renderStyles(); }
     if (saved.aspect) { S.aspect = saved.aspect; [...sa.children].forEach(x => x.classList.toggle('on', x.textContent === S.aspect)); }
   } catch (e) { }
 }
-const persist = () => { try { localStorage.setItem('montajai', JSON.stringify({ styleId: S.styleId, aspect: S.aspect })); } catch (e) { } };
+const persist = () => {
+  try {
+    localStorage.setItem('montajai', JSON.stringify({
+      styleId: S.styleId, aspect: S.aspect, imgProvider: S.imgProvider, imgKey: S.imgKey,
+    }));
+  } catch (e) { }
+};
 
 /* ================================================== ÜSLUB QALEREYASI */
 function styleCard(st, mini) {
@@ -185,7 +210,7 @@ function updMediaInfo() {
 }
 
 /* ================================================== GENERASİYA */
-function generate(keepScroll) {
+async function generate(keepScroll) {
   const pr = $('#prompt').value.trim();
   S.prompt = pr;
   if (!pr) { toast('Əvvəlcə mövzunu yaz', 'err'); $('#prompt').focus(); return; }
@@ -193,10 +218,74 @@ function generate(keepScroll) {
     prompt: pr, bullets: S.bullets, seconds: S.seconds, goal: S.goal,
     tone: 'energetic', lang: S.lang, platform: 'tiktok', variant: S.variant,
   });
+  S.sceneMedia = [];
   rebuild();
   $('#hero').classList.add('hide');
   $('#result').classList.remove('hide');
   if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (S.imgProvider !== 'none') await makeImages();
+}
+
+/* ---- AI şəkilləri ---- */
+async function makeImages() {
+  if (!S.script || S.imgProvider === 'none') return;
+  const prov = IMG_PROVIDERS[S.imgProvider];
+  if (prov?.key && !S.imgKey) { toast('Bu provayder üçün API açarı lazımdır', 'err'); return; }
+  pause();
+  busy(`AI şəkillər çəkilir… 0/${S.script.scenes.length}`);
+  const P = S.project;
+  const w = P.w >= P.h ? 1024 : 768, h = P.w >= P.h ? 576 : 1344;
+  let okCount = 0;
+  try {
+    const res = await generateSceneImages({
+      script: S.script, styleId: S.styleId, topic: S.prompt,
+      provider: S.imgProvider, key: S.imgKey, w, h,
+      extra: S.bullets.split('\n')[0] || '',
+      onProgress: p => busy(`AI şəkillər çəkilir… ${p.done}/${p.total}`),
+    });
+    S.imgPrompts = res.map(r => r.prompt);
+    for (const r of res) {
+      if (!r.blob) continue;
+      const f = new File([r.blob], `ai_${r.index + 1}.png`, { type: r.blob.type || 'image/png' });
+      const m = await S.media.add(f);
+      if (!m.error) { S.sceneMedia[r.index] = m.id; okCount++; }
+    }
+    const failed = res.filter(r => !r.blob);
+    if (failed.length) {
+      const why = failed[0].error || '';
+      toast(okCount
+        ? `${okCount} şəkil hazır, ${failed.length} alınmadı`
+        : `AI şəkil alınmadı: ${why.slice(0, 70)}`, okCount ? '' : 'err');
+      if (!okCount && S.imgProvider === 'free') {
+        toast('Pulsuz servis açar istəyə bilər — "AI görüntü"də başqa provayder seç', 'err');
+      }
+    } else toast(`${okCount} AI şəkil hazır`, 'ok');
+  } catch (e) {
+    toast('AI şəkil xətası: ' + (e.message || e), 'err');
+  }
+  unbusy();
+  if (okCount) { rebuild(); }
+}
+
+async function regenScene(i) {
+  if (S.imgProvider === 'none') return toast('AI görüntü söndürülüb', 'err');
+  const sc = S.script.scenes[i];
+  busy(`${i + 1}-ci səhnənin şəkli çəkilir…`);
+  try {
+    const P = S.project;
+    const w = P.w >= P.h ? 1024 : 768, h = P.w >= P.h ? 576 : 1344;
+    const blob = await generateImage({
+      provider: S.imgProvider, key: S.imgKey,
+      prompt: imagePrompt(sc, S.styleId, S.prompt, S.bullets.split('\n')[0] || ''),
+      w, h, seed: Math.floor(Math.random() * 1e6),
+    });
+    const f = new File([blob], `ai_${i + 1}_${Date.now()}.png`, { type: blob.type || 'image/png' });
+    const m = await S.media.add(f);
+    if (m.error) throw new Error(m.error);
+    S.sceneMedia[i] = m.id;
+    unbusy(); rebuild();
+    toast('Şəkil yeniləndi', 'ok');
+  } catch (e) { unbusy(); toast('Alınmadı: ' + (e.message || e), 'err'); }
 }
 
 function rebuild() {
@@ -218,9 +307,13 @@ function rebuild() {
     });
   }
 
+  const userMedia = S.media.list().filter(m =>
+    (m.type === 'video' || m.type === 'image') && !S.sceneMedia.includes(m.id));
   buildEdit(S.project, S.media, S.script, {
     style: st,
-    useMedia: S.media.list().some(m => m.type === 'video' || m.type === 'image'),
+    useMedia: userMedia.length > 0,
+    mediaIds: userMedia.length ? userMedia.map(m => m.id) : null,
+    sceneMedia: S.sceneMedia,
     beats: S.beats,
     paletteIndex: 0,
   });
@@ -242,14 +335,21 @@ function renderSceneList() {
     const nar = el('textarea', 'nar'); nar.rows = 2; nar.value = sc.narration; nar.placeholder = 'səsləndirmə mətni';
     nar.oninput = () => { sc.narration = nar.value; };
     box.appendChild(nar);
+    const rowb = el('div');
+    rowb.style.cssText = 'display:flex;gap:6px;margin-top:6px;flex-wrap:wrap';
     const jump = el('button', 'chip sm', '▶ bu səhnə');
-    jump.style.marginTop = '6px';
     jump.onclick = () => {
       let t = 0;
       for (let k = 0; k < i; k++) t += S.script.scenes[k].dur;
       seek(t + 0.05); play();
     };
-    box.appendChild(jump);
+    rowb.appendChild(jump);
+    if (S.imgProvider !== 'none') {
+      const rg = el('button', 'chip sm', S.sceneMedia[i] ? '🔄 şəkli dəyiş' : '🖼 şəkil çək');
+      rg.onclick = () => regenScene(i);
+      rowb.appendChild(rg);
+    }
+    box.appendChild(rowb);
     host.appendChild(box);
   });
 }

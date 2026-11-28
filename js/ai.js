@@ -366,8 +366,10 @@ export function buildEdit(project, media, script, opts = {}) {
   script.scenes.forEach((sc, i) => {
     const dur = Math.max(0.6, sc.dur);
     // ---- fon qatı
-    if (hasMedia) {
-      const m = pool[i % pool.length];
+    const aiM = opts.sceneMedia?.[i] ? media.get(opts.sceneMedia[i]) : null;
+    const bgM = aiM || (hasMedia ? pool[i % pool.length] : null);
+    if (bgM) {
+      const m = bgM;
       const srcDur = m.duration || 5;
       const seg = Math.max(0, Math.min(srcDur - dur, (Math.floor(i / pool.length) * dur * 1.7) % Math.max(0.1, srcDur - dur || 0.1)));
       const c = newClip({
@@ -376,8 +378,18 @@ export function buildEdit(project, media, script, opts = {}) {
         srcDur, fit: 'cover',
         fx: T.fx.map(f => ({ id: f.id, amount: 1, on: true, params: { ...f.params } })),
         animIn: { id: T.animIn[i % T.animIn.length], dur: Math.min(0.5, dur * 0.35), amount: 1 },
-        animLoop: T.loop ? { id: T.loop, amount: 0.9, speed: 1 } : null,
+        animLoop: aiM
+          ? { id: ['kenBurnsIn', 'panRight', 'kenBurnsOut', 'panLeft', 'diagZoom', 'parallax'][i % 6], amount: 1, speed: 1 }
+          : (T.loop ? { id: T.loop, amount: 0.9, speed: 1 } : null),
       });
+      if (aiM) {
+        // AI şəkli üzərində mətn oxunsun deyə yumşaq qaraltma
+        c.fx = [
+          ...c.fx,
+          { id: 'vignette', amount: 0.75, on: true, params: { size: 0.72, soft: 0.6, round: 0.55 } },
+          { id: 'grade', amount: 1, on: true, params: { exposure: -0.12, contrast: 0.08, saturation: 0.05, temp: 0, tint: 0, highlights: 0, shadows: -0.08, vibrance: 0.1 } },
+        ];
+      }
       if (i > 0) {
         const trId = T.trans[i % T.trans.length];
         c.transIn = { id: trId, dur: Math.min(0.45, dur * 0.5), amount: 1, params: {} };
