@@ -151,22 +151,20 @@ const L = {
 const pick = (arr, seed) => arr[Math.floor(Math.abs(Math.sin(seed * 9301 + 49297) * 233280) % arr.length)];
 
 // Ekran mətni qısa olmalıdır: siyahıdan uzunluğa görə ən uyğununu seç
-const pickShort = (arr, seed, sub, maxLen = 34) => {
+// xam şablonu qaytarır (beyin şablon üzərindən öyrənsin deyə)
+const pickShortRaw = (arr, seed, sub, maxLen = 34) => {
   const n = arr.length;
   const start = Math.floor(Math.abs(Math.sin(seed * 9301 + 49297) * 233280) % n);
-  let best = sub(arr[start]);
-  // 1) mövzunu saxlayan və kadra sığan variant
+  let best = arr[start];
   for (let i = 0; i < n; i++) {
     const raw = arr[(start + i) % n];
     if (!raw.includes('{T}')) continue;
-    const cand = sub(raw);
-    if (cand.length <= maxLen) return cand;
-    if (cand.length < best.length) best = cand;
+    if (sub(raw).length <= maxLen) return raw;
+    if (sub(raw).length < sub(best).length) best = raw;
   }
-  // 2) sığan hər hansı variant
   for (let i = 0; i < n; i++) {
-    const cand = sub(arr[(start + i) % n]);
-    if (cand.length <= maxLen) return cand;
+    const raw = arr[(start + i) % n];
+    if (sub(raw).length <= maxLen) return raw;
   }
   return best;
 };
@@ -195,7 +193,7 @@ function parsePrompt(prompt) {
 /* ========================================== OFLAYN SSENARİ GENERATORU */
 export function generateScript({
   prompt = '', seconds = 30, goal = 'sell', tone = 'energetic', lang = 'az',
-  platform = 'tiktok', sceneCount = 0, bullets = '', variant = 0,
+  platform = 'tiktok', sceneCount = 0, bullets = '', variant = 0, hookTemplate = null,
 } = {}) {
   const T = TONES[tone] || TONES.energetic;
   const lib = L[lang] || L.az;
@@ -222,7 +220,7 @@ export function generateScript({
   const weights = { hook: 1.15, problem: 1, solution: 1.2, benefit: 0.9, proof: 1, step: 1.1, fact: 0.95, peak: 1.1, result: 1.05, who: 1, what: 1.1, offer: 1.15, urgency: 0.9, cta: 1.1 };
   const totalW = roles.reduce((a, r) => a + (weights[r] || 1), 0);
 
-  let bi = 0, si = 0;
+  let bi = 0, si = 0, usedHook = null;
   const used = new Set();
   const uniq = (arr, sd) => {
     for (let k = 0; k < arr.length; k++) {
@@ -235,10 +233,15 @@ export function generateScript({
     const dur = +(seconds * (weights[role] || 1) / totalW).toFixed(2);
     let onScreen = '', narration = '';
     switch (role) {
-      case 'hook':
-        onScreen = pickShort(lib.hook[goal] || lib.hook.viral, seed + i, sub, 32);
-        narration = sub(pick(lib.hook[goal] || lib.hook.viral, seed + i));
+      case 'hook': {
+        const pool = lib.hook[goal] || lib.hook.viral;
+        const raw = (hookTemplate && typeof hookTemplate === 'string')
+          ? hookTemplate : pickShortRaw(pool, seed + i, sub, 32);
+        usedHook = raw;
+        onScreen = sub(raw);
+        narration = sub(pick(pool, seed + i));
         break;
+      }
       case 'problem':
         onScreen = userBullets[bi] || uniq(lib.problem, seed + i);
         narration = `${pick(lib.problem, seed + i)} ${topic}`;
@@ -284,11 +287,17 @@ export function generateScript({
 
   return {
     title: P.title || 'Video',
-    topic, brand: P.brand, goal, tone, lang, platform,
+    topic, brand: P.brand, goal, tone, lang, platform, hookTemplate: usedHook,
     seconds: +scenes.reduce((a, s) => a + s.dur, 0).toFixed(2),
     scenes,
     source: 'oflayn',
   };
+}
+
+// Beyin üçün: verilən dil və məqsəd üzrə hook şablonları
+export function hookTemplates(lang = 'az', goal = 'sell') {
+  const lib = L[lang] || L.az;
+  return [...(lib.hook[goal] || lib.hook.viral)];
 }
 
 /* ============================================== LLM (öz açarınla, ixtiyari) */
@@ -491,8 +500,10 @@ export function buildEdit(project, media, script, opts = {}) {
       if (T.highlightColor) txt.highlight = { on: txt.highlight?.on ?? false, color: T.highlightColor, mode: 'word' };
       txt.content = sc.onScreen;
       txt.anim = (T.textAnimOverride && sc.role !== 'hook') ? T.textAnimOverride : (sc.anim || 'charPop');
-      txt.animDur = Math.min(0.75, dur * 0.45);
-      txt.animOut = 'fade'; txt.animOutDur = 0.25;
+      txt.animDur = Math.min(0.55, dur * 0.35);
+      // uzun mətndə hərf gecikməsini azalt ki, sətir ~0.45 san-ə tam oxunsun
+      txt.animStagger = Math.min(0.035, 0.45 / Math.max(6, String(sc.onScreen).length));
+      txt.animOut = 'fade'; txt.animOutDur = 0.22;
       // kompozisiya
       txt.size = LO.size;
       txt.align = LO.align;
@@ -504,8 +515,8 @@ export function buildEdit(project, media, script, opts = {}) {
       if (LO.accentWords && accent) txt.accent = { color: accent, words: LO.accentWords };
       if (sc.role === 'cta' && !T.ctaColor) { txt.bg = { on: true, color: accent, op: 1, pad: 0.026, radius: 0.5 }; txt.color = pal[0]; txt.stroke = { w: 0, color: '#000' }; }
       tt.clips.push(newClip({
-        type: 'text', name: sc.onScreen.slice(0, 16), start: t + Math.min(0.12, dur * 0.1),
-        dur: Math.max(0.5, dur - 0.12), text: txt, fit: 'stretch',
+        type: 'text', name: sc.onScreen.slice(0, 16), start: t + Math.min(0.04, dur * 0.04),
+        dur: Math.max(0.5, dur - 0.05), text: txt, fit: 'stretch',
         animIn: sc.role === 'cta' ? { id: 'popIn', dur: 0.35, amount: 1 } : null,
       }));
     }

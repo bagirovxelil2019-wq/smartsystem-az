@@ -2,6 +2,7 @@
 // Provayderlər: pulsuz (açarsız) · OpenAI · Gemini · Fal — açar yalnız brauzerdə saxlanılır.
 
 export const IMG_PROVIDERS = {
+  server: { label: 'Bizim server (öz GPU)', key: false, note: 'Açar lazım deyil — serverdə saxlanılır' },
   free: { label: 'Pulsuz (açar lazım deyil)', key: false, note: 'Açıq Flux modeli — gözləmə 4-10 san' },
   openai: { label: 'OpenAI (gpt-image-1)', key: true, note: 'Ən keyfiyyətli, ödənişli' },
   gemini: { label: 'Google Gemini', key: true, note: 'Sürətli, ucuz' },
@@ -63,6 +64,17 @@ export function imagePrompt(scene, styleId, topic, extra = '') {
 
 /* ---------------------------------------------- generasiya */
 export async function generateImage({ provider = 'free', key = '', prompt, w = 768, h = 1344, seed = 0, signal }) {
+  if (provider === 'server') {
+    const r = await fetch('/api/image', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt, w, h, seed }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.hint ? j.error + ' — ' + j.hint : (j.error || 'server xətası ' + r.status));
+    if (!j.image) throw new Error('server şəkil qaytarmadı');
+    return b64ToBlob(j.image, j.mime || 'image/png');
+  }
   if (provider === 'free') {
     const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`
       + `?width=${w}&height=${h}&model=flux&nologo=true&enhance=true&seed=${seed || Math.floor(Math.random() * 1e6)}`;

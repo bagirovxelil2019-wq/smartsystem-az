@@ -2,7 +2,8 @@
 import { ASPECTS, newProject, projectDuration } from './store.js';
 import { MediaStore, audioCtx, detectBeats } from './media.js';
 import { Engine } from './engine.js';
-import { generateScript, buildEdit, GOALS } from './ai.js';
+import { generateScript, buildEdit, GOALS, hookTemplates } from './ai.js';
+import { Brain, MUTATION_LABELS } from './brain.js';
 import { STYLES, styleList } from './styles.js';
 import { exportVideo, exportFrame } from './export.js';
 import { IMG_PROVIDERS, generateSceneImages, generateImage, imagePrompt } from './aiimg.js';
@@ -18,6 +19,7 @@ const S = {
   script: null, project: null, media: new MediaStore(), engine: null,
   playing: false, time: 0, t0: 0, from: 0, audio: [], beats: null, busy: false,
   imgProvider: 'free', imgKey: '', sceneMedia: [], imgPrompts: [],
+  brain: new Brain(), auto: true, manualStyle: null, lastDims: {}, rewarded: false,
 };
 window.S = S;
 
@@ -103,8 +105,20 @@ function init() {
     const b = await exportFrame(S.engine, S.time);
     save(b, 'kadr.png'); toast('Kadr yazıldı', 'ok');
   };
-  $('#variant').onclick = () => { S.variant++; generate(true); };
+  $('#variant').onclick = () => { S.brain.reward(S.lastDims, 'variant'); S.variant++; generate(true); };
   $('#aiimg').onclick = () => makeImages();
+  $('#autoBrain').onclick = () => {
+    S.auto = !S.auto;
+    $('#autoBrain').classList.toggle('on', S.auto);
+    toast(S.auto ? 'Beyin özü seçəcək' : 'Seçim sənin əlindədir');
+  };
+  $('#like').onclick = () => { S.brain.reward(S.lastDims, 'like'); S.rewarded = true; renderBrain(); toast('Yadda saxladı 👍', 'ok'); };
+  $('#dislike').onclick = () => { S.brain.reward(S.lastDims, 'dislike'); renderBrain(); toast('Bir daha belə seçməyəcək 👎'); };
+  $('#brainReset').onclick = () => {
+    if (!confirm('Beyin öyrəndiyi hər şeyi silsin?')) return;
+    S.brain.reset(); renderBrain(); toast('Beyin sıfırlandı');
+  };
+  renderBrain();
   $('#restyle').onclick = () => { $('#hero').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#styles').scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); };
   $('#back').onclick = () => { pause(); $('#result').classList.add('hide'); $('#hero').classList.remove('hide'); };
   $('#openStudio').onclick = openStudio;
@@ -160,7 +174,8 @@ function styleCard(st, mini) {
     ${mini ? '' : `<div class="md">${esc(st.mood)}</div>`}
     <div class="lab" style="color:${c}">${esc(st.label)}</div>`;
   card.onclick = () => {
-    S.styleId = st.id; persist();
+    if (S.script && S.styleId !== st.id) S.brain.reward({ style: S.styleId }, 'restyle');
+    S.styleId = st.id; S.manualStyle = st.id; persist();
     renderStyles($('#styleSearch').value.toLowerCase());
     if (S.script) rebuild(); else toast(st.label + ' seçildi');
   };
@@ -214,10 +229,25 @@ async function generate(keepScroll) {
   const pr = $('#prompt').value.trim();
   S.prompt = pr;
   if (!pr) { toast('Əvvəlcə mövzunu yaz', 'err'); $('#prompt').focus(); return; }
+  // ---- beyin seçimi
+  if (S.auto) {
+    const ids = styleList().map(x => x.id);
+    S.styleId = S.brain.pick('style', ids, { force: S.manualStyle }) || S.styleId;
+  }
+  const hookPool = [...hookTemplates(S.lang, S.goal), ...S.brain.hookCandidates(6)];
+  hookPool.forEach(h => S.brain.addHook(h));
+  const hook = S.auto ? S.brain.pick('hook', hookPool) : null;
+
   S.script = generateScript({
     prompt: pr, bullets: S.bullets, seconds: S.seconds, goal: S.goal,
     tone: 'energetic', lang: S.lang, platform: 'tiktok', variant: S.variant,
+    hookTemplate: hook,
   });
+  S.lastDims = { style: S.styleId, goal: S.goal, len: String(S.seconds), hook: S.script.hookTemplate };
+  S.brain.noteGeneration(S.lastDims);
+  S.rewarded = false;
+  renderStyles($('#styleSearch')?.value?.toLowerCase() || '');
+  renderBrain();
   S.sceneMedia = [];
   rebuild();
   $('#hero').classList.add('hide');
@@ -283,6 +313,7 @@ async function regenScene(i) {
     const m = await S.media.add(f);
     if (m.error) throw new Error(m.error);
     S.sceneMedia[i] = m.id;
+    S.brain.reward(S.lastDims, 'regenScene');
     unbusy(); rebuild();
     toast('Şəkil yeniləndi', 'ok');
   } catch (e) { unbusy(); toast('Alınmadı: ' + (e.message || e), 'err'); }
@@ -330,7 +361,7 @@ function renderSceneList() {
     box.appendChild(el('div', 'sh', `<span class="role">${esc(sc.role)}</span><span class="dur">${(+sc.dur).toFixed(1)}s</span>`));
     const inp = el('input'); inp.type = 'text'; inp.value = sc.onScreen;
     let tmr;
-    inp.oninput = () => { sc.onScreen = inp.value; clearTimeout(tmr); tmr = setTimeout(rebuild, 450); };
+    inp.oninput = () => { sc.onScreen = inp.value; clearTimeout(tmr); tmr = setTimeout(() => { S.brain.reward(S.lastDims, 'editText'); rebuild(); }, 450); };
     box.appendChild(inp);
     const nar = el('textarea', 'nar'); nar.rows = 2; nar.value = sc.narration; nar.placeholder = 'səsləndirmə mətni';
     nar.oninput = () => { sc.narration = nar.value; };
@@ -379,7 +410,10 @@ async function draw(sync) {
 function loop(ts) {
   if (S.playing) {
     S.time = S.from + (audioCtx().currentTime - S.t0);
-    if (S.time >= dur()) { S.time = 0; S.from = 0; S.t0 = audioCtx().currentTime; startAudio(0); }
+    if (S.time >= dur()) {
+      if (!S.rewarded) { S.brain.reward(S.lastDims, 'watched'); S.rewarded = true; renderBrain(); }
+      S.time = 0; S.from = 0; S.t0 = audioCtx().currentTime; startAudio(0);
+    }
     draw(false);
     $('#scrub').value = Math.round((S.time / dur()) * 1000);
     $('#time').textContent = `${S.time.toFixed(1)} / ${dur().toFixed(1)}`;
@@ -450,6 +484,43 @@ function openStudio() {
     toast('Peşəkar rejimdə "Bərpa et" düyməsinə bas', 'ok');
     setTimeout(() => { location.href = 'studio.html'; }, 900);
   } catch (e) { location.href = 'studio.html'; }
+}
+
+/* ================================================== BEYİN PANELİ */
+function renderBrain() {
+  const host = $('#brainBox'); if (!host) return;
+  const st = S.brain.stats();
+  if (!st.gens) {
+    host.innerHTML = `<div class="empty2">Hələ öyrənməyə başlamayıb.<br>
+      Video yarat, yüklə və ya 👍/👎 bas — hansı üslubun və hansı hook-un işlədiyini yadda saxlayacaq,
+      sonrakı videolarda onları daha tez seçəcək.</div>`;
+    return;
+  }
+  const bar = (label, mean, n, max) => {
+    const w = Math.max(3, Math.round((Math.max(mean, 0) / (max || 1)) * 92));
+    return `<div class="bar"><i style="width:${w}px"></i><em title="${esc(label)}">${esc(label)}</em><s>${n}×</s></div>`;
+  };
+  const mx = Math.max(0.6, ...st.styles.map(x => x.mean), ...st.hooks.map(x => x.mean || 0));
+  const nameOf = id => STYLES[id]?.label || id;
+  let html = `<div class="kpi">
+      <div><b>${st.gens}</b><span>video</span></div>
+      <div><b>${st.exports}</b><span>yükləmə</span></div>
+      <div><b>${st.learned}</b><span>siqnal</span></div>
+      <div><b>${st.bred}</b><span>törəmə hook</span></div>
+    </div>`;
+  if (st.styles.length) {
+    html += `<h5>Ən yaxşı üslublar</h5>` + st.styles.map(x => bar(nameOf(x.key), x.mean, x.n, mx)).join('');
+  }
+  const hk = st.hooks.filter(h => h.n > 0);
+  if (hk.length) {
+    html += `<h5>Ən yaxşı hook-lar</h5>` + hk.slice(0, 4).map(x => bar(x.text, x.mean || 0, x.n, mx)).join('');
+  }
+  const babies = Object.entries(S.brain.d.hooks).filter(([, h]) => h.parent).slice(-2);
+  if (babies.length) {
+    html += `<div class="evo">🧬 Özü törətdi: ` + babies.map(([t, h]) =>
+      `“${esc(t)}” <s style="color:var(--tx3)">(${MUTATION_LABELS[h.via] || 'dəyişdirdi'})</s>`).join(', ') + `</div>`;
+  }
+  host.innerHTML = html;
 }
 
 /* ================================================== UI köməkçi */

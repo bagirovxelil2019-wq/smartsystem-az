@@ -379,5 +379,171 @@ def('realEstate', {
   highlightColor: '#e2e8f0', ctaColor: '#e2e8f0', ctaTextColor: '#111827', pace: 1.4,
 });
 
+
+/* ---------- 33-47 ---------- */
+def('graffiti', {
+  label: 'Küçə / qraffiti', emoji: '🎨', mood: 'Gənc, küçə mədəniyyəti',
+  palette: ['#0f0f12', '#3b0764', '#fb7185'], look: 13, grain: 0.14,
+  trans: ['spinSquares', 'glitchCut', 'dropBlocks', 'bounceSlide'],
+  animIn: ['popIn', 'swipeIn', 'shakeIn'], loop: 'wiggle',
+  fx: [{ id: 'grade', params: { contrast: 0.25, saturation: 0.3 } }, { id: 'halftone', amount: 0.2, params: { size: 7, angle: 20 } }],
+  textStyle: 'sticker', textAnim: 'popcorn', hookStyle: 'gradient',
+  highlightColor: '#fb7185', ctaColor: '#fb7185', texture: 'dots', textureOpacity: 0.14, pace: 0.85,
+});
+def('paperCut', {
+  center: true,
+  label: 'Kağız kəsmə', emoji: '📄', mood: 'Sadə, isti, əl işi',
+  palette: ['#fef3c7', '#fde68a', '#92400e'], look: 19, grain: 0.1,
+  trans: ['pageCurl', 'inkBleed', 'fade', 'slideMask'],
+  animIn: ['unfoldIn', 'fadeIn', 'springIn'], loop: 'float',
+  fx: [{ id: 'paper', amount: 0.55, params: { scale: 7, warm: 0.7 } }],
+  textStyle: 'minimal', textAnim: 'wordUp', hookStyle: 'headline',
+  textColor: '#78350f', strokeColor: '#fffbeb', strokeW: 0.004,
+  highlightColor: '#b45309', ctaColor: '#92400e', ctaTextColor: '#fffbeb', pace: 1.25,
+});
+def('blueprint', {
+  label: 'Çertyoj', emoji: '📐', mood: 'Texniki, mühəndis, layihə',
+  palette: ['#04203f', '#0c3b6e', '#7dd3fc'], look: 3, grain: 0.06,
+  trans: ['blindsV', 'wipeRight', 'slideMask', 'spinSquares'],
+  animIn: ['slideInR', 'unfoldIn'], loop: 'scanPan',
+  fx: [{ id: 'grade', params: { contrast: 0.12, saturation: -0.1, temp: -0.15 } }],
+  textStyle: 'outline', textAnim: 'typewriter', hookStyle: 'outline',
+  textColor: '#e0f2fe', strokeColor: '#0c4a6e', strokeW: 0.008,
+  font: '"Courier New", monospace', uppercase: true,
+  highlightColor: '#7dd3fc', ctaColor: '#7dd3fc', texture: 'grid', textureOpacity: 0.22, pace: 1.2,
+});
+def('chrome', {
+  label: 'Maye xrom', emoji: '🪩', mood: 'Futuristik, moda, premium',
+  palette: ['#0b0b10', '#2a2a3a', '#cbd5e1'], look: 21, grain: 0.05,
+  trans: ['liquid', 'morphWarp', 'warpZoom', 'blurFade'],
+  animIn: ['springIn', 'zoomOutIn'], loop: 'perspTilt',
+  fx: [{ id: 'chromAb', amount: 0.3, params: { amount: 0.3 } }, { id: 'bloom', amount: 0.4, params: { threshold: 0.7, radius: 14 } }],
+  textStyle: 'outline', textAnim: 'maskUp', hookStyle: 'outline',
+  textColor: '#f8fafc', strokeColor: '#94a3b8', strokeW: 0.01, uppercase: true,
+  highlightColor: '#cbd5e1', ctaColor: '#cbd5e1', ctaTextColor: '#0b0b10', pace: 1.3,
+});
+def('desertSun', {
+  center: true,
+  label: 'Səhra günəşi', emoji: '🏜️', mood: 'İsti, təbii, səyahət',
+  palette: ['#431407', '#9a3412', '#fed7aa'], look: 20, grain: 0.12,
+  trans: ['lightLeakT', 'crossZoom', 'blurFade', 'burnT'],
+  animIn: ['fadeIn', 'zoomIn'], loop: 'kenBurnsIn',
+  fx: [{ id: 'lightLeak', amount: 0.45, params: { hue: 0.08, angle: 25, speed: 0.25 } }, { id: 'grain', amount: 0.25, params: { size: 1.5, color: 0 } }],
+  textStyle: 'minimal', textAnim: 'maskUp', hookStyle: 'headline',
+  textColor: '#fff7ed', strokeColor: '#431407', strokeW: 0.006,
+  highlightColor: '#fed7aa', ctaColor: '#fed7aa', ctaTextColor: '#431407', pace: 1.35,
+});
+def('deepSpace', {
+  label: 'Kosmos', emoji: '🚀', mood: 'Elm, texnologiya, sirli',
+  palette: ['#020617', '#1e1b4b', '#818cf8'], look: 9, grain: 0.08,
+  trans: ['crossZoom', 'warpZoom', 'dipBlack', 'spinBlurT'],
+  animIn: ['zoomIn', 'fadeIn'], loop: 'creepIn',
+  fx: [{ id: 'vignette', amount: 0.7, params: { size: 0.7, soft: 0.5, round: 0.6 } }],
+  bgFx: [{ id: 'sparkle', amount: 0.5, params: { density: 20, speed: 0.6 } }],
+  textStyle: 'minimal', textAnim: 'maskUp', hookStyle: 'outline',
+  textColor: '#e0e7ff', strokeColor: '#020617', strokeW: 0.006, uppercase: true,
+  highlightColor: '#818cf8', ctaColor: '#818cf8', pace: 1.4,
+});
+def('forestFog', {
+  center: true,
+  label: 'Dumanlı meşə', emoji: '🌲', mood: 'Sakit, təbii, atmosferik',
+  palette: ['#0b1a14', '#14532d', '#d1fae5'], look: 11, grain: 0.1,
+  trans: ['blurFade', 'fade', 'inkBleed', 'maskReveal'],
+  animIn: ['fadeIn', 'blurIn'], loop: 'driftSlow',
+  fx: [{ id: 'fog', amount: 0.45, params: { amount: 0.4, speed: 0.3 } }, { id: 'vignette', amount: 0.5, params: { size: 0.75, soft: 0.5, round: 0.6 } }],
+  textStyle: 'quote', textAnim: 'wordByWord', hookStyle: 'minimal',
+  textColor: '#ecfdf5', strokeColor: '#052e16', strokeW: 0.005,
+  highlightColor: '#6ee7b7', ctaColor: '#d1fae5', ctaTextColor: '#064e3b', pace: 1.45,
+});
+def('popArt', {
+  label: 'Pop-art', emoji: '🟡', mood: 'Parlaq, cəsarətli, retro-pop',
+  palette: ['#1e1b4b', '#db2777', '#fde047'], look: 13, grain: 0.05,
+  trans: ['spinSquares', 'starWipe', 'zoomPunch', 'checker'],
+  animIn: ['popIn', 'bounceIn', 'stretchIn'], loop: 'zoomPump',
+  fx: [{ id: 'posterize', amount: 0.4, params: { steps: 6 } }, { id: 'halftone', amount: 0.3, params: { size: 9, angle: 25 } }],
+  textStyle: 'sticker', textAnim: 'charPop', hookStyle: 'gradient',
+  highlightColor: '#fde047', ctaColor: '#fde047', texture: 'dots', textureOpacity: 0.18, pace: 0.85,
+});
+def('glassMorph', {
+  center: true,
+  label: 'Şüşə (glass)', emoji: '🧊', mood: 'Modern app, təmiz UI',
+  palette: ['#0f172a', '#1e293b', '#67e8f9'], look: 21, grain: 0.04,
+  trans: ['blurFade', 'slideMask', 'fade', 'blindsV'],
+  animIn: ['fadeIn', 'maskUpIn', 'springIn'], loop: 'float',
+  fx: [{ id: 'softFocus', amount: 0.3, params: { radius: 9, keep: 0.6 } }],
+  bgFx: [{ id: 'bokehLights', amount: 0.25, params: { density: 2, size: 1.6, hue: 0.52 } }],
+  textStyle: 'glass', textAnim: 'wordBlur', hookStyle: 'minimal',
+  textColor: '#f0f9ff', highlightColor: '#67e8f9', ctaColor: '#67e8f9', ctaTextColor: '#0f172a', pace: 1.25,
+});
+def('terminal', {
+  label: 'Terminal', emoji: '⌨️', mood: 'Developer, kod, IT xidməti',
+  palette: ['#000000', '#0a0f0a', '#4ade80'], look: 0, grain: 0.08,
+  trans: ['pixelize', 'tvSwitch', 'glitchCut', 'dropBlocks'],
+  animIn: ['glitchIn', 'popIn'], loop: 'stutter',
+  fx: [{ id: 'scanlines', amount: 0.4, params: { count: 700, curve: 0.12 } }],
+  textStyle: 'outline', textAnim: 'typewriter', hookStyle: 'outline',
+  textColor: '#4ade80', strokeColor: '#000000', strokeW: 0.006,
+  font: '"Courier New", monospace',
+  highlightColor: '#4ade80', ctaColor: '#4ade80', ctaTextColor: '#000000',
+  texture: 'grid', textureOpacity: 0.1, pace: 1.1,
+});
+def('editorial', {
+  center: true,
+  label: 'Jurnal', emoji: '📖', mood: 'Moda, redaksiya, zərif',
+  palette: ['#faf7f2', '#e7e0d6', '#18181b'], look: 19, grain: 0.07,
+  trans: ['pageCurl', 'fade', 'maskReveal', 'slideMask'],
+  animIn: ['maskUpIn', 'fadeIn'], loop: 'kenBurnsIn',
+  fx: [{ id: 'grade', params: { contrast: 0.08, saturation: -0.08 } }],
+  textStyle: 'quote', textAnim: 'maskUp', hookStyle: 'headline',
+  textColor: '#18181b', strokeColor: '#ffffff', strokeW: 0,
+  font: 'Georgia, serif', uppercase: true,
+  highlightColor: '#a16207', ctaColor: '#18181b', ctaTextColor: '#faf7f2', pace: 1.4,
+});
+def('kids', {
+  label: 'Uşaq / şən', emoji: '🧸', mood: 'Uşaq məhsulları, oyun, təhsil',
+  palette: ['#1e3a8a', '#2563eb', '#fde047'], look: 14, grain: 0.04,
+  trans: ['bounceSlide', 'starWipe', 'spinSquares', 'waterDrop'],
+  animIn: ['bounceIn', 'elasticIn', 'dropIn'], loop: 'bounceLoop',
+  fx: [{ id: 'grade', params: { saturation: 0.35, exposure: 0.08 } }],
+  textStyle: 'sticker', textAnim: 'popcorn', hookStyle: 'gradient',
+  highlightColor: '#fde047', ctaColor: '#fde047', texture: 'dots', textureOpacity: 0.16, pace: 0.9,
+});
+def('wedding', {
+  center: true,
+  label: 'Toy / zərif', emoji: '💍', mood: 'Toy, nişan, xatirə',
+  palette: ['#2b1b24', '#6b4a57', '#fce7f3'], look: 18, grain: 0.08,
+  trans: ['blurFade', 'lightLeakT', 'fade', 'waterDrop'],
+  animIn: ['fadeIn', 'springIn'], loop: 'breathe',
+  fx: [{ id: 'softFocus', amount: 0.6, params: { radius: 14, keep: 0.45 } }, { id: 'bloom', amount: 0.3, params: { threshold: 0.78, radius: 14 } }],
+  bgFx: [{ id: 'sparkle', amount: 0.3, params: { density: 10, speed: 0.8 } }],
+  textStyle: 'quote', textAnim: 'wordByWord', hookStyle: 'minimal',
+  textColor: '#fff1f2', strokeColor: '#4c0519', strokeW: 0.004,
+  font: 'Georgia, serif',
+  highlightColor: '#fbcfe8', ctaColor: '#fce7f3', ctaTextColor: '#4c0519', pace: 1.45,
+});
+def('blackFriday', {
+  label: 'Endirim / Black Friday', emoji: '🏷️', mood: 'Kampaniya, təcili, güclü',
+  palette: ['#09090b', '#18181b', '#f43f5e'], look: 13, grain: 0.07,
+  trans: ['flashColor', 'zoomPunch', 'dropBlocks', 'glitchCut'],
+  animIn: ['popIn', 'hookIn', 'swipeIn'], loop: 'zoomSnap',
+  fx: [{ id: 'grade', params: { contrast: 0.3, saturation: 0.2 } }],
+  textStyle: 'tiktok', textAnim: 'stamp', hookStyle: 'headline',
+  textColor: '#ffffff', strokeColor: '#09090b', strokeW: 0.05, uppercase: true,
+  highlightColor: '#f43f5e', ctaColor: '#f43f5e', ctaTextColor: '#ffffff', pace: 0.75,
+});
+def('orientalGold', {
+  center: true,
+  label: 'Şərq / naxış', emoji: '🕌', mood: 'Yerli kolorit, bayram, milli',
+  palette: ['#140d06', '#3f2a12', '#e0b973'], look: 22, grain: 0.12,
+  trans: ['maskReveal', 'dipBlack', 'inkBleed', 'blurFade'],
+  animIn: ['fadeIn', 'maskUpIn'], loop: 'driftSlow',
+  fx: [{ id: 'vignette', amount: 0.7, params: { size: 0.72, soft: 0.5, round: 0.6 } }, { id: 'grain', amount: 0.3, params: { size: 1.4, color: 0 } }],
+  textStyle: 'minimal', textAnim: 'maskUp', hookStyle: 'outline',
+  textColor: '#fdf6e8', strokeColor: '#140d06', strokeW: 0.005,
+  font: 'Georgia, serif',
+  highlightColor: '#e0b973', ctaColor: '#e0b973', ctaTextColor: '#140d06',
+  texture: 'dots', textureOpacity: 0.1, pace: 1.4,
+});
+
 export const STYLES = S;
 export const styleList = () => Object.values(S);
