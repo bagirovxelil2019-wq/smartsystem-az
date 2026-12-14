@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ağıllı Villa 3D — Smart System</title>
+<meta name="description" content="Ağıllı villa: işıq, jalüz, iqlim, hovuz, darvaza, qaraj, suvarma, kamera, siqnalizasiya, günəş paneli — bir tətbiqdə.">
+<meta name="theme-color" content="#060A14">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=6">
+<link rel="stylesheet" href="villa.css?v=6">
+<link rel="stylesheet" href="villa3d.css?v=6">
+<script>(function(){var c=document.createElement('canvas'),g2=null,g1=null,q=location.search;try{if(q.indexOf('gl1')<0)g2=c.getContext('webgl2')}catch(e){}if(!g2){try{g1=c.getContext('webgl')||c.getContext('experimental-webgl')}catch(e){}}
+if(!g2&&!g1){location.replace('./?no3d=1');return}
+window.__LQ=!g2;window.__V3D_SRC=g2?'villa3d.bundle.js?v=6':'villa3d.gl1.js?v=6'})();</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7l12-3 2 7-12 3z"/><path d="M9 13l1 4h-4M17 9l4-1v5l-3.5.5"/><circle cx="8.5" cy="9" r="1.2"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+ <symbol id="i-gate" viewBox="0 0 24 24"><path d="M3 21V5M21 21V5M3 9h18M3 15h18M8 9v6M13 9v6M18 9v6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-net" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.2 9.2c.2 2.8 2.8 5.4 5.6 5.6l1-1.4-2-1-.9.9a4 4 0 0 1-2.2-2.2l.9-.9-1-2z"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h2v18M10 9h9M10 9l7-4M10 9l7 4"/></symbol>
+ <symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 21V8M2 21h6M5 11h16M10 11l1.5-3M15 11l1.5-3M5 11l1.5-3"/></symbol>
+ <symbol id="i-intercom" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="8" r="2"/><path d="M9 14h6M9 17h6"/></symbol>
+ <symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 11v4M8 8a5 5 0 0 1 8 0M6 13a6 6 0 0 1 1-5M18 12c0 3-1 6-3 8M9 20c-1-2-1-4-1-6a4 4 0 0 1 8 0"/></symbol>
+ <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9 10h.01M15 10h.01M9 15a4 4 0 0 0 6 0"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+ <symbol id="i-road" viewBox="0 0 24 24"><path d="M5 21L9 3M19 21L15 3M12 5v2M12 11v2M12 17v2"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-1H6v1H3z"/><path d="M7.5 13h.01M16.5 13h.01"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol>
+ <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.6-8A6 6 0 0 1 18 6a4.5 4.5 0 0 1-.5 9z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+ <symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M9.5 14.5l1.5-5 1.5 5M10 13h2M15 9.5v5"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="i-blinds" viewBox="0 0 24 24"><path d="M3 4h18M5 4v12M19 4v12M5 8h14M5 12h14M5 16h14M12 16v4"/></symbol>
+ <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+ <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-3.8 2.5-5 0 2 1 3 2 3 0-3.5-1-5.5.5-8z"/></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol>
+ <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 21V11M8 21h8M8 7h8l-1.5 4h-5z"/><path d="M12 2v2M6 4l1.2 1.2M18 4l-1.2 1.2"/></symbol>
+ <symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>
+ <symbol id="i-steam" viewBox="0 0 24 24"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6M12 20c-2-2 2-4 0-6s2-4 0-6M16 20c-2-2 2-4 0-6s2-4 0-6"/></symbol>
+ <symbol id="i-sprink" viewBox="0 0 24 24"><path d="M12 21v-6M9 15h6M12 12c-4-1-7-4-8-8M12 12c4-1 7-4 8-8M12 12V4"/></symbol>
+ <symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v11H3z"/><path d="M6 21v-8h12v8M6 16h12"/></symbol>
+ <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+ <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20l5-14 9 9z"/><path d="M14 3l1 2M19 6l-2 1M21 11h-2M16 9l3-3"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+
+<header><div class="wrap nav">
+  <a href="#" class="logo"><i>◈</i>Smart System</a>
+  <nav><a href="#ev" class="act">Ağıllı villa</a><a href="#xidmet">Xidmətlər</a><a href="#kamera">Kamera</a><a href="#giris">Giriş nəzarəti</a><a href="#elaqe">Əlaqə</a></nav>
+  <a href="#elaqe" class="cta">Bizə yazın</a>
+  <button class="burger" id="burger" aria-label="Menyu"><svg class="ico"><use href="#i-menu"/></svg></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="#ev">Ağıllı villa</a><a href="#xidmet">Xidmətlər</a><a href="#kamera">Kamera</a><a href="#giris">Giriş nəzarəti</a><a href="#elaqe">Əlaqə</a></div>
+
+<main class="wrap" id="ev">
+  <div class="hero">
+    <div>
+      <div class="kick">SMART SYSTEM · 3D CANLI DEMO</div>
+      <h1>Villanız.<br><span>Bir toxunuşda.</span></h1>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="sceneCard">
+      <div class="ov l"><div class="chip"><span class="rec"></span>CANLI <span id="liveT">17:40</span></div></div>
+      <div class="ov r"><a class="chip btn" href="./" title="2D versiya">2D</a><div class="chip btn on" id="autoBtn">⚙ AVTO</div></div>
+
+<div class="v3d" id="v3d">
+  <canvas id="gl" aria-label="3D villa"></canvas>
+  <div class="views" id="views"><button data-v="umumi" class="on">Ümumi</button><button data-v="hovuz">Hovuz</button><button data-v="giris">Giriş</button><button data-v="yuxari">Yuxarı</button></div>
+  <div id="tip"></div><div id="hint3"></div><div id="det3"><span>İNSAN 98%</span></div>
+  <div class="load" id="load"><div><i></i>3D villa yüklənir…</div></div>
+</div>
+
+      <div class="bar">
+        <button class="play" id="playBtn" aria-label="Pauza">❚❚</button>
+        <input type="range" id="time" min="0" max="1439" step="1" value="1060" aria-label="Gün vaxtı">
+        <span class="t" id="timeLbl">17:40</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="toasts" id="toasts"></div>
+        <div class="app" id="app">
+          <div class="atop"><div><small>Villa</small><b id="clock">17:40</b></div><div class="wx" id="wx">🌇 8°</div></div>
+          <div class="stats mini">
+            <div><span>İçəri</span><b id="stTemp">19.6°</b></div>
+            <div><span>kW</span><b id="stUse">0.5</b></div>
+            <div><span>Günəş</span><b id="stSun" style="color:#FFD34D">0.0</b></div>
+            <div><span>Batareya</span><b id="stBat" style="color:#36D399">58%</b></div>
+          </div>
+          <div class="scenes s6" id="scenes"></div>
+          <div class="ptabs" id="ptabs">
+            <button data-p="ev" class="on"><svg class="ico"><use href="#i-home"/></svg>Ev</button>
+            <button data-p="heyet"><svg class="ico"><use href="#i-pool"/></svg>Həyət</button>
+            <button data-p="muh"><svg class="ico"><use href="#i-shield"/></svg>Mühafizə</button>
+            <button data-p="en"><svg class="ico"><use href="#i-bolt"/></svg>Enerji</button>
+          </div>
+          <div class="pane on" id="pane-ev"><div class="tiles" id="t-ev"></div></div>
+          <div class="pane" id="pane-heyet"><div class="tiles" id="t-heyet"></div></div>
+          <div class="pane" id="pane-muh"><div class="tiles" id="t-muh"></div>
+            <div class="tests">
+              <button data-test="leak"><svg class="ico"><use href="#i-drop"/></svg>Su sızması</button>
+              <button data-test="gas"><svg class="ico"><use href="#i-cloud"/></svg>Qaz sızması</button>
+              <button data-test="motion"><svg class="ico"><use href="#i-bell"/></svg>Oğru</button>
+            </div>
+          </div>
+          <div class="pane" id="pane-en">
+            <div class="chartBox"><canvas id="chart"></canvas><div class="lg"><span><i style="background:#4C8DFF"></i>Sərfiyyat</span><span><i style="background:#FFD34D"></i>Günəş</span></div></div>
+            <div class="stats">
+              <div><span>Şəbəkədən</span><b id="stGrid">0.00 kW</b></div>
+              <div><span>Bu gün günəş</span><b id="stDay" style="color:#FFD34D">0.0 kWh</b></div>
+              <div><span>EV şarj</span><b id="stEv">—</b></div>
+              <div><span>Hovuz</span><b id="stPool" style="color:#2FD4E6">24.0°</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="mq"><div class="tr" id="mqTr">
+  <span><svg class="ico"><use href="#i-home"/></svg>Ağıllı villa</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-cam"/></svg>Video müşahidə</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-key"/></svg>Giriş nəzarəti</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-bell"/></svg>Siqnalizasiya</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-gate"/></svg>Darvaza</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-sun"/></svg>Günəş paneli</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-net"/></svg>IT infrastruktur</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-tool"/></svg>Servis</span><b>◆</b>
+</div></div>
+
+<section class="sx" id="xidmet"><div class="wrap">
+  <div class="sh rv"><div><div class="n">01 / XİDMƏTLƏR</div><h2>Hamısı <em>bir yerdə.</em></h2></div></div>
+  <div class="svc2">
+    <button class="s2 spot rv" data-svc="Ağıllı ev"><span class="ib"><svg class="ico"><use href="#i-home"/></svg></span>Ağıllı ev<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Video müşahidə"><span class="ib"><svg class="ico"><use href="#i-cam"/></svg></span>Video müşahidə<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Giriş nəzarəti"><span class="ib"><svg class="ico"><use href="#i-key"/></svg></span>Giriş nəzarəti<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="GSM siqnalizasiya"><span class="ib"><svg class="ico"><use href="#i-bell"/></svg></span>Siqnalizasiya<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Darvaza avtomatikası"><span class="ib"><svg class="ico"><use href="#i-gate"/></svg></span>Darvaza və şlaqbaum<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Günəş panelləri"><span class="ib"><svg class="ico"><use href="#i-sun"/></svg></span>Günəş panelləri<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="IT infrastruktur"><span class="ib"><svg class="ico"><use href="#i-net"/></svg></span>IT infrastruktur<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Proqram təminatı"><span class="ib"><svg class="ico"><use href="#i-code"/></svg></span>Proqram təminatı<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Təmir və servis"><span class="ib"><svg class="ico"><use href="#i-tool"/></svg></span>Təmir və servis<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+  </div>
+</div></section>
+
+<section class="sx" id="kamera"><div class="wrap">
+  <div class="sh rv"><div><div class="n">02 / VİDEO MÜŞAHİDƏ</div><h2>Hər küncü görün.</h2></div></div>
+  <div class="cam rv">
+    <div>
+      <div class="ctabs" id="ctabs"></div>
+      <div class="recm spot"><span>TÖVSİYƏ</span><div class="big" id="recN">4</div><span id="recT">KAMERA</span><ul id="recF"></ul></div>
+    </div>
+    <div class="nvr">
+      <div class="hd"><span><b>NVR</b> · 4 KANAL · <span id="nvrObj">EV</span></span><span id="nvrClock" class="mono">—</span></div>
+      <div class="feeds" id="feeds"></div>
+      <div class="cfeat"><span><svg class="ico"><use href="#i-moon"/></svg>Gecə görmə</span><span><svg class="ico"><use href="#i-ai"/></svg>AI aşkarlama</span><span><svg class="ico"><use href="#i-cloud"/></svg>Bulud arxiv</span><span><svg class="ico"><use href="#i-phone"/></svg>Mobil baxış</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sx" id="giris"><div class="wrap">
+  <div class="sh rv"><div><div class="n">03 / GİRİŞ NƏZARƏTİ</div><h2>Kim, nə vaxt, <em>haradan.</em></h2></div></div>
+  <div class="acc">
+    <div class="prods">
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-turn"/></svg></div><b>Turnike</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-bar"/></svg></div><b>Şlaqbaum</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-intercom"/></svg></div><b>Domofon</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-card"/></svg></div><b>Kart / QR</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-finger"/></svg></div><b>Barmaq izi</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-face"/></svg></div><b>Üz tanıma</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-gate"/></svg></div><b>Darvaza</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-road"/></svg></div><b>Yol təhlükəsizliyi</b></div>
+    </div>
+    <div class="log rv">
+      <div class="hd">
+        <div class="t"><span class="rec"></span><b>GİRİŞ JURNALI</b> · CANLI</div>
+        <div class="gatev"><svg viewBox="0 0 96 44"><rect x="6" y="12" width="9" height="30" rx="2" fill="#2A3350"/><circle id="glight" cx="10.5" cy="8" r="4" fill="#3A4256"/><g id="arm"><rect x="13" y="20" width="80" height="5" rx="2.5" fill="#E4EAF5"/><path d="M28 20h8v5h-8zM48 20h8v5h-8zM68 20h8v5h-8z" fill="#FF4D5E"/></g></svg></div>
+      </div>
+      <div class="cnts"><div><span>Bu gün</span><b id="cIn">247</b></div><div><span>İçəridə</span><b id="cNow" style="color:var(--cyan)">86</b></div><div><span>Rədd</span><b id="cNo" style="color:var(--red)">3</b></div></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sx" id="elaqe"><div class="wrap">
+  <div class="ct2">
+    <div class="rv">
+      <div class="sh"><div class="n">04 / ƏLAQƏ</div><h2>Villanızı <em>ağıllı edək.</em></h2></div>
+      <div class="cbtn"><a class="btn p" data-wa target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn g" data-tel><svg class="ico"><use href="#i-phone"/></svg><span class="telTxt">+994 XX XXX XX XX</span></a></div>
+    </div>
+    <form class="form spot rv" id="form" novalidate>
+      <div class="fg">
+        <div class="fld" id="fName"><label>Ad</label><input name="ad" placeholder="Ad Soyad" autocomplete="name"></div>
+        <div class="fld" id="fTel"><label>Telefon</label><input name="tel" type="tel" placeholder="+994 __ ___ __ __" autocomplete="tel"></div>
+      </div>
+      <div class="fld"><label>Xidmət</label><select name="svc" id="svcSel">
+        <option>Ağıllı ev</option><option>Video müşahidə</option><option>Giriş nəzarəti</option><option>GSM siqnalizasiya</option><option>Darvaza avtomatikası</option><option>Günəş panelləri</option><option>IT infrastruktur</option><option>Proqram təminatı</option><option>Təmir və servis</option>
+      </select></div>
+      <div class="fld"><label>Obyekt</label><div class="objs" id="objs"><button type="button" class="on">Villa</button><button type="button">Mənzil</button><button type="button">Ofis</button><button type="button">Mağaza</button><button type="button">Anbar</button></div></div>
+      <button class="send" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Göndər</button>
+    </form>
+  </div>
+</div></section>
+
+<footer class="ft"><div class="wrap"><a href="#" class="logo"><i>◈</i>Smart System</a><span>© 2026 · smartsystem.az</span></div></footer>
+
+<a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+<script src="site.js?v=6"></script>
+<script>(function(){var s=document.createElement('script');s.src=window.__V3D_SRC||'villa3d.bundle.js?v=6';s.onerror=function(){var l=document.getElementById('load');if(l)l.innerHTML='<div>3D faylı yüklənmədi.<br><a href="">Yenidən cəhd edin</a> · <a href="./">2D versiya →</a></div>'};document.body.appendChild(s)})();</script>
+<script>(function(){function L(h){var l=document.getElementById('load');if(l&&!window.__v3d&&!window.__v3dFail)l.innerHTML=h}
+addEventListener('error',function(e){var m=String(e&&e.message||'');setTimeout(function(){L('<div>3D açılmadı<br><small style="opacity:.6">'+m.slice(0,70).replace(/</g,'')+'</small><br><a href="./">2D versiyaya keçin →</a></div>')},4000)});
+setTimeout(function(){L('<div><i></i>İnternet yavaşdır, 3D yüklənir…<br><a href="./">və ya 2D versiyaya keçin →</a></div>')},12000);
+setTimeout(function(){L('<div>3D yüklənmədi.<br><a href="./">2D versiyaya keçin →</a></div>')},60000)})();</script>
+</body>
+</html>
