@@ -525,6 +525,35 @@ html,body,#experience,#villa{overflow:clip;overflow-anchor:none}
  #views{bottom:calc(100% + 8px)}
 }
 
+
+#villa:has(.env) #shade,#villa:has(.env) .grid{display:none}
+@media (max-width:600px){.pin{width:31px;height:31px;margin:-15.5px 0 0 -15.5px;box-shadow:0 0 0 3px #56f3d118,0 0 14px #2dfad33d,0 3px 7px #02161b80}.pin svg,.pin .ic{width:15px!important;height:15px!important}}
+@media (max-width:600px) and (orientation:portrait){
+ #dragHint{display:none!important}
+ #viewerTools{top:47%!important;bottom:auto!important;transform:translateY(-50%)!important;flex-direction:column!important;gap:7px!important;right:10px!important}
+ #viewerTools .toolgroup{flex-direction:column;padding:2px;border-radius:14px;background:#0b1628cc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ #viewerTools .toolgroup button{width:36px;height:36px;border-radius:11px}
+ #viewerTools [data-tool=pins],#viewerTools [data-tool=full]{display:none}
+ .bottom{left:10px;right:10px}
+ .viewbox{bottom:74px!important;left:0}
+ .viewbtn,.close-shot .viewbtn{min-height:32px!important;padding:0 13px!important;border-radius:18px!important;background:#0b1628d9!important;box-shadow:0 0 0 1px var(--line)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.76rem!important;max-width:62vw!important;color:#eef4fb!important}
+ .viewbtn .ic:first-child{display:none}
+ .player{display:flex!important;min-height:0!important;padding:9px 12px 15px!important;gap:10px!important;border-radius:18px!important;align-items:center;background:linear-gradient(135deg,#132136f2,#0b1524f5)!important}
+ #eventText{display:flex!important;flex-direction:column;min-width:0;flex:1;gap:0!important}
+ #eventInfo{display:none!important}
+ #eventText .stamp,.stamp{display:block!important;font-size:.84rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+ .stamp time{margin-right:8px;color:var(--mint);font-variant-numeric:tabular-nums}
+ #pause{width:36px!important;height:36px!important;flex:0 0 36px!important}
+ .transport{gap:2px!important}
+ .transport #speed{display:none}
+ .transport button{width:32px!important;min-height:32px!important}
+ #timeline{bottom:-5px!important}
+ #toast{bottom:calc(var(--dock-bottom) + 116px)!important}
+ .warning:not(.close-shot) #alert{bottom:calc(var(--dock-bottom) + 114px)!important}
+ .day .viewbtn{background:#f4f8fbe6!important;color:#102337!important}
+ .day #viewerTools .toolgroup{background:#f4f8fbe6;box-shadow:0 0 0 1px #10233722}
+ .day #viewerTools .toolgroup button{color:#16324a}
+}
 </style>
 </head>
 <body>
@@ -620,7 +649,7 @@ window.villaData=["eNp8nXvcVVW19/dz4aJwbIt3BMMLFvqICxIRJC+V4N2lkqKYKVHhBd2h+ahI3
 window.soft3D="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";
 
 ;
-const villaShaders=["in vec3 pos;\nin vec3 normal;\nin vec2 atlas;\nin vec4 tint;\nin float group;\nin float section;\nuniform vec4 house;\nflat out int dyn;\nout vec3 P;\nout vec3 N;\nout vec2 tex;\nout vec3 C;\nflat out int mat;\nuniform vec3 rightV,topV,eye;\nuniform vec4 frame;\nuniform vec4 move;\nvoid main(){\n vec3 v=pos/1400.;\n mat=int(tint.w+.5);\n C=tint.rgb/255.;\n N=normal/32767.;\n tex=atlas/65536.;\n int g=int(group+.1);\n if(g==1){v.x-=move.x*5.99;v.z-=move.x*.156;}\n if(g==2){v.y=mix(v.y,3.255,move.y*.992);}\n if(g==3){v.y=mix(v.y,3.61,move.z*.998);}\n if(g==4){v.y=mix(v.y,7.55,move.z*.998);}\n if(g==5){\n  float a=-move.w*1.54;\n  mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a));\n  v.xz=r*(v.xz-vec2(4.54,.32))+vec2(4.54,.32); N.xz=r*N.xz;\n }\n dyn=g;\n P=v;\n gl_Position=vec4((dot(v,rightV)-frame.z)*frame.x,(dot(v,topV)-frame.w)*frame.y,-dot(v,eye)/40.,1.);\n if((section>.5 && house.x>0.5) || (section>2.5 && house.x<-.5) || (mat==29 && house.y<.5) || (mat==30 && house.z<.5) || (mat==31 && house.w<.5) || (g>=10 && pos.y < -31000.))\n  gl_Position=vec4(5.,5.,5.,1.);\n}\n", "uniform sampler2D lm;\nuniform vec3 eye;\nuniform vec4 light;\nuniform vec4 other;\nuniform float tick;\nuniform float party;\nuniform vec4 house;\nuniform vec4 life;\nflat in int dyn;\nin vec3 P;\nin vec3 N;\nin vec2 tex;\nin vec3 C;\nflat in int mat;\nout vec4 frag;\nfloat hash(vec2 p){\n vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));\n p3+=dot(p3,p3.yzx+33.33);\n return fract((p3.x+p3.y)*p3.z);\n}\nfloat noise(vec2 st){\n vec2 i=floor(st),f=fract(st);f=f*f*(3.-2.*f);\n return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);\n}\nfloat ridge(vec2 v){\n vec2 sep=abs(fract(v)-.5);vec2 d=fwidth(v);\n vec2 edge=smoothstep(.49-d*.52,.49+d*.52+vec2(.00001),sep);\n return max(edge.x,edge.y);\n}\nfloat dist2(vec2 v){return dot(v,v);}\nfloat wave(vec2 v){\n return (noise(v*vec2(2.,7.)+vec2(tick*.14,tick*.31))-.5)*.6+(noise(v*vec2(7.,22.)+vec2(.2,-.53)*tick)-.5)*.37+(noise(v*vec2(2.55,2.)-tick*.25)-.5)*.32;\n}\nvoid main(){\n float day=light.x;float power=light.y;float path=light.z;\n vec4 a=texture(lm,tex);a*=a;\n float amb=a.r, sun=sqrt(a.g);\n vec3 base=C;\n vec3 n=normalize(N);\n vec3 r=reflect(-eye,n);\n float f=pow(max(0.,1.-abs(dot(n,eye))),4.);\n vec2 p=abs(n.y)>.81?P.xz:(abs(n.x)>.84?P.zy:P.xy);\n float key=max(0.,dot(n,normalize(vec3(-.5,.82,.48))));\n float grain=hash(floor(p*106.))-.5;\n if(dyn>=10){\n  if(abs(P.x)>12.99||P.z>19.54)discard;\n  if(mat==25){float d=length(tex-.5);frag=vec4(.013,.019,.03,.62*(1.-smoothstep(.082,.336,d)));return;}\n  float f1=.52+.38*day+.30*key+.09*n.y;\n  if(P.z<.52&&P.x<4.7)f1+=.31*power;\n  vec3 c=base*f1;\n  if(dyn>=80){\n    float zone=noise(vec2(P.x*.447+P.z*.313,r.y*3.1));\n    if(mat==14){\n     c=mix(vec3(.039,.075,.113),vec3(.27,.398,.49),.16+smoothstep(-.41,.89,r.y)*.58+zone*.18);\n     c+=vec3(.15,.197,.245)*f;\n    }\n    if(mat==10)c+=vec3(.126,.15,.181)*smoothstep(.13,.86,r.y)*(.32+zone*.68)+vec3(.054,.072,.082)*f;\n    c*=.72+.28*smoothstep(0.,.71,P.y);\n  }else{c*=.82+.18*smoothstep(.1,1.65,P.y);c+=vec3(.09,.08,.069)*key*f;}\n  if(mat==20)c=dyn<84&&life.y<.5?vec3(.50,.58,.67):vec3(.92,1.,1.);\n  if(mat==17)c=(dyn<84&&life.y<.5)?vec3(.45,.044,.039):vec3(.97,.113,.043);\n  frag=vec4(c,1.);return;\n }\n if(mat==29){float sparkle=noise(vec2(P.z*72.,tick*3.+P.y*8.));frag=vec4(.55+.41*sparkle,.87+.13*sparkle,1.,.49+sparkle*.42);return;}\n if(mat==30){frag=vec4(.31+.45*hash(vec2(P.y,tick)),.81,1.,1.);return;}\n if(mat==31){frag=vec4(.12,.54+noise(P.xz*10.+tick*5.)*.42,1.,1.);return;}\n if(mat==32){frag=vec4(life.x>.5?vec3(1.,.07,.01):vec3(.034,.41,.39),1.);return;}\n if(mat==22){frag=vec4(mix(vec3(1.,.927,.735),vec3(.52,.535,.57),day),1.);return;}\n if(mat==13)base*=.968+grain*.084+noise(p*7.13)*.067;\n if(mat==21)base*=.943+grain*.32+noise(p*.62)*.085;\n if(mat==23){\n   vec2 wood=vec2(p.x*.541,p.y*4.);\n   wood.x+=floor(wood.y)*.419;\n   base*=.918+hash(floor(wood))*.145+grain*.085+.084*noise(p*vec2(2.,74.))-ridge(wood)*.128;\n }\n if(mat==0||mat==3){\n  base*=1.+grain*.087+(noise(p*3.2)-.5)*.047+(noise(p*28.)-.5)*.057;\n  if(mat==3){\n   vec2 tile=p*(P.x>4.?1.5:1.1);\n   base*=.97+hash(floor(tile))*.055-ridge(tile)*.188;\n  }\n  if(mat==0&&abs(n.y)<.3&&P.y>0.&&P.z>1.25&&P.z<1.32&&abs(P.x-2.12)<.985){\n    base*=.883+noise(vec2(P.x*2.5,P.y*32.))*.174;}\n }else if(mat==1||mat==18){\n  if(abs(n.y)>.6||(P.x>5.&&P.y<3.5&&P.z>0.))p=p.yx;\n  p.x+=noise(p*3.)*.015;\n  base*=.80+.22*noise(p*vec2(90.,4.))+.135*noise(p*vec2(12.,.413))+.13*grain;\n }else if(mat==2||mat==4){\n  base*=.86+.24*noise(p*1.93)+grain*.369;\n  if(mat==4){key=.15+.76*key;amb=.034+amb;}\n }else if(mat==5){\n  vec3 reflection=mix(vec3(.064,.129,.218),vec3(.484,.676,.847),day);\n  reflection+=vec3(.11,.16,.194)*smoothstep(.23,.7,-r.y);\n  float streak=smoothstep(.95,.995,abs(sin(dot(P,vec3(.61,.45,.52)))));\n  reflection+=.10*streak;\n  frag=vec4(reflection,min(.64,.147+f*.62+day*.192));return;\n }else if(mat==6){\n  vec2 uv=P.xz;\n  float w=wave(uv);vec2 q=uv+w*.129;\n  vec2 edge=min(q-vec2(-9.45,3.43),vec2(-1.76,8.38)-q);\n  float border=clamp(min(edge.x,edge.y)*1.54,0.,1.);\n  vec3 water=mix(vec3(.026,.219,.286),vec3(.004,.659,.791),max(day,light.w));\n  float c=abs(sin(14.*q.x+noise(q*4.)*6.)*.53+sin(19.*q.y+noise(q*5.1)*5.)*.47);\n  water*=.72+border*.212+.083*smoothstep(.83,1.,c)+.505*w-ridge(q*6.38)*.052;\n  float led=0.;\n  for(int j=0;j<4;j++){\n   float x=-8.68+float(j)*2.105;\n   led+=.12/(.126+dist2((q-vec2(x,3.46))*vec2(1.48,.76)))+.119/(.124+dist2((q-vec2(x,8.36))*vec2(1.7,.92)));\n  }\n  water+=light.w*vec3(.39,.75,.75)*led;\n  float refl=(noise(vec2((uv.x+1.91*w-uv.y*.58)*3.,.59))*.92)*pow(max(0.,1.-edge.y*.53),2.);\n  water=mix(water,vec3(.995,.70,.46)*power,refl*.65);\n  water+=vec3(.46,.74,.89)*smoothstep(.185,.425,w)*.72;\n  if(house.y>.5&&uv.x< -7.8){\n    float s1=length((uv-vec2(-8.777,4.3))*vec2(1.66,.58));\n    float s2=length((uv-vec2(-8.777,6.6))*vec2(1.66,.58));\n    float l=min(s1,s2);\n    float foam=1.-smoothstep(.14,.69,l);\n    water+=vec3(.59,.66,.58)*foam*(.25+.7*noise(uv*43.+tick*5.))+.075*(1.-smoothstep(.15,1.2,l))*sin(l*36.-tick*6.);\n  }\n  water=mix(water,water.brg,party*.62);\n  frag=vec4(water,1.);return;\n }else if(mat==9){\n  vec2 solar=P.xz*vec2(4.055,5.12);\n  base+=vec3(.042,.092,.18)*(r.y*.76+.324)+vec3(.30,.355,.429)*ridge(solar);\n }else if(mat==14){\n  base=mix(base,vec3(.498,.607,.72),.63*smoothstep(-.37,.89,r.y));\n }else if(mat==19){\n  base*=.92+.079*sin(P.y*46.)+grain*.112;\n }\n vec3 sky=mix(vec3(.185,.282,.447),vec3(.746,.833,.959),day);\n vec3 direct=mix(vec3(.205,.259,.298),vec3(.85,.74,.56),day);\n vec3 l=sky*(amb*.98+.032)+direct*(key*sun);\n vec3 lamp=mix(vec3(1.,.466,.145),vec3(.91,.21,.946),party);\n vec3 warm=lamp*(a.b*5.39*power);\n warm+=mix(vec3(1.,.6,.21),vec3(.17,.475,1.),party)*(a.a*4.17*path);\n if(P.y>.24&&P.z<.69&&P.z>-7.1&&P.x> -9.1&&P.x<(P.y>4.?5.78:4.5)){\n  warm+=lamp*(.143+.23*amb)*power;\n }\n if(mat==4)warm*=1.16;\n if(mat==19)warm+=lamp*power*.39;\n if(mat==6)warm=vec3(0.);\n vec3 rgb=base*sqrt(max(l+warm,vec3(.0001)));\n if(mat==10||mat==14||mat==9){\n  rgb+=mix(vec3(.038,.067,.085),vec3(.121,.145,.173),day)*(.35+.65*smoothstep(-.5,.93,r.y))*(.42+.8*f);\n }\n if(mat==7||mat==8||mat==20){\n  float b=mat==7?power:mat==8?path:.3+other.z*.7;\n  rgb=mix(vec3(.22,.234,.238),mat==20?vec3(.88,.97,1.):mix(vec3(1.63,.966,.532),vec3(.72,.28,1.12),party),sqrt(b));\n }\n if(mat==11){\n  vec2 uv=(P.xy-vec2(-5.34,1.986))/vec2(3.7,1.94);\n  float k=tick*.53;\n  vec3 tv=mix(vec3(.989,.462,.107),vec3(.04,.206,.588),smoothstep(-.18,.5,uv.y));\n  if(length((uv-vec2(.137+.102*sin(k),.107))*vec2(1.9,1.))<.106)tv=vec3(1.,.921,.618);\n  if(uv.y<.072*sin(19.*uv.x+.4*k)-.048+.066*cos(9.*uv.x))tv=vec3(.25,.187,.364);\n  if(uv.y<-.163)tv=vec3(.19,.486,.706)+.109*noise(uv*vec2(18.,90.)+k);\n  if(uv.y<-.227+.191*sin(6.*uv.x+.091*k))tv=vec3(.02,.083,.145);\n  rgb=mix(vec3(.04,.071,.12),tv,other.y);\n }\n if(mat==9&&life.z<.5)rgb*=.65;\n if(house.x>.5&&P.y>.29&&P.z<.5&&P.z>-7.25&&P.x>-9.27&&P.x<4.6&&mat!=11)rgb+=base*vec3(.152,.162,.172)*(.53+day*.49);\n if(life.x>.5){\n  float spill=1./(1.+.86*dist2(P.xz-vec2(4.39,9.51)))+1./(1.+.86*dist2(P.xz-vec2(10.767,9.51)));\n  rgb+=vec3(.348,.026,.004)*spill*(.74+.24*sin(5.*tick));}\n if(mat==12)rgb=mix(vec3(.17),vec3(.16,1.,.792),other.z);\n if(mat==16)rgb=mix(vec3(.098,.132,.173),vec3(.172,1.,.89),other.x);\n if(mat==17)rgb=vec3(.52,.079,.024);\n if(P.y<-.1&&P.y>-.66)rgb+=vec3(.037,.059,.078)*(.63-P.y);\n rgb=mix(rgb,1.-exp(-rgb*1.65),smoothstep(.67,1.56,rgb));\n frag=vec4(pow(max(rgb,vec3(0.)),vec3(1.029)),1.);\n}\n"];
+const villaShaders=["in vec3 pos;\nin vec3 normal;\nin vec2 atlas;\nin vec4 tint;\nin float group;\nin float section;\nuniform vec4 house;\nflat out int dyn;\nout vec3 P;\nout vec3 N;\nout vec2 tex;\nout vec3 C;\nflat out int mat;\nuniform vec3 rightV,topV,eye;\nuniform vec4 frame;\nuniform vec4 move;\nvoid main(){\n vec3 v=pos/1400.;\n mat=int(tint.w+.5);\n C=tint.rgb/255.;\n N=normal/32767.;\n tex=atlas/65536.;\n int g=int(group+.1);\n if(g==1){v.x-=move.x*5.99;v.z-=move.x*.156;}\n if(g==2){v.y=mix(v.y,3.255,move.y*.992);}\n if(g==3){v.y=mix(v.y,3.61,move.z*.998);}\n if(g==4){v.y=mix(v.y,7.55,move.z*.998);}\n if(g==5){\n  float a=-move.w*1.54;\n  mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a));\n  v.xz=r*(v.xz-vec2(4.54,.32))+vec2(4.54,.32); N.xz=r*N.xz;\n }\n dyn=g;\n P=v;\n gl_Position=vec4((dot(v,rightV)-frame.z)*frame.x,(dot(v,topV)-frame.w)*frame.y,-dot(v,eye)/40.,1.);\n if((section>.5 && house.x>0.5) || (section>2.5 && house.x<-.5) || (mat==29 && house.y<.5) || (mat==30 && house.z<.5) || (mat==31 && house.w<.5) || (g>=10 && pos.y < -31000.))\n  gl_Position=vec4(5.,5.,5.,1.);\n}\n", "uniform sampler2D lm;\nuniform vec3 eye;\nuniform vec4 light;\nuniform vec4 other;\nuniform float tick;\nuniform float party;\nuniform vec4 house;\nuniform vec4 life;\nflat in int dyn;\nin vec3 P;\nin vec3 N;\nin vec2 tex;\nin vec3 C;\nflat in int mat;\nout vec4 frag;\nfloat hash(vec2 p){\n vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));\n p3+=dot(p3,p3.yzx+33.33);\n return fract((p3.x+p3.y)*p3.z);\n}\nfloat noise(vec2 st){\n vec2 i=floor(st),f=fract(st);f=f*f*(3.-2.*f);\n return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);\n}\nfloat ridge(vec2 v){\n vec2 sep=abs(fract(v)-.5);vec2 d=fwidth(v);\n vec2 edge=smoothstep(.49-d*.52,.49+d*.52+vec2(.00001),sep);\n return max(edge.x,edge.y);\n}\nfloat dist2(vec2 v){return dot(v,v);}\nfloat wave(vec2 v){\n return (noise(v*vec2(2.,7.)+vec2(tick*.14,tick*.31))-.5)*.6+(noise(v*vec2(7.,22.)+vec2(.2,-.53)*tick)-.5)*.37+(noise(v*vec2(2.55,2.)-tick*.25)-.5)*.32;\n}\nvoid main(){\n float day=light.x;float power=light.y;float path=light.z;\n vec4 a=texture(lm,tex);a*=a;\n float amb=a.r, sun=sqrt(a.g);\n vec3 base=C;\n vec3 n=normalize(N);\n vec3 r=reflect(-eye,n);\n float f=pow(max(0.,1.-abs(dot(n,eye))),4.);\n vec2 p=abs(n.y)>.81?P.xz:(abs(n.x)>.84?P.zy:P.xy);\n float key=max(0.,dot(n,normalize(vec3(-.5,.82,.48))));\n float grain=hash(floor(p*106.))-.5;\n if(dyn>=10){\n  if(abs(P.x)>22.9||P.z>19.54)discard;\n  if(mat==25){float d=length(tex-.5);frag=vec4(.013,.019,.03,.62*(1.-smoothstep(.082,.336,d)));return;}\n  float f1=.52+.38*day+.30*key+.09*n.y;\n  if(P.z<.52&&P.x<4.7)f1+=.31*power;\n  vec3 c=base*f1;\n  if(dyn>=80){\n    float zone=noise(vec2(P.x*.447+P.z*.313,r.y*3.1));\n    if(mat==14){\n     c=mix(vec3(.039,.075,.113),vec3(.27,.398,.49),.16+smoothstep(-.41,.89,r.y)*.58+zone*.18);\n     c+=vec3(.15,.197,.245)*f;\n    }\n    if(mat==10)c+=vec3(.126,.15,.181)*smoothstep(.13,.86,r.y)*(.32+zone*.68)+vec3(.054,.072,.082)*f;\n    c*=.72+.28*smoothstep(0.,.71,P.y);\n  }else{c*=.82+.18*smoothstep(.1,1.65,P.y);c+=vec3(.09,.08,.069)*key*f;}\n  if(mat==20)c=dyn<84&&life.y<.5?vec3(.50,.58,.67):vec3(.92,1.,1.);\n  if(mat==17)c=(dyn<84&&life.y<.5)?vec3(.45,.044,.039):vec3(.97,.113,.043);\n  frag=vec4(c,1.);return;\n }\n if(mat==29){float sparkle=noise(vec2(P.z*72.,tick*3.+P.y*8.));frag=vec4(.55+.41*sparkle,.87+.13*sparkle,1.,.49+sparkle*.42);return;}\n if(mat==30){frag=vec4(.31+.45*hash(vec2(P.y,tick)),.81,1.,1.);return;}\n if(mat==31){frag=vec4(.12,.54+noise(P.xz*10.+tick*5.)*.42,1.,1.);return;}\n if(mat==32){frag=vec4(life.x>.5?vec3(1.,.07,.01):vec3(.034,.41,.39),1.);return;}\n if(mat==22){frag=vec4(mix(vec3(1.,.927,.735),vec3(.52,.535,.57),day),1.);return;}\n if(mat==13)base*=.968+grain*.084+noise(p*7.13)*.067;\n if(mat==21)base*=.943+grain*.32+noise(p*.62)*.085;\n if(mat==23){\n   vec2 wood=vec2(p.x*.541,p.y*4.);\n   wood.x+=floor(wood.y)*.419;\n   base*=.918+hash(floor(wood))*.145+grain*.085+.084*noise(p*vec2(2.,74.))-ridge(wood)*.128;\n }\n if(mat==0||mat==3){\n  base*=1.+grain*.087+(noise(p*3.2)-.5)*.047+(noise(p*28.)-.5)*.057;\n  if(mat==3){\n   vec2 tile=p*(P.x>4.?1.5:1.1);\n   base*=.97+hash(floor(tile))*.055-ridge(tile)*.188;\n  }\n  if(mat==0&&abs(n.y)<.3&&P.y>0.&&P.z>1.25&&P.z<1.32&&abs(P.x-2.12)<.985){\n    base*=.883+noise(vec2(P.x*2.5,P.y*32.))*.174;}\n }else if(mat==1||mat==18){\n  if(abs(n.y)>.6||(P.x>5.&&P.y<3.5&&P.z>0.))p=p.yx;\n  p.x+=noise(p*3.)*.015;\n  base*=.80+.22*noise(p*vec2(90.,4.))+.135*noise(p*vec2(12.,.413))+.13*grain;\n }else if(mat==2||mat==4){\n  base*=.86+.24*noise(p*1.93)+grain*.369;\n  if(mat==4){key=.15+.76*key;amb=.034+amb;}\n }else if(mat==5){\n  vec3 reflection=mix(vec3(.064,.129,.218),vec3(.484,.676,.847),day);\n  reflection+=vec3(.11,.16,.194)*smoothstep(.23,.7,-r.y);\n  float streak=smoothstep(.95,.995,abs(sin(dot(P,vec3(.61,.45,.52)))));\n  reflection+=.10*streak;\n  frag=vec4(reflection,min(.64,.147+f*.62+day*.192));return;\n }else if(mat==6){\n  vec2 uv=P.xz;\n  float w=wave(uv);vec2 q=uv+w*.129;\n  vec2 edge=min(q-vec2(-9.45,3.43),vec2(-1.76,8.38)-q);\n  float border=clamp(min(edge.x,edge.y)*1.54,0.,1.);\n  vec3 water=mix(vec3(.026,.219,.286),vec3(.004,.659,.791),max(day,light.w));\n  float c=abs(sin(14.*q.x+noise(q*4.)*6.)*.53+sin(19.*q.y+noise(q*5.1)*5.)*.47);\n  water*=.72+border*.212+.083*smoothstep(.83,1.,c)+.505*w-ridge(q*6.38)*.052;\n  float led=0.;\n  for(int j=0;j<4;j++){\n   float x=-8.68+float(j)*2.105;\n   led+=.12/(.126+dist2((q-vec2(x,3.46))*vec2(1.48,.76)))+.119/(.124+dist2((q-vec2(x,8.36))*vec2(1.7,.92)));\n  }\n  water+=light.w*vec3(.39,.75,.75)*led;\n  float refl=(noise(vec2((uv.x+1.91*w-uv.y*.58)*3.,.59))*.92)*pow(max(0.,1.-edge.y*.53),2.);\n  water=mix(water,vec3(.995,.70,.46)*power,refl*.65);\n  water+=vec3(.46,.74,.89)*smoothstep(.185,.425,w)*.72;\n  if(house.y>.5&&uv.x< -7.8){\n    float s1=length((uv-vec2(-8.777,4.3))*vec2(1.66,.58));\n    float s2=length((uv-vec2(-8.777,6.6))*vec2(1.66,.58));\n    float l=min(s1,s2);\n    float foam=1.-smoothstep(.14,.69,l);\n    water+=vec3(.59,.66,.58)*foam*(.25+.7*noise(uv*43.+tick*5.))+.075*(1.-smoothstep(.15,1.2,l))*sin(l*36.-tick*6.);\n  }\n  water=mix(water,water.brg,party*.62);\n  frag=vec4(water,1.);return;\n }else if(mat==9){\n  vec2 solar=P.xz*vec2(4.055,5.12);\n  base+=vec3(.042,.092,.18)*(r.y*.76+.324)+vec3(.30,.355,.429)*ridge(solar);\n }else if(mat==14){\n  base=mix(base,vec3(.498,.607,.72),.63*smoothstep(-.37,.89,r.y));\n }else if(mat==19){\n  base*=.92+.079*sin(P.y*46.)+grain*.112;\n }\n vec3 sky=mix(vec3(.185,.282,.447),vec3(.746,.833,.959),day);\n vec3 direct=mix(vec3(.205,.259,.298),vec3(.85,.74,.56),day);\n vec3 l=sky*(amb*.98+.032)+direct*(key*sun);\n vec3 lamp=mix(vec3(1.,.466,.145),vec3(.91,.21,.946),party);\n vec3 warm=lamp*(a.b*5.39*power);\n warm+=mix(vec3(1.,.6,.21),vec3(.17,.475,1.),party)*(a.a*4.17*path);\n if(P.y>.24&&P.z<.69&&P.z>-7.1&&P.x> -9.1&&P.x<(P.y>4.?5.78:4.5)){\n  warm+=lamp*(.143+.23*amb)*power;\n }\n if(mat==4)warm*=1.16;\n if(mat==19)warm+=lamp*power*.39;\n if(mat==6)warm=vec3(0.);\n vec3 rgb=base*sqrt(max(l+warm,vec3(.0001)));\n if(mat==10||mat==14||mat==9){\n  rgb+=mix(vec3(.038,.067,.085),vec3(.121,.145,.173),day)*(.35+.65*smoothstep(-.5,.93,r.y))*(.42+.8*f);\n }\n if(mat==7||mat==8||mat==20){\n  float b=mat==7?power:mat==8?path:.3+other.z*.7;\n  rgb=mix(vec3(.22,.234,.238),mat==20?vec3(.88,.97,1.):mix(vec3(1.63,.966,.532),vec3(.72,.28,1.12),party),sqrt(b));\n }\n if(mat==11){\n  vec2 uv=(P.xy-vec2(-5.34,1.986))/vec2(3.7,1.94);\n  float k=tick*.53;\n  vec3 tv=mix(vec3(.989,.462,.107),vec3(.04,.206,.588),smoothstep(-.18,.5,uv.y));\n  if(length((uv-vec2(.137+.102*sin(k),.107))*vec2(1.9,1.))<.106)tv=vec3(1.,.921,.618);\n  if(uv.y<.072*sin(19.*uv.x+.4*k)-.048+.066*cos(9.*uv.x))tv=vec3(.25,.187,.364);\n  if(uv.y<-.163)tv=vec3(.19,.486,.706)+.109*noise(uv*vec2(18.,90.)+k);\n  if(uv.y<-.227+.191*sin(6.*uv.x+.091*k))tv=vec3(.02,.083,.145);\n  rgb=mix(vec3(.04,.071,.12),tv,other.y);\n }\n if(mat==9&&life.z<.5)rgb*=.65;\n if(house.x>.5&&P.y>.29&&P.z<.5&&P.z>-7.25&&P.x>-9.27&&P.x<4.6&&mat!=11)rgb+=base*vec3(.152,.162,.172)*(.53+day*.49);\n if(life.x>.5){\n  float spill=1./(1.+.86*dist2(P.xz-vec2(4.39,9.51)))+1./(1.+.86*dist2(P.xz-vec2(10.767,9.51)));\n  rgb+=vec3(.348,.026,.004)*spill*(.74+.24*sin(5.*tick));}\n if(mat==12)rgb=mix(vec3(.17),vec3(.16,1.,.792),other.z);\n if(mat==16)rgb=mix(vec3(.098,.132,.173),vec3(.172,1.,.89),other.x);\n if(mat==17)rgb=vec3(.52,.079,.024);\n if(P.y<-.1&&P.y>-.66)rgb+=vec3(.037,.059,.078)*(.63-P.y);\n rgb=mix(rgb,1.-exp(-rgb*1.65),smoothstep(.67,1.56,rgb));\n frag=vec4(pow(max(rgb,vec3(0.)),vec3(1.029)),1.);\n}\n"];
 ;
 'use strict';
 const glyphs={
@@ -756,7 +785,9 @@ const VillaLife=(()=>{
   joints[id+2].spin=spin;
  }
  function vehicle(t){
-  if(t<4.1||t>=122.36)return null;
+  if(t<2.2||t>=123.5)return null;
+  if(t<4.1){const q=progress(t,2.2,4.1),q2=q*q,q3=q2*q,T=1.9;return [(2*q3-3*q2+1)*22.8+(q3-2*q2+q)*(-5.2*T)+(-2*q3+3*q2)*15.64+(q3-q2)*(-2.26*T),13.342,-pi/2];}
+  if(t>=122.36){const d=t-122.36;return [Math.min(22.8,15.78+3.71*d+1.98*d*d),16.382,pi/2];}
   if(t<5.89)return [mix(15.64,11.598,progress(t,4.1,5.89)),13.342,-pi/2];
   if(t<8.96){let a=progress(t,5.89,8.96)*pi*.5;return[11.598-4.14*Math.sin(a),9.202+4.14*Math.cos(a),-pi/2-a];}
   if(t<12.98){const f=progress(t,8.96,12.98);return[7.458,mix(9.202,4.62,1-(1-f)*(1-f)),-pi];}
@@ -820,7 +851,7 @@ const VillaLife=(()=>{
   const cur=schedule[i],next=schedule[i+1],value=Math.floor(mix(cur[1],next[1],progress(t,cur[0],next[0])))%1440;
   return {i,clock:('0'+Math.floor(value/60)).slice(-2)+':'+('0'+value%60).slice(-2),title:cur[2],text:cur[3],icon:cur[4]};
  }
- function traffic(t,starts){for(let s of starts){let a=(len+t-s)%len;if(a<7.3)return a/7.3;}return -1;}
+ function traffic(t,starts,d=8){for(let s of starts){let a=(len+t-s)%len;if(a<d)return a/d;}return -1;}
  function actors(t,rig){
   rig.fill(null);
   const p=vehicle(t);
@@ -828,20 +859,20 @@ const VillaLife=(()=>{
   const delta= t<50?(p?Math.min(23,13.342-p[1]+15.54-p[0]):0):t<109.6?19.58:(p?19.58-(p[1]-4.62)+(p[0]-7.458):0);
   car(rig,80,p,opening,delta/.414);
   const west=traffic(t,[129.6,15,26,39,51.1,72,83,95,103.2]),east=traffic(t,[2,17.1,32.73,43,56.8,68,82,92,101.7,121.15]);
-  if(west>=0)car(rig,84,[mix(15.75,-15.75,west),13.37,-pi/2],0,west*76,.926);
-  if(east>=0)car(rig,88,[mix(-15.75,15.75,east),16.349,pi/2],0,east*76,.985);
+  if(west>=0)car(rig,84,[mix(23,-23,west),13.37,-pi/2],0,west*111,.926);
+  if(east>=0)car(rig,88,[mix(-23,23,east),16.349,pi/2],0,east*111,.985);
   const taxi=traffic(t,[6.392,22,37.839,48.5,76.56,87.32,97.195,126]);
-  if(taxi>=0)car(rig,92,[mix(-15.75,15.75,taxi),16.349,pi/2],0,taxi*76,.835);
+  if(taxi>=0)car(rig,92,[mix(-23,23,taxi),16.349,pi/2],0,taxi*111,.835);
   const pose=poseAt(t);human(rig,20,t,pose[0],0,...pose.slice(1));
-  for(const start of [130,26,78]){
+  for(const start of [26,78]){
    const dt=(t-start+len)%len;
-   if(dt<21.44)human(rig,33,t,[-13.6+dt*1.269,.051,10.769,pi/2,1],1,dt*1.269);
+   if(dt<36.2)human(rig,33,t,[-23+dt*1.269,.051,10.769,pi/2,1],1,dt*1.269);
   }
-  for(const start of [2.91,35.613,85.24,106.06]){
+  for(const start of [2.91,35.613,85.24]){
    const dt=(t-start+len)%len;
-   if(dt<18.479)human(rig,46,t,[13.591-dt*1.471,.041,18.38,-pi/2,1],2,dt*1.471);
+   if(dt<31.27)human(rig,46,t,[23-dt*1.471,.041,18.38,-pi/2,1],2,dt*1.471);
   }
-  const intruder=path(t,[[60.16,13.512,10.869,.04,-pi/2],[65.551,5.42,10.64,.04],[66.407,4.535,10.306,.04,pi],[68.9,4.535,10.306,.04,pi],[69.88,5.53,10.998,.04],[74.4,13.58,11.042,.04]]);
+  const intruder=path(t,[[55.15,21,10.869,.04,-pi/2],[60.16,13.512,10.869,.04,-pi/2],[65.551,5.42,10.64,.04],[66.407,4.535,10.306,.04,pi],[68.9,4.535,10.306,.04,pi],[69.88,5.53,10.998,.04],[74.4,13.58,11.042,.04],[79.4,21.08,11.042,.04]]);
   if(intruder)human(rig,59,t,intruder.p,3,intruder.step,0,pulse(t,66.34,67.94,.466));
   return p;
  }
@@ -856,7 +887,7 @@ const VillaLife=(()=>{
   const zone=within(t,81.2,85.44)?1:within(t,85.44,89.21)?2:0;
   const garden=(!day&&!within(t,53.7,80.45))||alarmEvent;
   const light=alarmEvent?100:tv?31:within(t,53.7,78.6)?5:day?(awake?37:2):awake?95:63;
-  return {light,tv,alarmEvent,dayLevel,day,gate,blinds:within(t,52.756,78.5)?0:tv?19:96,lock:!(within(t,17.58,21.56)||within(t,99.85,103.62)),garden,alarm:!present||within(t,55.32,79.835),zone,water:!!zone,charge:within(t,55.67,98.22),filter:within(t,88.946,96.78)||within(t,11.1,44.12),pool:!day&&(!within(t,53,78.64)||alarmEvent),gas:awake,stove,tap,supply:present,curtain:awake,headlamps:within(t,4.1,13.367)||within(t,108,122),temp:awake?23:present?20:18,party:false,garage:false,solar:true,camera:true,smoke:true,moisture:Math.round(32+39*pulse(t,81.2,131.7,8.44)),rain:false};
+  return {light,tv,alarmEvent,dayLevel,day,gate,blinds:within(t,52.756,78.5)?0:tv?19:96,lock:!(within(t,17.58,21.56)||within(t,99.85,103.62)),garden,alarm:!present||within(t,55.32,79.835),zone,water:!!zone,charge:within(t,55.67,98.22),filter:within(t,88.946,96.78)||within(t,11.1,44.12),pool:!day&&(!within(t,53,78.64)||alarmEvent),gas:awake,stove,tap,supply:present,curtain:awake,headlamps:within(t,2.2,13.367)||within(t,108,123.5),temp:awake?23:present?20:18,party:false,garage:false,solar:true,camera:true,smoke:true,moisture:Math.round(32+39*pulse(t,81.2,131.7,8.44)),rain:false};
  }
  // Rigid parts are transformed from immutable source vertices on every pose.
  class Stage{
@@ -920,6 +951,343 @@ const VillaLife=(()=>{
 
 ;
 'use strict';
+
+'use strict';
+/* SmartSystem — living neighbourhood around the villa island (roads, neighbours, skyline, traffic). */
+const VillaEnv=(()=>{
+ let seed=91731;const rnd=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*(seed/2147483647);};
+ const pick=a=>a[Math.floor(rnd()*a.length)];
+ const hex=h=>[(h>>16&255)/255,(h>>8&255)/255,(h&255)/255];
+ const IX0=-13,IX1=13,IZ0=-9.86,IZ1=19.54;           // island footprint
+ const FAR=175;
+ // vertex: pos3 nrm3 col3 mat1 anc3 car1 = 14 floats
+ const S=[],G=[];
+ function quad(out,a,b,c,d,n,col,mat,anc,car){for(const p of [a,b,c,a,c,d])out.push(p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2],mat,anc[0],anc[1],anc[2],car);}
+ function box(x0,x1,y0,y1,z0,z1,col,mat=0,anc=null,car=0,out=S,top=null){
+  anc=anc||[0,0,0];const tc=top||col;
+  quad(out,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,1,0],tc,top?mat===1||mat===2?9:mat:mat,anc,car);
+  quad(out,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0,1],col,mat,anc,car);
+  quad(out,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0,-1],col,mat,anc,car);
+  quad(out,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[1,0,0],col,mat,anc,car);
+  quad(out,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[-1,0,0],col,mat,anc,car);
+ }
+ function flat(x0,x1,z0,z1,y,col,mat=0){quad(S,[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0],[0,1,0],col,mat,[0,0,0],0);}
+ function glow(x,z,r,col,y=.075,car=0,lx=null,lz=null){
+  quad(G,[x-r,y,z+r],[x+r,y,z+r],[x+r,y,z-r],[x-r,y,z-r],[0,1,0],col,20,[lx??x,lz??z,r],car);
+ }
+ // ---- ground (everything outside the island) ----
+ const ground=hex(0x3d444d),grass=hex(0x5b7a3a),grass2=hex(0x4f6f34),walk=hex(0xafada7),walk2=hex(0xabaeb4),curb=hex(0xe1d6c7);
+ const asph=hex(0x464c55),line=hex(0xeee6c9);
+ flat(-FAR,IX0,-FAR,50.8,-.06,ground);flat(IX1,FAR,-FAR,50.8,-.06,ground);
+ flat(IX0,IX1,-FAR,IZ0,-.06,ground);flat(IX0,IX1,IZ1,50.8,-.06,ground);
+ // road helper along x (z0..z1 carriage way) with sidewalks & curbs
+ function roadX(xa,xb,z0,z1,skip){
+  const seg=(a,b)=>{
+   box(a,b,-.06,-.039,z0,z1,asph,0);
+   box(a,b,-.06,-.024,z0+.11,z0+.16,line,8);box(a,b,-.06,-.024,z1-.18,z1-.13,line,8);
+   const mid=(z0+z1)/2;
+   for(let x=Math.ceil(a/5)*5;x<b-2.4;x+=5)box(x,x+2.4,-.06,-.024,mid-.035,mid+.035,line,8);
+   box(a,b,-.06,.034,z0-1.93,z0-.1,walk,0);box(a,b,-.06,.064,z0-.16,z0+.06,curb,0);
+   box(a,b,-.06,.026,z1+.0,z1+1.58,walk2,0);box(a,b,-.06,.064,z1-.04,z1+.11,curb,0);
+  };
+  if(skip){seg(xa,skip[0]);seg(skip[1],xb);}else seg(xa,xb);
+ }
+ function roadZ(x0,x1,za,zb,gaps){
+  let cuts=[[za,zb]];
+  for(const [g0,g1] of gaps||[]){cuts=cuts.flatMap(([a,b])=>g1<=a||g0>=b?[[a,b]]:[[a,g0],[g1,b]].filter(([p,q])=>q-p>.1));}
+  for(const [a,b] of cuts){
+   box(x0,x1,-.06,-.039,a,b,asph,0);
+   const mid=(x0+x1)/2;
+   for(let z=Math.ceil(a/5)*5;z<b-2.4;z+=5)box(mid-.035,mid+.035,-.06,-.024,z,z+2.4,line,8);
+   box(x0-1.8,x0,-.06,.034,a,b,walk,0);box(x1,x1+1.8,-.06,.034,a,b,walk,0);
+  }
+ }
+ // main street continues both ways (same profile as the island street)
+ const CR=[-46,-38,38,46];                                   // cross streets x ranges
+ roadX(-FAR,IX0,11.83,17.96,[CR[0],CR[1]]);roadX(IX1,FAR,11.83,17.96,[CR[2],CR[3]]);
+ // crossings: junction squares
+ for(const [a,b] of [[CR[0],CR[1]],[CR[2],CR[3]]]){box(a,b,-.06,-.039,9.9,19.54,asph,0);
+  for(let i=0;i<7;i++){const z=12.3+i*.78;box(a-2.6,a-.6,-.06,-.024,z,z+.42,line,8);box(b+.6,b+2.6,-.06,-.024,z,z+.42,line,8);}}
+ // back road and front boulevard road
+ roadX(-FAR,FAR,-21.6,-15.4,null);
+ roadX(-FAR,FAR,36.2,42.4,null);
+ // cross streets along z
+ roadZ(CR[0],CR[1],-FAR,FAR,[[9.9,19.54],[-23.6,-13.4],[34.2,44.0]]);roadZ(CR[2],CR[3],-FAR,FAR,[[9.9,19.54],[-23.6,-13.4],[34.2,44.0]]);
+ for(const x0 of [CR[0],CR[2]])for(const [a,b] of [[-23.6,-13.4],[34.2,44.0]])box(x0,x0+8,-.06,-.039,a,b,asph,0);
+
+ // ---- trees, lamps, hedges ----
+ const leaf=[0x4d7a35,0x5a8a3a,0x3f6b2f,0x6b9440,0x4a7d3e].map(hex),trunk=hex(0x5b4636),lampC=hex(0x23282f),lampH=hex(0xfff1d0);
+ function tree(x,z,h=rnd(4,7),r=rnd(1.4,2.2)){
+  const anc=[x,z,h+r*.6];
+  box(x-.13,x+.13,0,h*.55,z-.13,z+.13,trunk,0,anc);
+  const c=pick(leaf);
+  for(let k=0;k<3;k++){const cx=x+rnd(-.5,.5),cz=z+rnd(-.5,.5),cy=h*.55+r*.55+k*r*.42,rr=r*(1-k*.22);
+   // low-poly crown: octahedron with jitter
+   const P=[[cx+rr,cy,cz],[cx-rr,cy,cz],[cx,cy+rr*.95,cz],[cx,cy-rr*.7,cz],[cx,cy,cz+rr],[cx,cy,cz-rr]].map(p=>[p[0]+rnd(-.2,.2),p[1]+rnd(-.15,.15),p[2]+rnd(-.2,.2)]);
+   const F=[[0,2,4],[4,2,1],[1,2,5],[5,2,0],[4,3,0],[1,3,4],[5,3,1],[0,3,5]];
+   for(const [a,b,d] of F){const A=P[a],B=P[b],D=P[d];
+    const u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],v=[D[0]-A[0],D[1]-A[1],D[2]-A[2]];
+    let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)||1;n=n.map(q=>q/l);
+    const col=c.map(q=>q*rnd(.88,1.12));
+    for(const p of [A,B,D])S.push(p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2],7,anc[0],anc[1],anc[2],0);}
+  }
+ }
+ function lamp(x,z,dir=1){
+  const anc=[x,z,5.6];
+  box(x-.07,x+.07,0,5.6,z-.07,z+.07,lampC,0,anc);
+  box(x-.06,x+.06,5.5,5.6,z,z+dir*1.3,lampC,0,anc);
+  box(x-.16,x+.16,5.42,5.5,z+dir*1.05,z+dir*1.45,lampH,3,anc);
+  glow(x,z+dir*1.25,5.2,hex(0xffc98a));
+ }
+ function hedge(x0,x1,z0,z1,h=.9){box(x0,x1,0,h,z0,z1,hex(0x426b31),7,[(x0+x1)/2,(z0+z1)/2,h]);}
+ // street lamps along the main street (skip the island)
+ for(let x=-FAR+6;x<FAR;x+=14){if(Math.abs(x)<16)continue;if(x>CR[0]-3&&x<CR[1]+3||x>CR[2]-3&&x<CR[3]+3)continue;lamp(x,10.35,1);lamp(x+7,19.0,-1);}
+ for(let x=-FAR+3;x<FAR;x+=16){lamp(x,-14.6,-1);lamp(x+8,-22.3,1);lamp(x,35.4,1);lamp(x+8,43.2,-1);}
+ for(let z=-FAR+5;z<FAR;z+=15){if(z>6&&z<23||z>-25&&z<-12||z>32&&z<46)continue;lamp(CR[0]-1.1,z,1);lamp(CR[3]+1.1,z+7,1);lamp(CR[2]-1.1,z,1);lamp(CR[1]+1.1,z+7,1);}
+
+ // ---- neighbour villas on both sides of the island ----
+ const plaster=[0xeeeae2,0xe4ddd1,0xd9d4cb,0x9aa0a6,0x5c636b,0xc9b9a2].map(hex),woodC=hex(0x8a5a3c),roofC=hex(0x41464d),poolC=hex(0x1aa6c4);
+ function villa(x0,x1,z0,z1){
+  // plot
+  flat(x0,x1,z0,z1,.006,rnd()<.5?grass:grass2);
+  hedge(x0+.3,x1-.3,9.25,9.75,.95);
+  const w=x1-x0,cx=(x0+x1)/2,cz=(z0+z1)/2-1.2;
+  const a=pick(plaster),b=rnd()<.5?woodC:pick(plaster),H1=3.4,H2=3.2;
+  const gx0=cx-w*.32,gx1=cx+w*.3,gz0=cz-4.2,gz1=cz+3.6;
+  const anc=[cx,cz,H1+H2+.6];
+  box(gx0,gx1,0,H1,gz0,gz1,a,1,anc,0,S,hex(0x8d9298));
+  const ux0=gx0+rnd(-1,1.6),ux1=gx1-rnd(-.5,2.2),uz0=gz0+.4,uz1=gz1-rnd(.2,1.4);
+  box(ux0-.4,ux1+.4,H1,H1+.25,uz0-.4,uz1+.6,roofC,0,anc);
+  box(ux0,ux1,H1+.25,H1+.25+H2,uz0,uz1,b,1,anc,0,S,hex(0x8d9298));
+  box(ux0-.5,ux1+.5,H1+.25+H2,H1+.6+H2,uz0-.5,uz1+.7,roofC,0,anc);
+  if(rnd()<.6){const px=rnd()<.5?gx0-.5:gx1+.5,pw=Math.min(5,w*.18);flat(px<cx?px-pw:px,px<cx?px:px+pw,gz1+.6,gz1+4.6,.03,poolC,4);}
+  // drive & garden
+  flat(cx+w*.18,cx+w*.33,gz1,9.25,.012,hex(0x9c9a95));
+  for(let i=0;i<3;i++)tree(rnd(x0+1.5,x1-1.5),rnd(z0+1,gz0-.5));
+  tree(rnd(x0+1,cx-2),rnd(gz1+1,8.4),rnd(3.5,5),rnd(1,1.5));
+  box(cx+w*.06,cx+w*.08,0,.9,9.0,9.1,lampC,0,[cx,9,1]);glow(cx+w*.07,8.4,2.4,hex(0xffd29a));
+ }
+ const PLOTS=[[14.2,37.2],[47.2,69.5],[71,93.5],[95,118],[119.5,142],[143.5,166]];
+ for(const [a,b] of PLOTS){villa(a,b,-9.86,9.9);villa(-b,-a,-9.86,9.9);}
+ // back gardens line before the back road
+ hedge(-FAR,FAR,-13.25,-12.85,1.1);
+ for(let x=-FAR+4;x<FAR;x+=9){if(Math.abs(x)<13.5)continue;tree(x+rnd(-2,2),rnd(-12.6,-10.4),rnd(4,6),rnd(1.2,1.8));}
+ for(let x=-11;x<12;x+=5.5)tree(x+rnd(-1,1),rnd(-12.5,-11),rnd(4.5,6.5),rnd(1.3,1.9));
+
+ // ---- city skyline behind ----
+ const towerG=[0x6f8195,0x55677c,0x7d8c9b,0x4b5a6a].map(hex),stoneB=[0xcfc6b8,0xb9b0a3,0xd8d2c8,0x9da3a8,0x8b8478,0xe2dbcf].map(hex);
+ function building(x0,x1,z0,z1,h,glass){
+  const rr=Math.hypot(Math.max(Math.abs((x0+x1)/2)-6,0),Math.max(Math.abs((z0+z1)/2-4.86)-10,0));h=Math.min(h,Math.max(6,.55*(rr-6)));
+  const anc=[(x0+x1)/2,(z0+z1)/2,h];
+  const col=glass?pick(towerG):pick(stoneB),roof=hex(0x3a3f46);
+  box(x0,x1,0,h,z0,z1,col,glass?2:1,anc,0,S,roof);
+  if(h>18&&rnd()<.55){const i=rnd(1.2,2.5),hx=Math.min(rnd(4,12),h*.25);box(x0+i,x1-i,h,h+hx,z0+i,z1-i,col,glass?2:1,[anc[0],anc[1],h+12],0,S,roof);}
+  box(x0+.8,x0+2.4,h,h+1.1,z0+.8,z0+2.2,hex(0x6a6f76),0,anc);
+  if(h>30){const cx=(x0+x1)/2,cz=(z0+z1)/2;box(cx-.08,cx+.08,h,h+7,cz-.08,cz+.08,hex(0x8a9098),0,[cx,cz,h+7]);box(cx-.18,cx+.18,h+7,h+7.35,cz-.18,cz+.18,hex(0xff3b30),11,[cx,cz,h+7.4]);}
+ }
+ for(let bz=-27;bz>-FAR+8;bz-=24){
+  for(let bx=-FAR+4;bx<FAR-20;bx+=22){
+   if(bx<CR[1]+2&&bx+18>CR[0]-2||bx<CR[3]+2&&bx+18>CR[2]-2)continue;
+   const far=Math.min(1,(-bz-20)/90),lots=rnd()<.5?1:2;
+   for(let i=0;i<lots;i++){
+    const w=lots===1?18:8.6,x0=bx+i*9.4,x1=x0+w,dz=rnd(15,19);
+    const h=(lots===1?10:8)+rnd(0,10)+far*rnd(6,46)+(Math.abs(bx)<40?far*rnd(0,22):0);
+    building(x0,x1,bz-dz,bz,h,h>24&&rnd()<.6);
+   }
+   box(bx-1,bx+19,-.06,.03,bz-20,bz+1,hex(0x8e9096),0);
+  }
+ }
+ // front: park, then low houses beyond the boulevard road
+ flat(-FAR,FAR,19.54,34.2,.004,grass2);
+ for(let x=-FAR+6;x<FAR;x+=7.5){if(x>CR[0]-2&&x<CR[1]+2||x>CR[2]-2&&x<CR[3]+2)continue;tree(x+rnd(-1.5,1.5),rnd(23,31),rnd(4,6.5),rnd(1.3,2));}
+ for(let x=-FAR+3;x<FAR;x+=11)box(x,x+1.8,0,.45,20.6,21.1,hex(0x6b4f38),0,[x,20.8,.45]);
+ hedge(-FAR,FAR,19.9,20.3,.55);
+ // promenade + Caspian sea in front
+ box(-FAR,FAR,-.06,.03,44,50.5,hex(0xc8c2b6),0);
+ for(let x=-FAR+5;x<FAR;x+=6)box(x,x+.08,-.06,.035,44,50.5,hex(0xa9a397),0);
+ box(-FAR,FAR,-.06,.55,50.5,50.8,hex(0xd9d3c7),0);
+ for(let x=-FAR+8;x<FAR;x+=12){lamp(x,49.6,-1);}
+ for(let x=-FAR+2;x<FAR;x+=9){const px=x+rnd(-1,1),pz=rnd(45,47.5),h=rnd(5.5,8);const anc=[px,pz,h+1];
+  box(px-.12,px+.12,0,h,pz-.12,pz+.12,hex(0x7a6047),0,anc);
+  for(let k=0;k<6;k++){const a=k/6*Math.PI*2+rnd(-.2,.2),L=rnd(1.6,2.3),dx=Math.sin(a),dz=Math.cos(a);
+   const P0=[px,h+.1,pz],P1=[px+dx*L-dz*.35,h-.55,pz+dz*L+dx*.35],P2=[px+dx*L+dz*.35,h-.55,pz+dz*L-dx*.35],c=pick(leaf);
+   for(const q of [P0,P1,P2])S.push(q[0],q[1],q[2],0,1,0,c[0],c[1],c[2],7,anc[0],anc[1],anc[2],0);}}
+ flat(-FAR,FAR,50.8,FAR,-.25,hex(0x0e4a63),15);
+ // ---- traffic (moving cars in uniform slots) ----
+ const carCols=[0xf2f2f0,0xc9ccd1,0x1d1f24,0x3a3f47,0x1f3557,0x8e1b1b,0xd8cdb8,0x6d7378,0xf2f2f0,0x2b2d31].map(hex);
+ const LANES=[];
+ // [axis 'x'|'z', fixed coord, from, to, speed, count]
+ LANES.push(['x',-17.0,-FAR,FAR,10.5,9],['x',-20.0,FAR,-FAR,9.6,9],['x',37.8,-FAR,FAR,9.8,7],['x',40.8,FAR,-FAR,11,7],
+            ['z',CR[0]+2,FAR,-FAR,9,6],['z',CR[1]-2,-FAR,FAR,10,6],['z',CR[2]+2,FAR,-FAR,9.4,6],['z',CR[3]-2,-FAR,FAR,10.4,6],['x',72,-FAR,FAR,2.6,2],['x',96,FAR,-FAR,3.1,2]);
+ const CARS=[];let id=0;
+ function carMesh(k,col){
+  const t=pick(['sedan','sedan','suv','hatch']),L=t==='suv'?4.7:t==='hatch'?3.9:4.6,Wd=1.85,h0=.28,h1=t==='suv'?1.05:.88,h2=t==='suv'?1.75:1.42;
+  const glass=hex(0x1a2430),dark=hex(0x101215),anc=[0,0,0];
+  box(-Wd/2,Wd/2,h0,h1,-L/2,L/2,col,4,anc,k,S);
+  box(-Wd/2+.12,Wd/2-.12,h1,h2,-L/2+(t==='hatch'?.5:.95),L/2-(t==='suv'?.75:1.25),glass,5,anc,k,S);
+  box(-Wd/2+.14,Wd/2-.14,h2-.03,h2+.02,-L/2+(t==='hatch'?.6:1.05),L/2-(t==='suv'?.85:1.35),col,4,anc,k,S);
+  for(const sx of [-1,1])for(const sz of [-1,1])box(sx*Wd/2-(sx>0?.24:-.0),sx*Wd/2+(sx>0?0:.24),0,.6,sz*L*.31-.33,sz*L*.31+.33,dark,0,anc,k,S);
+  box(-Wd/2+.15,-Wd/2+.55,h1-.28,h1-.12,L/2-.02,L/2+.03,hex(0xfffbe8),12,anc,k,S);box(Wd/2-.55,Wd/2-.15,h1-.28,h1-.12,L/2-.02,L/2+.03,hex(0xfffbe8),12,anc,k,S);
+  box(-Wd/2+.12,-Wd/2+.5,h1-.26,h1-.12,-L/2-.03,-L/2+.02,hex(0xff2a22),13,anc,k,S);box(Wd/2-.5,Wd/2-.12,h1-.26,h1-.12,-L/2-.03,-L/2+.02,hex(0xff2a22),13,anc,k,S);
+  // headlight pool (local coords, in front of the car) and soft shadow
+  quad(G,[-2.2,.02,L/2+8.5],[2.2,.02,L/2+8.5],[1.1,.02,L/2+.2],[-1.1,.02,L/2+.2],[0,1,0],hex(0xfff3d6),21,[0,L/2,8.5],k);
+  quad(S,[-Wd/2-.15,.008,L/2+.15],[Wd/2+.15,.008,L/2+.15],[Wd/2+.15,.008,-L/2-.15],[-Wd/2-.15,.008,-L/2-.15],[0,1,0],[0,0,0],14,[0,0,0],k);
+ }
+function boatMesh(k){const w=pick([0xf4f4f2,0xe9eef2,0x22364f].map(hex)),anc=[0,0,0];
+  box(-1.3,1.3,-.3,.55,-4.5,4.5,w,4,anc,k,S);box(-.9,.9,.55,1.5,-2.2,1.6,hex(0xf2f2ef),4,anc,k,S);box(-.85,.85,1.0,1.35,1.6,1.65,hex(0x1a2430),5,anc,k,S);
+  box(-.1,.1,.55,.85,4.5,4.6,hex(0xfffbe8),12,anc,k,S);box(-.1,.1,.55,.85,-4.6,-4.5,hex(0xff2a22),13,anc,k,S);
+  quad(G,[-1.6,-.2,-4.6],[1.6,-.2,-4.6],[1.2,-.2,-18],[-1.2,-.2,-18],[0,1,0],hex(0xbfe6f2),22,[0,-4.6,13.4],k);}
+ for(const [ax,c,a,b,v,n] of LANES){
+  for(let i=0;i<n;i++){
+   if(id>=60)break;id++;
+   if(v<4)boatMesh(id);else carMesh(id,pick(carCols));
+   CARS.push({ax,c,a,b,v:v*rnd(.85,1.12),ph:i/n+rnd(-.03,.03)});
+  }
+ }
+ // ---- GL ----
+ const VS=`in vec3 pos;in vec3 nrm;in vec3 col;in float mat;in vec3 anc;in float car;
+uniform vec3 rightV,topV,eye;uniform vec4 frame;uniform vec4 cars[60];
+out vec3 P;out vec3 N;out vec3 C;out vec3 Lc;out vec3 A;flat out int M;out float F;out float D;
+void main(){
+ vec3 v=pos,n=nrm;M=int(mat+.5);C=col;Lc=pos;A=anc;F=1.;
+ int ci=int(car+.5);
+ if(ci>0){vec4 c=cars[ci-1];float a=c.z;mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a));v.xz=r*v.xz+c.xy;n.xz=r*n.xz;if(c.w<.5)v.y-=500.;F=2.;}
+ P=v;N=n;
+ D=-dot(v,eye);
+ float dz=D,az=abs(dz),z=az<30.?dz/40.:sign(dz)*(.75+.24*(1.-exp(-(az-30.)/70.)));
+ gl_Position=vec4((dot(v,rightV)-frame.z)*frame.x,(dot(v,topV)-frame.w)*frame.y,z,1.);
+}`;
+ const FS=`uniform vec4 light;uniform vec3 eye;uniform float tick;uniform vec4 view;
+in vec3 P;in vec3 N;in vec3 C;in vec3 Lc;in vec3 A;flat in int M;in float F;in float D;out vec4 frag;
+float zmap(float d){float a=abs(d);return (a<30.?d/40.:sign(d)*(.75+.24*(1.-exp(-(a-30.)/70.))))*.5+.5;}
+float h21(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float bayer(vec2 p){ivec2 i=ivec2(mod(p,4.));int k=i.x+i.y*4;float t[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);return (t[k]+.5)/16.;}
+void main(){
+ gl_FragDepth=zmap(D);
+ float day=light.x,night=1.-smoothstep(.25,.75,day);
+ vec3 n=normalize(N);
+ float key=max(0.,dot(n,normalize(vec3(-.5,.82,.48))));
+ float r=length(P.xz-vec2(0.,4.86));
+ vec3 base=C;
+ if(M==14){frag=vec4(0.,.01,.02,(.42+.12*day));return;}
+ if(M==7)base*=.82+.36*h21(floor(P.xz*3.1+P.y*2.));
+ if(M==0&&n.y>.9)base*=.95+.08*h21(floor(P.xz*7.));
+ float sh=.24+.56*day+key*(.10+.34*day)+.05*n.y;
+ vec3 c=base*sh;
+ c=mix(c*vec3(.62,.72,.98)+vec3(.006,.012,.03),c,smoothstep(.15,.85,day));
+ if(M==1||M==2){
+  bool side=abs(n.y)<.5;
+  if(side){
+   float along=abs(n.x)>.5?P.z:P.x;
+   vec2 g=M==2?vec2(along/1.55,(P.y-.2)/3.4):vec2(along/2.6,(P.y-.35)/3.3);
+   vec2 cell=floor(g),f=fract(g);
+   float ww=M==2?.08:.24,wh=M==2?.07:.2;
+   vec2 fw=fwidth(g)*1.2;
+   float win=smoothstep(ww-fw.x,ww+fw.x,f.x)*smoothstep(1.-ww+fw.x,1.-ww-fw.x,f.x)*smoothstep(wh-fw.y,wh+fw.y,f.y)*smoothstep(.95-fw.y,.95-wh*.3-fw.y,f.y);
+   if(M==2)win=max(win,.55);
+   float id=h21(cell+A.xy*.37);
+   float lit=step(M==2?.42:.5,id)*night;
+   vec3 dayGlass=mix(vec3(.16,.22,.30),vec3(.52,.62,.72),clamp(.35+.5*(1.-abs(dot(n,eye))),0.,1.));
+   vec3 warm=mix(vec3(1.,.74,.45),vec3(.78,.86,1.),step(.82,h21(cell*1.7+A.yx)))*(1.05+.5*h21(cell+3.1));
+   vec3 nightGlass=vec3(.035,.05,.075);
+   vec3 g2=mix(nightGlass,dayGlass,smoothstep(.2,.8,day));
+   g2=mix(g2,warm,lit);
+   c=mix(c,g2,win);
+  }
+ }
+ if(M==3)c=mix(c,vec3(1.,.9,.7)*2.2,night);
+ if(M==4){vec3 rf=reflect(-eye,n);c=base*(.28+.55*day+key*.35)+vec3(.12,.15,.2)*pow(max(0.,rf.y),3.)*(.3+.7*day);}
+ if(M==5)c=mix(vec3(.025,.035,.05),vec3(.18,.24,.32),day)+vec3(.05)*pow(1.-abs(dot(n,eye)),3.);
+ if(M==12)c=mix(base*.75,vec3(1.,.97,.86)*2.6,night);
+ if(M==13)c=mix(vec3(.45,.05,.04),vec3(1.,.08,.04)*2.2,night);
+ if(M==11)c=vec3(1.,.15,.1)*(.4+2.4*step(.5,fract(tick*.55+A.x*.13))*night);
+ if(M==15){vec2 q=P.xz;float w=sin(q.x*.35+tick*.6)*.5+sin(q.x*.11-q.y*.42+tick*.9)*.5+sin(q.y*.8+q.x*.2-tick*1.3)*.35;
+   vec3 deep=mix(vec3(.02,.05,.09),vec3(.13,.36,.48),smoothstep(.2,.8,day));
+   float spark=pow(max(0.,w*.5+.5),9.)*(.25+.5*day);
+   c=deep*(.85+.15*w)+vec3(.8,.9,1.)*spark;
+   c+=night*vec3(1.,.75,.45)*.18*pow(max(0.,sin(q.x*.9+w*2.)*.5+.5),14.)*smoothstep(90.,52.,q.y);}
+ if(M==9)c=base*(.42+.45*day);
+ if(M==8)c=base*(.42+.5*day);
+ vec3 fogC=mix(vec3(.035,.055,.09),vec3(.64,.77,.86),smoothstep(.2,.8,day));
+ float fog=smoothstep(28.,150.,r+max(0.,P.y)*.6);
+ c=mix(c,fogC,fog*.78);
+ float a=1.-smoothstep(115.,168.,r);
+ if(F>1.5)a*=1.-smoothstep(70.,112.,r);
+ if(A.z>.5){vec3 rd=-eye+vec3(1e-5);vec3 t0=(vec3(-13.,0.,-9.86)-P)/rd,t1=(vec3(13.,8.9,19.54)-P)/rd;vec3 tn=min(t0,t1),tf=max(t0,t1);
+  float n0=max(max(tn.x,tn.y),tn.z),f0=min(min(tf.x,tf.y),tf.z);if(f0>max(n0,0.))a*=.16;}
+ if(view.x>.5){vec2 uv=gl_FragCoord.xy/view.zw;float vg=view.x<1.5?(1.-smoothstep(0.,.62,uv.x))*smoothstep(.45,1.,uv.y):smoothstep(.6,.93,uv.y)*(1.-.35*smoothstep(.55,1.,uv.x));c=mix(c*(1.-.66*vg),mix(c,vec3(.84,.91,.95),.82*vg),smoothstep(.3,.8,day));}
+ frag=vec4(c,a);
+}`;
+ const GFS=`uniform vec4 light;uniform float tick;
+in vec3 P;in vec3 N;in vec3 C;in vec3 Lc;in vec3 A;flat in int M;in float F;in float D;out vec4 frag;
+void main(){
+ {float a=abs(D);gl_FragDepth=(a<30.?D/40.:sign(D)*(.75+.24*(1.-exp(-(a-30.)/70.))))*.5+.5-.00003;}
+ float night=1.-smoothstep(.2,.7,light.x);
+ float a;
+ if(M==21){vec2 q=Lc.xz-A.xy;float u=clamp(q.y/A.z,0.,1.);float w=1.-smoothstep(.0,1.,abs(q.x)/(1.+u*1.4));a=w*(1.-u)*(1.-u)*.55;}
+ else{float d=length(Lc.xz-A.xy)/A.z;a=pow(max(0.,1.-d),2.2)*.5;}
+ float r=length(P.xz-vec2(0.,4.86));
+ a*=night*(1.-smoothstep(100.,160.,r));
+ frag=vec4(C*a,a);
+}`;
+ class Env{
+  constructor(gl){
+   this.gl=gl;
+   const mk=(vs,fs)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,src])=>{const sh=gl.createShader(t);gl.shaderSource(sh,'#version 300 es\nprecision highp float;\nprecision highp int;\n'+src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh);});
+    ['pos','nrm','col','mat','anc','car'].forEach((nm,i)=>gl.bindAttribLocation(p,i,nm));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;};
+   this.p=mk(VS,FS);this.gp=mk(VS,GFS);
+   const data=new Float32Array(S.concat(G));this.nS=S.length/14;this.nG=G.length/14;
+   this.vao=gl.createVertexArray();gl.bindVertexArray(this.vao);
+   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+   const attrs=[['pos',3,0],['nrm',3,12],['col',3,24],['mat',1,36],['anc',3,40],['car',1,52]];
+   this.loc={};
+   for(const pr of [this.p,this.gp])for(const [nm,sz,off] of attrs){const l=gl.getAttribLocation(pr,nm);if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,56,off);}}
+   gl.bindVertexArray(null);
+   const U=p=>{const o={};['rightV','topV','eye','frame','cars','light','tick','view'].forEach(k=>o[k]=gl.getUniformLocation(p,k));return o;};
+   this.u=U(this.p);this.gu=U(this.gp);
+   this.carData=new Float32Array(60*4);
+   if(gl.getError()!==gl.NO_ERROR)throw Error('env upload');
+  }
+  traffic(t){
+   const D=this.carData;
+   CARS.forEach((c,i)=>{
+    const L=Math.abs(c.b-c.a),q=((t*c.v/L+c.ph)%1+1)%1,s=c.a+(c.b-c.a)*q,dir=Math.sign(c.b-c.a);
+    let x,z,ang;
+    if(c.ax==='x'){x=s;z=c.c;ang=dir>0?Math.PI/2:-Math.PI/2;}else{x=c.c;z=s;ang=dir>0?0:Math.PI;}
+    // yield at the main-street junction so cars don't drive through the island traffic too often
+    D[i*4]=x;D[i*4+1]=z;D[i*4+2]=ang;D[i*4+3]=1;
+   });
+  }
+  set(u,v,W,H,day){
+   const gl=this.gl;
+   gl.uniform3fv(u.rightV,v.right);gl.uniform3fv(u.topV,v.top);gl.uniform3fv(u.eye,v.eye);
+   gl.uniform4f(u.frame,2*v.unit/W,2*v.unit/H,(W/2-v.sx)/v.unit,(v.sy-H/2)/v.unit);
+   gl.uniform4fv(u.cars,this.carData);gl.uniform4fv(u.light,day);gl.uniform1f(u.tick,v.time);
+   if(u.view)gl.uniform4f(u.view,v.compact?2:1,0,v.cnv.width,v.cnv.height);
+  }
+  draw(v,V,W,H){
+   const gl=this.gl;this.traffic(performance.now()/1000);
+   gl.useProgram(this.p);gl.bindVertexArray(this.vao);
+   this.set(this.u,v,W,H,V.slice(4,8));
+   gl.enable(gl.BLEND);gl.depthMask(true);
+   gl.drawArrays(gl.TRIANGLES,0,this.nS);
+   gl.bindVertexArray(null);gl.useProgram(v.program);
+  }
+  glow(v,V,W,H){
+   if(V[4]>.8)return;
+   const gl=this.gl;
+   gl.useProgram(this.gp);gl.bindVertexArray(this.vao);
+   this.set(this.gu,v,W,H,V.slice(4,8));
+   gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+   gl.drawArrays(gl.TRIANGLES,this.nS,this.nG);
+   gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+   gl.bindVertexArray(null);gl.useProgram(v.program);
+  }
+ }
+ Env.counts=()=>[S.length/14,G.length/14];
+ return Env;
+})();
+
 /* SmartSystem 3D. The four light-map channels store ambient, daylight,
    indoor and garden light. Model coordinates and all views are local. */
 const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
@@ -1017,6 +1385,7 @@ class VillaViewer{
    ['move','light','other','party','rightV','topV','eye','frame','tick','house','life'].forEach(k=>this.u[k]=gl.getUniformLocation(program,k));
    if(gl.getError()!==gl.NO_ERROR)throw Error('model upload');
    this.ready=true;
+   try{this.env=new VillaEnv(gl);this.el.classList.add('env');}catch(e){console.warn('env',e);this.env=null;}
    this.resize();
    this.cnv.style.opacity='1';this.poster.style.visibility='hidden';
    this.el.dataset.engine='webgl';
@@ -1077,7 +1446,8 @@ class VillaViewer{
  moveTo(key,point=null,zoom=null){
   const [yaw,pitch,z,O]=SPOTS[key]||SPOTS.main;
   this.split=['floor','living','kitchen'].includes(key)?1:key==='bedroom'?-1:0;
-  this.target=[this.cam[0]+((yaw-this.cam[0])%360+540)%360-180,pitch,zoom||z,...(point||O)];
+  const zz=zoom||(this.compact&&z>1.15?1+(z-1)*.58:z);
+  this.target=[this.cam[0]+((yaw-this.cam[0])%360+540)%360-180,pitch,zz,...(point||O)];
   this.velocity=0;this.request();
  }
  zoom(k){
@@ -1088,7 +1458,7 @@ class VillaViewer{
  }
  render(now){
   if(!this.w||!this.h||!this.s)return;
-  if(this.run&&now-this.lastTime<29&&!this.pointer.size){this.request();return;}
+  if((this.run||this.env)&&now-this.lastTime<29&&!this.pointer.size){this.request();return;}
   const dt=clamp((now-this.lastTime)/1000,.001,.198);this.lastTime=now;
   this.onBefore?.(now,dt);
   let moving=false;
@@ -1125,7 +1495,7 @@ class VillaViewer{
   this.right=[c,0,-d];this.top=[-d*u,v,-c*u];this.eye=[d*v,u,c*v];
   const workW=W-(small?0:this.space),workH=H-(small?this.space:0);
   const padTop=small?(this.space?16:Math.min(139,H*.205)):(this.landscape?13:15);
-  const padBottom=small?(this.space?8:Math.min(159,H*.27)):(this.space?12:this.touring?Math.min(156,H*.27):this.landscape?Math.min(84,H*.215):Math.min(124,H*.179));
+  const padBottom=small?(this.space?8:Math.min(this.env?118:159,H*.27)):(this.space?12:this.touring?Math.min(156,H*.27):this.landscape?Math.min(84,H*.215):Math.min(124,H*.179));
   const radius=small?.97:(this.space?.97:.794);
   // Fit steep perspectives to the available height while preserving user zoom.
   const rise=clamp((pitch-22)/44,0,1);
@@ -1133,7 +1503,7 @@ class VillaViewer{
   const fitBase=this.landscape?22.68:(H<640?21.79:20.9);
   const extent=fitBase+rise*(Math.max(27,span+1)-fitBase);
   const fit=Math.min(workW*radius/(small?Math.max(36.6,Math.abs(c)*26+Math.abs(d)*29.5):36.6),(workH-padTop-padBottom)/extent);
-  this.unit=Math.max(5,fit)*zoom;
+  this.unit=Math.max(5,fit)*zoom*(small&&this.env?1.34:1);
   const x=workW*(small?.503:this.space?.5:.529),y=padTop+(workH-padTop-padBottom)*.505;
   this.sx=x-this.unit*dot3(center,this.right);this.sy=y+this.unit*(dot3(center,this.top)-rise*1.31*clamp((1.2-zoom)*5,0,1));
   const V=this.val;
@@ -1154,7 +1524,9 @@ class VillaViewer{
    gl.uniform4f(L.frame,2*this.unit/W,2*this.unit/H,(W/2-this.sx)/this.unit,(this.sy-H/2)/this.unit);
    gl.uniform1f(L.tick,this.time);
    gl.disable(gl.BLEND);gl.drawElements(gl.TRIANGLES,this.solid,gl.UNSIGNED_INT,0);
+   if(this.env)this.env.draw(this,V,W,H);
    gl.enable(gl.BLEND);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,this.trans,gl.UNSIGNED_INT,this.solid*4);
+   if(this.env)this.env.glow(this,V,W,H);
   }else{
    if(!idx&&!this.s.day){
     if(this.s.gate||this.s.garage)idx=18;
@@ -1169,7 +1541,7 @@ class VillaViewer{
   const shadowW=this.unit*37.4,shadowH=this.unit*(u*35+1);
   this.shade.style.cssText='width:'+shadowW+'px;height:'+shadowH+'px;left:'+this.project([0,0,4.86])[0]+'px;top:'+(this.project([0,-.81,4.86])[1])+'px';
   this.drawFX(this.time);this.onFrame(this);this.post?.(now);
-  if(motor||moving||this.pointer.size||this.run)this.request();
+  if(motor||moving||this.pointer.size||this.run||this.env)this.request();
  }
  project(p){return [this.sx+dot3(p,this.right)*this.unit,this.sy-dot3(p,this.top)*this.unit];}
  drawFX(t){
