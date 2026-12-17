@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1520">
+<title>SmartSystem — Ağıllı villa</title>
+<meta name="description" content="İki mərtəbəli ağıllı villanı 360° kəşf edin. Həyət işıqlarını idarə edin, evə gəlişi, qonaq axşamını və mühafizə qrupunun çağırışa reaksiyasını izləyin.">
+<link rel="icon" href="mark.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <a href="#villa" class="brand"><img src="mark.webp" alt=""><span>Smart<b>System</b></span></a>
+ <nav><a href="#villa" class="active">Villa</a><a href="#scenes">Ssenarilər</a><a href="#plan">Həftəlik plan</a><a href="#packs">Paketlər</a></nav>
+ <div class="tools"><button data-act="present" class="present" aria-label="Təqdimatı başlat" title="Ardıcıl təqdimatı başlat"><i data-i="Presentation"></i><span>Təqdimat</span></button><button data-act="info" class="bare" title="İstifadə qaydası" aria-label="İstifadə qaydası"><i data-i="CircleHelp"></i></button><a href="#contact" class="contactButton">Əlaqə </a><button data-act="menu" class="bare mobile" aria-label="Menyu"><i data-i="Menu"></i></button></div>
+</header>
+<main>
+ <section id="villa">
+  <div id="stage">
+   <canvas id="canvas" tabindex="0" aria-label="Siçanla 360 dərəcə döndərilən ağıllı villa"></canvas>
+   <img src="villa.webp" alt="Hovuzlu, iki mərtəbəli villa, axşam görünüşü" class="poster" draggable="false">
+   <div class="shade"></div>
+   <div class="topLeft">
+    <button id="views" aria-label="Görünüş" class="glass" data-act="views"><i data-i="Layers3"></i><span>Görünüş</span><i data-i="ChevronDown"></i></button>
+    <button class="glass" data-act="orbit" title="Avtomatik dövrə"><i data-i="Rotate3d"></i>360°</button>
+   </div>
+   <div class="topRight">
+    <button id="timer" class="glass" data-act="clock"><i data-i="Sunset"></i><span id="timeLabel">19:15</span><i data-i="ChevronDown"></i></button>
+    <button data-act="sound" aria-label="Səsi aç" title="Səsi aç" class="glass circle"><i data-i="VolumeX"></i></button>
+    <button data-act="fullscreen" title="Tam ekran" aria-label="Tam ekran" class="glass circle"><i data-i="Maximize"></i></button>
+   </div>
+   <div class="heroCaption">
+    <div><div class="eyebrow" id="captionStatus">SmartSystem &nbsp; / &nbsp; Lux &nbsp; · &nbsp; 4D</div><h1 id="headline">Ağıllı villa</h1></div>
+    <div class="heroActions"><button class="glass" data-act="explore" id="explore"><i data-i="Orbit"></i>Modeli aç</button><button class="whiteButton" data-story="return"><i data-i="Play"></i>Evə gəliş</button></div>
+   </div>
+   <div id="cameraTools"><button data-act="zoomIn" aria-label="Yaxınlaşdır" title="Yaxınlaşdır"><i data-i="Plus"></i></button><button data-act="zoomOut" aria-label="Uzaqlaşdır" title="Uzaqlaşdır"><i data-i="Minus"></i></button><button data-act="reset" aria-label="Ümumi görünüş" title="Ümumi görünüş"><i data-i="Scan"></i></button></div>
+   <div id="pop" hidden></div>
+   <div id="story" hidden>
+    <div class="trackCaption"><div id="alertNote" hidden></div><div class="eyebrow" id="sceneName"></div><h2 id="now"></h2><p id="desc"></p></div>
+    <div class="transport"><button data-act="pauseStory" title="Fasilə"><i data-i="Pause"></i></button><span id="elapsed"></span><input id="progress" type="range" min="0" max="100" step=".05" value="0" aria-label="Səhnənin vaxtı"><span id="duration"></span><button data-act="speed" id="speed" title="Sürət">1×</button><button data-act="follow" title="Ssenari kamerası" aria-label="Ssenari kamerası"><i data-i="Video"></i></button><button data-act="log" id="logButton" hidden aria-label="Hadisə jurnalı" title="Hadisə jurnalı"><i data-i="ListChecks"></i></button><button data-act="endStory" title="Ssenaridən çıx"><i data-i="X"></i></button></div>
+   </div>
+   <div id="status" role="status" hidden></div>
+  </div>
+  <div id="panel" hidden></div>
+  <div id="dock"><div id="systemList"></div><button data-act="allDevices" id="devices" aria-label="Bütün cihazlar"><i data-i="LayoutGrid"></i><span>Bütün cihazlar</span></button></div>
+ </section>
+ <section class="content" id="scenes">
+  <div class="sectionHead"><div><div class="overline">Gündəlik həyat</div><h2>Villa necə işləyir?</h2></div><button class="outline" data-story="tour"><i data-i="Route"></i>Avtomatik tur</button></div>
+  <div class="stories">
+   <button data-story="return" class="photoCard"><img alt="Sakin avtomobildən düşüb evə yaxınlaşır" src="home.webp"><span><small>İş günləri</small><strong>Evə gəliş</strong></span><i data-i="Play"></i></button>
+   <button data-story="guest" class="photoCard"><img alt="Qonaqlar yemək masası arxasında" src="guest.webp"><span><small>Həftə sonu</small><strong>Qonaq axşamı</strong></span><i data-i="Play"></i></button>
+   <button data-story="street" class="photoCard"><img loading="lazy" alt="Səki, bordürlər və bağ işıqları" src="frames/street.webp"><span><small>Küçə, bordür və cığır</small><strong>Həyət işıqları</strong></span><i data-i="Play"></i></button>
+   <button data-story="security" class="photoCard"><img loading="lazy" alt="Villa girişində mühafizə avtomobili" src="frames/security_28.webp"><span><small>Gecə mühafizəsi</small><strong>İcazəsiz giriş</strong></span><i data-i="Play"></i></button>
+  </div>
+  <div class="securityGuide">
+   <div><div class="overline">Mühafizə ssenarisi</div><h3>Girişdə hərəkət var</h3><p>Sensordan patrulun gəlişinə qədər istənilən mərhələni seçin. Hadisə və cavab müddəti simulyasiyadır.</p></div>
+   <div class="chapters" id="guardChapters"></div>
+  </div>
+  <div id="instant"></div>
+ </section>
+ <section id="plan" class="content">
+  <div class="sectionHead"><div><div class="overline">Avtomatlaşdırma</div><h2>Həftəlik plan</h2></div><button class="outline" data-act="newEvent"><i data-i="Plus"></i>Hadisə əlavə et</button></div>
+  <div id="days"></div><div id="events"></div>
+  <div class="planFoot"><span id="planMessage">Cədvəl bu brauzerdə saxlanılır.</span><button class="link" data-act="restore">İlkin plana qayıt</button></div>
+ </section>
+ <section id="packs" class="content">
+  <div class="sectionHead"><div><div class="overline">SmartSystem</div><h2>Ağıllı ev paketləri</h2></div><a href="https://smartsystem.az/paketler.html" target="_blank" rel="noopener" class="link">Rəsmi paketlər </a></div>
+  <div id="products"></div>
+ </section>
+</main>
+<footer id="contact">
+ <div class="footGrid"><div><a href="#villa" class="brand"><img src="mark.webp" alt=""><span>Smart<b>System</b></span></a><p>Ağıllı ev və bina idarəetmə sistemləri</p></div>
+ <div><small>Əlaqə</small><a href="tel:+994509999697">+994 50 999 96 97</a><a href="mailto:info@smartsystem.az">info@smartsystem.az</a></div>
+ <div><small>Bakı, Azərbaycan</small><span>Azure Biznes Mərkəzi</span><span>8 Noyabr prospekti 15</span></div>
+ <a class="whiteButton" href="https://smartsystem.az/elaqe.html" target="_blank" rel="noopener">Konsultasiya </a></div>
+ <div class="legal"><span>SmartSystem · Villa konsepti və cihaz simulyasiyası</span><button data-act="info" class="link">İstifadə qaydası və mənbələr</button><a href="#villa" class="link">Yuxarı</a></div>
+</footer>
+<dialog id="modal"><div class="dialogTop"><h2 id="modalTitle"></h2><button class="bare" data-act="close" aria-label="Bağla"><i data-i="X"></i></button></div><div id="modalBody"></div></dialog>
+<script src="villa.js"></script>
+</body></html>
