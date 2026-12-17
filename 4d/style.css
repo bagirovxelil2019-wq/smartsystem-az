@@ -340,3 +340,13 @@ button.logItem:hover{background:#edf5fc}
 }
 @media(max-width:420px){.transport #duration{display:none}.transport button{min-width:25px}}
 @media(max-height:520px) and (orientation:landscape){.lite .vista{object-fit:cover}#alertNote{font-size:11px;margin:0 auto 2px;padding:4px 8px}#villa.cinema .trackCaption h2{font-size:18px}}
+
+/* Phones: live blur behind buttons over a moving 3D canvas costs GPU time every frame, so use solid glass there. */
+@media(pointer:coarse){.glass,#cameraTools,#pop,.transport{-webkit-backdrop-filter:none;backdrop-filter:none}.glass,#cameraTools{background:#0e1a27e3}.transport{background:#071523ec}}
+
+/* Thin loading line while the 3D model prepares, so the wait never looks like a frozen page. */
+#loading{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:6;overflow:hidden;background:#ffffff14;pointer-events:none;transition:opacity .6s}
+#loading span{position:absolute;top:0;bottom:0;width:34%;background:linear-gradient(90deg,transparent,#7ddcff,transparent);animation:loadSweep 1.25s ease-in-out infinite}
+#loading.done{opacity:0}
+@keyframes loadSweep{from{left:-34%}to{left:100%}}
+@media(prefers-reduced-motion:reduce){#loading span{animation:none;left:0;width:100%;opacity:.5}}
