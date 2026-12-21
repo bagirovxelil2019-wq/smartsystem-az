@@ -346,7 +346,7 @@ button.logItem:hover{background:#edf5fc}
 
 /* Thin loading line while the 3D model prepares, so the wait never looks like a frozen page. */
 #loading{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:6;overflow:hidden;background:#ffffff14;pointer-events:none;transition:opacity .6s}
-#loading span{position:absolute;top:0;bottom:0;width:34%;background:linear-gradient(90deg,transparent,#7ddcff,transparent);animation:loadSweep 1.25s ease-in-out infinite}
+#loading span{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,#7ddcff,transparent);animation:loadSweep 1.25s ease-in-out infinite;will-change:transform}
 #loading.done{opacity:0}
-@keyframes loadSweep{from{left:-34%}to{left:100%}}
+@keyframes loadSweep{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 @media(prefers-reduced-motion:reduce){#loading span{animation:none;left:0;width:100%;opacity:.5}}
