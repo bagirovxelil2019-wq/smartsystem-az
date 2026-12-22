@@ -1,0 +1,14 @@
+import {MeshoptEncoder as E} from 'meshoptimizer';import fs from 'fs';import zlib from 'zlib';await E.ready;
+const O='out/exp/',W='web/d/';fs.mkdirSync(W,{recursive:true});const m=JSON.parse(fs.readFileSync(O+'meta.json'));const chunks=[];let off=0;const put=b=>{const r=[off,b.length];chunks.push(b);off+=b.length;const p=(4-off%4)%4;if(p){chunks.push(new Uint8Array(p));off+=p}return r};
+const T={float16:2,int16:2,uint16:2,int8:1,uint8:1,uint32:4};const main=[];
+for(const g in m.groups){const G=m.groups[g];const n=G.a.pos[2];const parts={};let stride=0;const order=['pos','nrm','uv','mat','tint','lm','ch'].filter(k=>G.a[k]);const lay={};for(const k of order){const s=T[G.a[k][0]]*G.a[k][1];lay[k]=[stride,G.a[k][1],G.a[k][0]];stride+=s;parts[k]=[new Uint8Array(fs.readFileSync(O+g+'.'+k)),s]}
+ let v=new Uint8Array(n*stride);for(const k of order){const[b,s]=parts[k];const o=lay[k][0];for(let i=0;i<n;i++)v.set(b.subarray(i*s,i*s+s),i*stride+o)}
+ let ix=new Uint32Array(fs.readFileSync(O+g+'.idx').buffer.slice(0));const ib=fs.readFileSync(O+g+'.idx');ix=new Uint32Array(ib.buffer.slice(ib.byteOffset,ib.byteOffset+ib.length));
+ // eyni tepeleri birlesdir
+ const map=new Map(),re=new Uint32Array(n);const keep=[];const dv=Buffer.from(v.buffer);for(let i=0;i<n;i++){const key=dv.toString('latin1',i*stride,(i+1)*stride);let r=map.get(key);if(r===undefined){r=keep.length;map.set(key,r);keep.push(i)}re[i]=r}
+ let v2=new Uint8Array(keep.length*stride);keep.forEach((s,i)=>v2.set(v.subarray(s*stride,(s+1)*stride),i*stride));ix=ix.map(i=>re[i]);
+ const[rm,uniq]=E.reorderMesh(ix,true,true);const v3=new Uint8Array(uniq*stride);for(let i=0;i<keep.length;i++)if(rm[i]!==0xffffffff)v3.set(v2.subarray(i*stride,(i+1)*stride),rm[i]*stride);
+ m.groups[g]={off:G.off,sca:G.sca,n:uniq,ni:ix.length,stride,lay,v:put(E.encodeVertexBuffer(v3,uniq,stride)),i:put(E.encodeIndexBuffer(new Uint8Array(ix.buffer),ix.length,4))};console.log(g,n,'->',uniq,stride)}
+const L=fs.readFileSync(O+'leaf.inst');m.leaf.b=put(E.encodeVertexBuffer(new Uint8Array(L),m.leaf.n,m.leaf.stride));
+m.glassB=[put(new Uint8Array(fs.readFileSync(O+'glass.v'))),put(new Uint8Array(fs.readFileSync(O+'glass.i')))];
+const all=Buffer.concat(chunks.map(c=>Buffer.from(c.buffer,c.byteOffset,c.byteLength)));const js=Buffer.from(JSON.stringify(m));const h=Buffer.alloc(8);h.writeUInt32LE(js.length,0);const pad=Buffer.alloc((4-js.length%4)%4);const out=Buffer.concat([h,js,pad,all]);const z=zlib.gzipSync(out,{level:9});fs.writeFileSync(W+'ev.bin',z);console.log('ev.bin',out.length>>10,'KB gz',z.length>>10,'KB')

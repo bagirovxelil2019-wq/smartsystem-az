@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SmartSystem: Toxunun, ev cavab versin | Ağıllı villa, Bakı</title>
+<meta name="description" content="Ağıllı villanı 3D-də gəzin: lampaya toxunun yansın, darvazaya toxunun açılsın. SmartSystem, Bakıda ağıllı ev, BMS və təhlükəsizlik sistemləri.">
+<meta name="theme-color" content="#16130f">
+<meta property="og:type" content="website"><meta property="og:locale" content="az_AZ">
+<meta property="og:title" content="SmartSystem: Toxunun, ev cavab versin"><meta property="og:description" content="Ağıllı villanı 3D-də gəzin və özünüz idarə edin."><meta property="og:image" content="https://smartsystem-villa.vercel.app/i/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="i/favicon.png"><link rel="apple-touch-icon" href="i/apple-touch-icon.png">
+<link rel="preload" href="f/b.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/bx.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ev.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"SmartSystem","description":"Ağıllı ev, bina idarəetmə (BMS) və təhlükəsizlik sistemləri.","url":"https://smartsystem.az/","telephone":"+994509999697","email":"info@smartsystem.az","address":{"@type":"PostalAddress","streetAddress":"Azure Biznes Mərkəzi, 8 Noyabr pr. 15","addressLocality":"Bakı","addressCountry":"AZ"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}]}</script>
+</head>
+<body>
+<div id="stage" aria-hidden="false">
+ <picture><source media="(max-aspect-ratio:4/5)" srcset="i/poster-m.webp"><img id="poster" src="i/poster.webp" alt="Axşam işığında Abşeron üslubunda, tağlı və hovuzlu villa" fetchpriority="high"></picture>
+ <canvas id="cv" aria-label="Villanın 3D görüntüsü"></canvas>
+ <div id="dip"></div><div id="veil"></div>
+ <div id="hs"></div>
+ <div id="cam" hidden><b></b><span></span></div>
+ <div id="say" role="status" aria-live="polite"></div>
+</div>
+<header id="top">
+ <a class="brand" href="#ev" aria-label="SmartSystem"><img src="i/logo.webp" alt="" width="34" height="34"><span>SmartSystem</span></a>
+ <nav id="nav"><a href="#ritm">Həftənin ritmi</a><a href="#paket">Paketlər</a><a href="#isler">İşlərimiz</a><a href="#elaqe">Əlaqə</a></nav>
+ <a class="call" href="tel:+994509999697">+994 50 999 96 97</a>
+</header>
+<main id="ev">
+ <section class="ch" data-k="0"><div class="tx"><h1>Toxunun, ev cavab versin</h1><p>Bu villada idarə paneli yoxdur. Lampaya toxunun yansın, darvazaya toxunun açılsın.</p><div class="ac"><button class="b1" data-free>Evi özüm idarə edim</button></div></div></section>
+ <section class="ch" data-k="1"><div class="tx"><time>19:40</time><h2>Siz küçəyə dönəndə darvaza açılır</h2><p>Qaraj, həyət işığı və iqlim sizdən əvvəl hazır olur.</p></div></section>
+ <section class="ch" data-k="2"><div class="tx"><time>20:30</time><h2>Film başlayanda işıq özü azalır</h2><p>Pərdə bağlanır, ekran yanır, buxarı işini görür.</p></div></section>
+ <section class="ch" data-k="3"><div class="tx"><time>23:10</time><h2>Gecə ev özü bağlanır</h2><p>Şəbəkələr örtülür, qapılar kilidlənir, cığır işıqları zəifləyir.</p></div></section>
+ <section class="ch" data-k="4"><div class="tx"><time>02:14</time><h2>Siz yatırsınız, o yatmır</h2><p>Darvazada hərəkət olsa, həyət işıqlanır, kamera yazır, bildiriş telefonunuza gəlir.</p></div></section>
+ <section class="ch" data-k="5"><div class="tx"><time>07:05</time><h2>Sizi zəng yox, günəş oyadır</h2><p>Pərdə yavaş-yavaş açılır, mətbəxin işığı yanır.</p></div></section>
+ <section class="ch" data-k="6"><div class="tx"><time>12:30</time><h2>Heç kim yoxdur, ev işləyir</h2><p>Bağ suvarılır, boş otaqda işıq yanmır, enerji sərfi izlənir.</p></div></section>
+ <section class="ch end" data-k="7"><div class="tx"><time>19:20</time><h2>İndi növbə sizindir</h2><p>Evi 360° fırladın, otaqlara girin, istədiyinizə toxunun.</p><div class="ac"><button class="b1" data-free>Evi özüm idarə edim</button></div></div></section>
+</main>
+
+<div id="free" hidden>
+ <div class="ft"><div id="places" role="tablist" aria-label="Haradan baxırsınız"></div><button id="fx" aria-label="Çıx">Çıx</button></div>
+ <div class="fb">
+  <div class="dial"><output id="clk">19:35</output><input id="hr" type="range" min="0" max="24" step=".05" aria-label="Günün saatı"><button id="now">İndi</button></div>
+  <div class="fbt"><button id="oScn">Ssenarilər</button><button id="oAll">Bütün cihazlar</button><button id="snd" aria-pressed="false">Səs</button></div>
+ </div>
+ <aside id="sheet" hidden><div class="sh"><h2 id="shT"></h2><button id="shX">Bağla</button></div><div id="shB"></div></aside>
+</div>
+
+<div id="rest">
+<section id="ritm">
+ <div class="hd"><h2>Həftənin ritmi</h2><p>Ssenarini günə yerləşdirin. Boş yerə toxunsanız yenisi əlavə olunur, adına toxunsanız dəyişir.</p></div>
+ <div id="week"></div>
+ <div class="wf"><button class="b1" id="wPlay">Bu günü evdə göstər</button><button class="b0" id="wAdd">Hadisə əlavə et</button><button class="b0" id="wReset">İlkin plan</button><span id="wMsg" role="status"></span></div>
+</section>
+<section id="paket">
+ <div class="hd"><h2>Dörd paket</h2><p>Yekun qiymət sahədən, otaq sayından və avadanlıqdan asılıdır. Ölçü götürmə və texniki təklif ödənişsizdir.</p></div>
+ <div id="packs"></div>
+</section>
+<section id="isler">
+ <div class="hd"><h2>Bizim sistemlə işləyən yerlər</h2></div>
+ <ul id="works"></ul>
+ <dl class="nums"><div><dt>iri miqyaslı obyekt</dt><dd>14+</dd></div><div><dt>il təcrübə</dt><dd>10</dd></div><div><dt>texniki dəstək</dt><dd>24/7</dd></div></dl>
+ <div id="svc"></div>
+</section>
+<section id="elaqe">
+ <div class="hd"><h2>Sizin ev necədir?</h2><p>Üç seçim edin, uyğun paketi deyək. 24 saat ərzində texniki təklif və büdcə hazırlanır.</p></div>
+ <form id="form" novalidate>
+  <fieldset><legend>Obyekt</legend><div class="seg" data-n="type"></div></fieldset>
+  <fieldset><legend>Sahə</legend><div class="seg" data-n="area"></div></fieldset>
+  <fieldset><legend>Vacib olanlar</legend><div class="seg" data-n="need"></div></fieldset>
+  <p id="rec" aria-live="polite"></p>
+  <div class="two"><label>Adınız<input name="name" autocomplete="name" maxlength="60"></label><label>Telefon<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+994"></label></div>
+  <p id="err" role="alert"></p>
+  <button class="b1" type="submit">WhatsApp-da təklif istə</button>
+ </form>
+ <address><a href="tel:+994509999697">+994 50 999 96 97</a><a href="mailto:info@smartsystem.az">info@smartsystem.az</a><a href="https://www.google.com/maps/search/?api=1&query=Azure+Business+Center+Baku" target="_blank" rel="noopener">Azure Biznes Mərkəzi, 8 Noyabr pr. 15, Bakı</a><span>Bazar ertəsi – cümə, 09:00–18:00</span><span class="soc"><a href="https://www.instagram.com/smartsystem.az/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/smartsystem.azerbaijan" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@smartsystem.az" target="_blank" rel="noopener">TikTok</a></span></address>
+</section>
+<footer><span>© 2026 SmartSystem</span><span>Villa konsept layihədir, göstəricilər simulyasiyadır.</span></footer>
+</div>
+<dialog id="dlg"></dialog>
+<script type="module" src="js/ev.js"></script>
+</body>
+</html>

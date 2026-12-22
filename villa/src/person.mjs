@@ -1,0 +1,6 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder,MeshoptSimplifier,MeshoptEncoder} from 'meshoptimizer';import {dequantize,weld,simplify,resample,prune,quantize,meshopt} from '@gltf-transform/functions';import fs from 'fs';
+await MeshoptDecoder.ready;await MeshoptEncoder.ready;await MeshoptSimplifier.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
+const d=await io.read('assets/man.glb');for(const a of d.getRoot().listAnimations())if(!['walk','idle'].includes(a.getName()))a.dispose();
+for(const t of d.getRoot().listMaterials()){t.setNormalTexture(null);t.setMetallicRoughnessTexture(null);t.setOcclusionTexture(null)}
+await d.transform(dequantize(),weld(),simplify({simplifier:MeshoptSimplifier,ratio:.3,error:.01}),resample(),prune(),meshopt({encoder:MeshoptEncoder,level:'medium'}));
+fs.mkdirSync('web/d',{recursive:true});await io.write('web/d/man.glb',d);console.log('man',fs.statSync('web/d/man.glb').size>>10,'KB',d.getRoot().listMeshes()[0].listPrimitives()[0].getIndices().getCount()/3,d.getRoot().listAnimations().map(a=>a.getName()));

@@ -1,0 +1,1 @@
+cd /home/claude/ev && find web/js -name '*.js' -delete 2>/dev/null; npx esbuild web/src/main.js --bundle --splitting --format=esm --minify --target=es2020 --outdir=web/js --entry-names=ev --chunk-names=[name]-[hash] --log-level=warning && gzip -c web/js/*.js | wc -c

@@ -1,0 +1,16 @@
+// Ses fayli yoxdur: hamisi brauzerde yaranir
+let A,M,mus,amb={},timer,step=0,cur=0,on=false,st={};
+const TR={1:{b:1.05,c:[[50,57,62,65],[46,53,58,62],[48,55,60,64],[45,52,57,60]],w:'triangle',f:1100},2:{b:.52,c:[[45,57,60,64],[41,53,57,60],[43,55,59,62],[40,52,55,59]],w:'sawtooth',f:900,d:1},3:{b:1.3,c:[[60,64,67,71],[57,60,64,67],[53,60,65,69],[55,59,62,67]],w:'sine',f:2200}};
+const hz=n=>440*2**((n-69)/12);
+function noise(type,f,q){const b=A.createBuffer(1,A.sampleRate*3,A.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=type==='p'?l*3.2:w}const s=A.createBufferSource();s.buffer=b;s.loop=true;const fl=A.createBiquadFilter();fl.type=type==='p'?'lowpass':'bandpass';fl.frequency.value=f;fl.Q.value=q;const g=A.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(M);s.start();return g}
+export function start(){if(!A){A=new(window.AudioContext||window.webkitAudioContext)();M=A.createGain();M.gain.value=0;M.connect(A.destination);mus=A.createGain();mus.gain.value=.5;const dl=A.createDelay(1),fb=A.createGain();dl.delayTime.value=.37;fb.gain.value=.34;mus.connect(M);mus.connect(dl);dl.connect(fb).connect(dl);fb.connect(M);amb.sea=noise('p',420,.4);amb.wat=noise('w',1500,.7);amb.spr=noise('w',5200,.9);amb.fire=noise('p',900,.5)}A.resume();on=true;M.gain.setTargetAtTime(.7,A.currentTime,.3);upd(st);clearInterval(timer);timer=setInterval(tick,120)}
+export function stop(){on=false;if(A)M.gain.setTargetAtTime(0,A.currentTime,.1);clearInterval(timer);setTimeout(()=>{if(!on&&A)A.suspend()},700)}
+export function isOn(){return on}
+export function upd(s){st=s;if(!A)return;const t=A.currentTime,S=(g,v)=>g.gain.setTargetAtTime(v,t,.5);S(amb.sea,s.inside?.03:.12);S(amb.wat,s.inside?0:.018);S(amb.spr,s.irr?(s.inside?.004:.035):0);S(amb.fire,s.fire?.10:0);if(s.music!==cur){cur=s.music;step=0;next=0}}
+function v(f,t,d,g,w,cut){const o=A.createOscillator(),e=A.createGain(),l=A.createBiquadFilter();o.type=w;o.frequency.value=f;l.type='lowpass';l.frequency.value=cut;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.02);e.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(l).connect(e).connect(mus);o.start(t);o.stop(t+d+.05)}
+let next=0,cr=0;
+function tick(){const t=A.currentTime;if(document.hidden)return;
+ if(!st.inside&&t>cr){cr=t+(st.night?.9:2.6)+Math.random()*2;for(let i=0;i<(st.night?4:3);i++){const o=A.createOscillator(),g=A.createGain(),q=t+i*.09,f=st.night?4300:2400+Math.random()*1700;o.frequency.setValueAtTime(f,q);if(!st.night)o.frequency.exponentialRampToValueAtTime(f*1.35,q+.05);g.gain.setValueAtTime(0,q);g.gain.linearRampToValueAtTime(st.night?.007:.013,q+.012);g.gain.exponentialRampToValueAtTime(.0002,q+.065);o.connect(g).connect(M);o.start(q);o.stop(q+.08)}}
+ const T=TR[cur];if(!T)return;if(next<t)next=t+.08;while(next<t+.35){const c=T.c[(step>>3)%4],k=step&7;v(hz(c[[0,2,1,3,2,1,3,2][k]]+12),next,T.b*2.4,.05,T.w,T.f);if(k===0){for(const n of c)v(hz(n),next,T.b*7,.026,'triangle',700);v(hz(c[0]-12),next,T.b*4,.13,'sine',400)}if(T.d&&k%2===0){v(k%4===0?55:170,next,.16,.24,'sine',500)}next+=T.b/2;step++}}
+export function click(up){if(!on)return;const t=A.currentTime;v(up?880:560,t,.09,.10,'sine',3000)}
+export function chime(){if(!on)return;const t=A.currentTime;[659,880].forEach((f,i)=>v(f,t+i*.16,.6,.14,'sine',3000))}
