@@ -63,7 +63,7 @@ for k,p in enumerate(H.parts):
         ch[b>.3]=np.median(ch[b<=.3],axis=0)*.6
     if 'inst' in p:
         i=p['inst'];inst.append((m,i,ch))
-    else: gr.setdefault('far' if m.grp=='static' and np.abs(p['pos'][:,[0,2]]).max()>45 else m.grp,[]).append(dict(m=m,pos=p['pos'],nrm=p['nrm'],uv=p['uv'],idx=p['idx'],vt=p['vt'],ch=q(ch)))
+    else: gr.setdefault('far' if m.grp=='static' and np.abs(p['pos'][:,[0,2]]).max()>62 else 'mid' if m.grp=='static' and (p['pos'][:,2].min()>27 or np.abs(p['pos'][:,0]).min()>17.96 or p['pos'][:,2].max()<-17) else m.grp,[]).append(dict(m=m,pos=p['pos'],nrm=p['nrm'],uv=p['uv'],idx=p['idx'],vt=p['vt'],ch=q(ch)))
 for g,v in gr.items(): pack(v,g)
 # yarpaqlar (instans)
 o=np.concatenate([i['o'] for m,i,c in inst]);x=np.concatenate([i['x'] for m,i,c in inst]);y=np.concatenate([i['y'] for m,i,c in inst]);n=np.concatenate([i['n'] for m,i,c in inst]);ch=np.concatenate([q(c) for m,i,c in inst]);la=np.concatenate([np.full(len(i['o']),m.layer) for m,i,c in inst]);ti=np.concatenate([i['vt'] for m,i,c in inst])

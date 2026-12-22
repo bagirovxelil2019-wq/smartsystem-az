@@ -21,10 +21,11 @@
  <div id="hs"></div>
  <div id="cam" hidden><b></b><span></span></div>
  <div id="say" role="status" aria-live="polite"></div>
+ <p id="beat"><time></time><span></span></p>
 </div>
 <header id="top">
  <a class="brand" href="#ev" aria-label="SmartSystem"><img src="i/logo.webp" alt="" width="34" height="34"><span>SmartSystem</span></a>
- <nav id="nav"><a href="#ritm">Həftənin ritmi</a><a href="#paket">Paketlər</a><a href="#isler">İşlərimiz</a><a href="#elaqe">Əlaqə</a></nav>
+ <nav id="nav"><a href="#hekaye">Hekayələr</a><a href="#plan">Evin planı</a><a href="#ritm">Həftənin ritmi</a><a href="#paket">Paketlər</a><a href="#isler">İşlərimiz</a><a href="#elaqe">Əlaqə</a></nav>
  <a class="call" href="tel:+994509999697">+994 50 999 96 97</a>
 </header>
 <main id="ev">
@@ -44,10 +45,19 @@
   <div class="dial"><output id="clk">19:35</output><input id="hr" type="range" min="0" max="24" step=".05" aria-label="Günün saatı"><button id="now">İndi</button></div>
   <div class="fbt"><button id="oScn">Ssenarilər</button><button id="oAll">Bütün cihazlar</button><button id="snd" aria-pressed="false">Səs</button></div>
  </div>
+ <div id="st"><div id="stb"></div><div class="sth"><b id="stn"></b><button id="stx2">Bağla</button></div><div class="stf"><p><time id="stt"></time><span id="stx" aria-live="polite"></span></p><div id="ste" hidden></div><div class="stc"><button id="stprev">Geri</button><button id="stp">Dayandır</button><button id="stnext">İrəli</button></div></div></div>
  <aside id="sheet" hidden><div class="sh"><h2 id="shT"></h2><button id="shX">Bağla</button></div><div id="shB"></div></aside>
 </div>
 
 <div id="rest">
+<section id="hekaye">
+ <div class="hd"><h2>Evdə dörd axşam</h2><p>Hər hekayə villanın içində canlı oynayır. İstədiyiniz yerdə dayandırıb evi özünüz idarə edə bilərsiniz.</p></div>
+ <div id="stories"></div>
+</section>
+<section id="plan">
+ <div class="hd"><h2>Damı götürüb baxın</h2><p>Otağa toxunun, içəri girin.</p></div>
+ <div class="pl"><div><div id="fl"></div><div id="pmap"></div></div><div><ul id="prooms"></ul><button class="b1" id="plan3d">Planı 3D-də fırlat</button></div></div>
+</section>
 <section id="ritm">
  <div class="hd"><h2>Həftənin ritmi</h2><p>Ssenarini günə yerləşdirin. Boş yerə toxunsanız yenisi əlavə olunur, adına toxunsanız dəyişir.</p></div>
  <div id="week"></div>

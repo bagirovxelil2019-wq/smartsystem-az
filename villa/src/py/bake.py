@@ -2,7 +2,7 @@ from scene import *
 import pickle,time,sys
 t0=time.time();log=lambda *a:print(round(time.time()-t0),*a,flush=True)
 SPP=int(sys.argv[1]);DS=int(sys.argv[2])
-noc=lambda m:m.cls in('SCREEN','CAR') or m.em!=255 or m.grp[0]=='c'
+noc=lambda m:m.cls in('SCREEN','CAR') or m.em!=255 or m.grp[0]=='c' or m.grp=='vac'
 G=setup(noc);NC=12
 def bake(P,N,lf,spp,ds):
     P=P.astype(np.float32).copy();N=N.astype(np.float32).copy();lf=lf.astype(np.uint8).copy();n=len(P);a=np.zeros((n,NC),np.float32);d=np.zeros((n,NC),np.float32);b=np.zeros(n,np.float32)
@@ -19,6 +19,8 @@ if what in('all','vl'):
             q,n_=p['pos'],p['nrm']
             if p['mat'].cls=='CAR': q=roty_(q) if 0 else np.stack([-q[:,0],q[:,1]+.02,-q[:,2]],1)+[8.25,0,12.6];n_=np.stack([-n_[:,0],n_[:,1],-n_[:,2]],1)
             q=q+n_*.012
+            if len(q) and p['mat'].cls=='VL' and p['mat'].grp=='static' and (q[:,2].min()>27 or np.abs(q[:,0]).min()>17.9 or q[:,2].max()<-16.6):   # mehelle: kunc noqtelerini uzun icine cek
+                ce=(p['pos'].min(0)+p['pos'].max(0))/2;v=ce-q;v-=n_*(v*n_).sum(1,keepdims=True);l=np.linalg.norm(v,axis=1,keepdims=True);q=q+v/np.maximum(l,1e-6)*np.minimum(l*.3,.22)
         P.append(q);N.append(n_);lf.append(np.full(len(q),1 if getattr(p['mat'],'leaf',False) else 0));ix.append((k,o,len(q)));o+=len(q)
     P=np.concatenate(P);N=np.concatenate(N);lf=np.concatenate(lf);a,d,b=bake(P,N,lf,SPP*2,max(4,DS//2));np.savez('/home/claude/ev/out/vl.npz',a=a,d=d,b=b,ix=np.array(ix));log('vl ok')
 if what in('all','lm'):

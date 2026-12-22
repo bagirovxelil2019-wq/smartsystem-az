@@ -13,6 +13,33 @@ PARQ=M('parquet',gloss=.45,dens=1.25);BRZ=M('white',(.17,.135,.10),gloss=.55,cls
 LIN=M('linen');LINw=M('linen',(1.08,1.07,1.05));WOOL=M('wool');BLK=M('white',(.06,.06,.065),gloss=.5)
 V=lambda m,**k:m(cls='VL',**k)
 F0=.15;CX=[-4.4,-2.2,0,2.2,4.4]
+SMALL=[]
+def grpart(b,x,y,z,yaw=0.):
+    for q in parts[b:]: q['pos']=(roty(q['pos'],yaw)+np.array([x,y,z])).astype(np.float32);q['nrm']=roty(q['nrm'],yaw).astype(np.float32)
+BC=[(.62,.20,.14),(.16,.27,.36),(.86,.80,.68),(.30,.36,.26),(.78,.55,.25),(.20,.18,.18),(.55,.62,.62),(.90,.88,.84)]
+def shelf(x,y,z,w,h,yaw,seed,d=.30):
+    r=np.random.default_rng(seed);b=len(parts);n=max(3,int(h/.42));W_=V(WAL)
+    for a in(-1,1): cbox(a*(w/2-.015),0,d/2,.03,h,d,W_)
+    cbox(0,0,.01,w,h,.02,V(WAL(tint=(.46,.35,.28))))
+    for k in range(n+1): cbox(0,k*(h-.03)/n,d/2,w-.03,.03,d,W_)
+    for k in range(n):
+        u=-w/2+.06;y0=k*(h-.03)/n+.03;H_=(h-.03)/n-.05
+        while u<w/2-.12:
+            if r.random()<.17:
+                c=BC[r.integers(0,8)];lathe(u+.09,y0,d*.55,[(0,0),(.05,0),(.075,.07),(.05,.14),(.03,.17),(.0,.17)],M('white',c,gloss=.3,cls='VL'),12);u+=.24+r.random()*.12
+            else:
+                for q in range(r.integers(3,8)):
+                    t=r.uniform(.022,.048);hh=H_*r.uniform(.62,.94)
+                    if u+t>w/2-.05: break
+                    cbox(u+t/2,y0,d*.52,t*.94,hh,d*.62,M('white',BC[r.integers(0,8)],cls='VL',gloss=.12));u+=t
+                u+=r.random()*.10+.02
+    grpart(b,x,y,z,yaw)
+def panel(x,y,z,nx,nz,w=.17,h=.115):   # divar paneli
+    b=len(parts);cbox(0,0,.009,w+.018,h+.018,.018,M('white',(.03,.03,.035),gloss=.8,cls='VL'));cbox(0,.009,.0195,w,h,.003,M('white',(1,1,1),em=15,ems=1.,cls='VL'))
+    grpart(b,x,y,z,math.atan2(nx,nz))
+def cctv(x,y,z,dx,dz,w=0):   # musahide kamerasi
+    b=len(parts);WB=M('white',(.93,.93,.92),gloss=.45,cls='VL');cbox(0,-.045,.16,.085,.085,.22,WB,.012);cbox(0,-.036,.275,.066,.066,.012,M('white',(.02,.02,.025),gloss=.9,cls='VL'));cbox(0,.04,.16,.11,.012,.27,WB);tube([(0,0,.10),(0,0,-.02)],.014,WB,6);lathe(.022,-.03,.283,[(0,0),(.006,0),(.006,.01),(0,.01)],M('white',(1,.05,.03),em=14,ems=.0,cls='VL'),6)
+    grpart(b,x,y,z,math.atan2(dx,dz))
 def vase(x,y,z,s=1.):
     lathe(x,y,z,[(0,0),(.055*s,0),(.085*s,.05*s),(.098*s,.11*s),(.080*s,.17*s),(.045*s,.215*s),(.042*s,.24*s),(.055*s,.26*s),(.045*s,.26*s),(.035*s,.22*s)],M('white',(.90,.88,.83),gloss=.35,cls='VL'),22)
 # ================= torpaq =================
@@ -151,6 +178,8 @@ box(-11,11,7.0,7.35,-12,-4,ST(dens=.7),skip='-y +y');ground(rect(-10.72,10.72,-1
 box(-11.12,11.12,6.96,7.08,-12.12,-3.88,COP(dens=.6),.02,skip='')
 for x0,x1,z1 in((-11,-5.5,6.5),(5.5,11,7.0)):
     ground(rect(x0+.28,x1-.28,-4,z1-.28),PAV(dens=.6) if x0<0 else RG,4.02);parapet(x0,x1,-4,z1,4.0,.62,'n')
+extrude(rect(-10.72,-5.4,-4.32,-3.98),'y',3.6,3.62,CEIL,caps='0',sides=False);extrude(rect(5.4,10.72,-4.32,-3.84),'y',3.6,3.62,CEIL,caps='0',sides=False)
+box(-10.9,10.9,3.93,4.018,-4.34,-3.94,PARQ,skip='-y')
 extrude(rect(-10.7,-5.8,-4,6.2),'y',3.6,3.62,CEIL,caps='0',sides=False);extrude(rect(5.8,10.7,-4,6.7),'y',3.6,3.62,CEIL,caps='0',sides=False)
 # pilleken qulesi + isiqliq
 box(7.6,10.7,7.35,9.35,-11.7,-8.4,ST(dens=.6),skip='-y');box(7.5,10.8,9.35,9.5,-11.8,-8.3,COP(dens=.5),.02)
@@ -210,11 +239,11 @@ ground(rect(-2.6,3.6,-11.0,-6.3),M('wool',(.98,.94,.87),dens=1.),F0+.018);
 lathe(1.45,F0,-9.6,[(0,0),(.52,0),(.55,.03),(.55,.30),(.52,.335),(0,.335)],V(MAR,scale=1.5),36);lathe(2.35,F0,-8.95,[(0,0),(.30,0),(.34,.02),(.34,.42),(.31,.445),(0,.445)],V(WAL),30)
 prop('armchair',2.9,F0,-7.1,yaw=math.pi+.75,s=1.08,tint=(1.0,.98,1.05));vase(1.3,F0+.335,-9.75,1.1);prop('smart-speaker',2.35,F0+.445,-8.95,s=1.25)
 cbox(1.62,F0+.335,-9.35,.34,.035,.25,M('white',(.62,.25,.16),cls='VL'),.004);cbox(1.61,F0+.37,-9.36,.30,.03,.22,M('white',(.86,.82,.74),cls='VL'),.004)
-prop('potted-houseplant',4.55,F0,-5.0,yaw=1.,s=1.35);prop('potted-aspidistra',-4.7,F0,-4.95,yaw=.4,s=1.25);prop('bookshelf',-5.18,F0,-10.9,yaw=math.pi/2,s=1.15);prop('bookshelf',-5.18,F0,-5.2,yaw=math.pi/2,s=1.15) if 0 else None
+prop('potted-houseplant',4.98,F0,-7.72,yaw=1.,s=1.1);prop('potted-aspidistra',-4.7,F0,-4.95,yaw=.4,s=1.25);shelf(-5.36,F0,-10.7,1.3,2.35,math.pi/2,3)
 # divar panosu, konsol
-def art(axis,c,s,a,y,w,h,g=.05):
-    fr=rect(a-w/2,a+w/2,y,y+h);cc=(c,c+s*g);e=(min(cc),max(cc));extrude(fr.buffer(.03,join_style=2).difference(fr),axis,*e,V(WAL));mm=M('art',dens=1.2);V_,F_=tri2d(fr);P=emb(V_,axis,c+s*g*.7);n=np.zeros(3);n[AX[axis]]=s;N=np.tile(n,(4,1));uu=(V_[:,0]-a+w/2)/w;uu=1-uu if (axis=='z' and s<0) or (axis=='x' and s>0) else uu;add(P,N,np.stack([uu,1-(V_[:,1]-y)/h],1),fix(P,F_,N),mm)
-art('z',-11.7,1,-1.7,1.15,1.25,1.5) ;art('z',-11.7,1,1.7,1.15,1.25,1.5)
+def art(axis,c,s,a,y,w,h,g=.05,k=0):
+    fr=rect(a-w/2,a+w/2,y,y+h);cc=(c,c+s*g);e=(min(cc),max(cc));extrude(fr.buffer(.03,join_style=2).difference(fr),axis,*e,V(WAL));mm=M('art',dens=1.2);V_,F_=tri2d(fr);P=emb(V_,axis,c+s*g*.7);n=np.zeros(3);n[AX[axis]]=s;N=np.tile(n,(4,1));uu=(V_[:,0]-a+w/2)/w;uu=1-uu if (axis=='z' and s<0) or (axis=='x' and s>0) else uu;add(P,N,np.stack([(k%2+.012+.976*uu)/2,(k//2+.012+.976*(1-(V_[:,1]-y)/h))/2],1),fix(P,F_,N),mm)
+art('z',-11.7,1,-1.7,1.15,1.25,1.5) ;art('z',-11.7,1,1.7,1.15,1.25,1.5,k=1);art('x',-5.38,1,-5.35,1.2,.95,1.25,k=3);panel(5.49,1.45,-5.2,-1,0);panel(-5.37,1.45,-6.25,1,0)
 # lampalar: qonaq otagi
 def pend(g,x,y,z,r,top,col=(1,.86,.66),I=1.,spr=.7):
     lathe(x,y-r,z,[(.0,0)]+[(r*math.sin(a),r-r*math.cos(a)) for a in np.linspace(.25,math.pi-.12,12)],M('white',col,em=g,ems=1.7,cls='VL'),20);tube([(x,y+r,z),(x,top,z)],.008,BRV,5);sph(g,(x,y,z),r*1.08,I,spr)
@@ -248,7 +277,7 @@ for k in range(7):
     a=k*.9;lathe(-8.25+.09*math.cos(a)*(k<6),F0+.785+(.06 if k==6 else 0),TB+.09*math.sin(a)*(k<6),[(.045*math.sin(t),.045-.045*math.cos(t)) for t in np.linspace(0,math.pi,8)],M('white',(.70,.10,.07) if k%3 else (.80,.36,.08),gloss=.4,cls='VL'),12)
 for z in(TB-1.,TB,TB+1.):
     lathe(-8.25,2.0,z,[(.30,0),(.27,.10),(.12,.24),(.04,.27),(0,.27)],M('wool',(.86,.70,.48),cls='VL'),28);lathe(-8.25,2.03,z,[(0,0),(.12,.0),(.12,.06),(0,.1)],M('white',(1,.88,.68),em=KIT,ems=1.7,cls='VL'),16);tube([(-8.25,2.27,z),(-8.25,3.6,z)],.007,BRV,5);sph(KIT,(-8.25,1.98,z),.10,1.35,.55)
-prop('potted-pruned-pine-large',-10.1,F0,5.5,yaw=.6,s=1.35);art('x',-10.7,1,1.75,1.2,1.0,1.3)
+SMALL.append((-10.05,F0,5.45,.62,21));art('x',-10.7,1,1.75,1.25,1.0,1.3,k=2)
 # ---------- yataq otagi ----------
 U0=3.98
 ground(rect(-5.3,.2,-10.6,-6.2),M('wool',(.93,.89,.82)),U0+.018)
@@ -263,11 +292,11 @@ box(.35,1.0,U0,6.6,-11.6,-6.8,WAL(rot=1),.006,skip='+x -y');
 for z in(-10.8,-9.2,-7.6): box(.33,.352,U0+.1,6.5,z-.76,z+.76,WAL(rot=1),.004,skip='+x')
 area(BED,(-2.5,6.93,-11.3),(3.2,0,0),(0,0,.06),(0,-1,.35),1.5);box(-5.9,.9,6.86,6.92,-11.45,-11.38,M('white',(1,.85,.62),em=BED,ems=1.,dens=.3))
 pend(BED,-2.5,5.95,-8.2,.24,7.0,I=2.4,spr=.9);sph(BED,(-8.4,6.3,-8.),.12,1.6)
-art('x',-6.02,1,-9.6,5.0,1.1,1.4);cbox(-8.4,U0,-11.3,3.6,2.6,.7,WAL(rot=1),.006) ;cbox(-9.9,U0,-7.6,1.,.45,.5,V(LIN),.05)
+art('x',-6.02,1,-9.6,5.0,1.1,1.4,k=3);cbox(-8.4,U0,-11.3,3.6,2.6,.7,WAL(rot=1),.006) ;cbox(-9.9,U0,-7.6,1.,.45,.5,V(LIN),.05)
 # ---------- is otagi / pilleken holu ----------
 cbox(3.4,U0+.70,-9.6,1.9,.05,.85,WAL(dens=1.4),.012);[cbox(3.4+s*.86,U0,-9.6,.05,.70,.75,BRZ(dens=.5),.006) for s in(-1,1)]
 prop('office-chair',3.4,U0,-10.45,yaw=.15,s=1.0);cbox(3.4,U0+.755,-9.55,.62,.36,.03,BLK(cls='VL'),.006)
-prop('bookshelf',1.40,U0,-10.6,yaw=math.pi/2,s=1.2);prop('bookshelf',1.40,U0,-9.4,yaw=math.pi/2,s=1.2);prop('potted-houseplant',4.9,U0,-5.2,yaw=.3,s=1.2);ground(rect(2.0,4.9,-10.9,-7.6),M('wool',(.72,.60,.50)),U0+.018)
+shelf(1.20,U0,-9.7,2.9,2.45,math.pi/2,7);prop('potted-houseplant',4.9,U0,-5.2,yaw=.3,s=1.2);ground(rect(2.0,4.9,-10.9,-7.6),M('wool',(.72,.60,.50)),U0+.018)
 sofa_y=len(parts);rounded(3.4,U0,-5.6,2.1,.42,.85,.10,M('linen',(.52,.58,.60),cls='VL'));rounded(3.4,U0+.34,-5.25,2.1,.42,.2,.09,M('linen',(.52,.58,.60),cls='VL'))
 pend(STU,3.4,5.85,-8.6,.22,7.0,I=2.3,spr=.8);sph(STU,(8.2,6.4,-7.5),.14,2.6,.6);sph(STU,(8.0,3.1,-7.6),.13,1.9,.5);lathe(8.0,2.95,-7.6,[(.0,.0),(.13,.03),(.15,.15),(.13,.27),(0,.3)],M('white',(1,.88,.68),em=STU,ems=1.5,cls='VL'),18);tube([(8,3.25,-7.6),(8,3.6,-7.6)],.008,BRV,5)
 lathe(8.2,6.26,-7.5,[(.0,.0),(.13,.03),(.15,.15),(.13,.27),(0,.3)],M('white',(1,.88,.68),em=STU,ems=1.5,cls='VL'),18)
@@ -307,9 +336,10 @@ for z in(14.2,16.6): boll(-1.4,z);boll(1.4,z)
 for x,z in((-12.1,8.8),(-9.5,10.8),(-15.8,4),(-15.8,-3),(-15.8,-10),(15.4,-10),(15.4,-3),(15.4,4),(15.4,11),(-6,-14.4),(6,-14.4),(-15.8,12)): boll(x,z)
 for x in(-2.05,2.05,5.55,10.95): lantern(GAR,x,2.88 if abs(x)>3 else 2.35,FZ-.62 if abs(x)<3 else FZ,.9,.8)
 for x in(-2.05,2.05): cbox(x,2.72,FZ-.52,.03,.03,.3,BRV)
-for x in(-13,13): 
-    tube([(x,-.05,20.9),(x,5.2,20.9),(x,5.5,21.3),(x,5.55,22.)],[.07,.05,.045,.04],BRV,8);cbox(x,5.5,22.2,.16,.05,.55,M('white',(1,.9,.74),em=GAR,ems=2.,cls='VL'));spot(GAR,(x,5.45,22.2),(0,-1,0),40,72,11.,1.5)
-# hovuz isigi
+for x in(-65,-39,-13,13,39,65):
+    tube([(x,-.05,20.9),(x,5.2,20.9),(x,5.5,21.3),(x,5.55,22.)],[.07,.05,.045,.04],BRV,8);cbox(x,5.5,22.2,.16,.05,.55,M('white',(1,.9,.74),em=CITY,ems=2.4,cls='VL'));sprites.append((x,5.45,22.2,12,1.5))
+for x in(-52,-26,0,26,52):
+    tube([(x,-.05,28.9),(x,5.2,28.9),(x,5.5,28.5),(x,5.55,27.8)],[.07,.05,.045,.04],BRV,8);cbox(x,5.5,27.6,.16,.05,.55,M('white',(1,.9,.74),em=CITY,ems=2.4,cls='VL'));sprites.append((x,5.45,27.6,12,1.5))
 for z in(2.6,5.5,8.4,11.2):
     for s in(-1,1): spot(POOL,(s*1.86,-.6,z),(-s,.12,0),50,88,1.5);lathe(s*1.87,-.66,z,[(0,0),(.07,0),(.07,.12),(0,.12)],M('white',(.75,.95,1),em=POOL,ems=2.2,cls='VL'),10)
 # sezlonq, ocaq etrafi, masa
@@ -329,7 +359,7 @@ for a in(math.pi*.5,math.pi*1.5):
 # eyvan mebeli
 sf=len(parts);sofa(-4.35,-2.75,1.,M('linen',(.93,.90,.84)),0,.8,(1,1),1) if 0 else None
 rounded(-4.4,F0,-3.62,1.6,.40,.6,.08,M('linen',(.95,.92,.86),cls='VL'));rounded(-4.4,F0+.38,-3.85,1.6,.38,.16,.07,M('linen',(.95,.92,.86),cls='VL'))
-prop('potted-pruned-pine-large',2.95 if 0 else 3.3,F0,-3.7,yaw=.9,s=1.15);prop('potted-pruned-pine-large',5.1,F0,-2.55,yaw=2.,s=1.15) 
+SMALL.append((3.3,F0,-3.55,.45,22))
 # terras (2-ci mertebe) mebeli
 rounded(-8.3,4.02,-1.4,2.6,.40,.85,.10,M('linen',(.92,.88,.81),cls='VL'));rounded(-8.3,4.40,-1.75,2.6,.36,.2,.09,M('linen',(.92,.88,.81),cls='VL'));lathe(-8.3,4.02,.1,[(0,0),(.4,0),(.42,.3),(0,.33)],V(WAL),28);prop('armchair',-9.5,4.02,1.6,yaw=2.6,s=1.05);prop('armchair',-7.2,4.02,1.6,yaw=-2.6,s=1.05)
 # saxsilar
@@ -360,7 +390,7 @@ def pine(x,z,h=8.,seed=0,y=0.):
     for k in range(9):
         a=k*2.4+r.random();L_=h*.30*r.uniform(.6,1.);e=q+np.array([math.cos(a)*L_,h*.13*r.uniform(.5,1.2),math.sin(a)*L_]);s=np.array(p[-1-(k%3)]);tube([s,(s+e)/2+[0,.12,0],e],[.07,.05,.03],M('bark',(1.,.86,.74),cls='VL'),5);cc.append(e)
     n=430;i=r.integers(0,9,n);cc=np.array(cc);o=r.normal(size=(n,3))*[.75,.26,.75]*(h/8);C=cc[i]+o;c=cc.mean(0);N_=C-c+np.array([0,1.1,0]);N_/=np.linalg.norm(N_,axis=1,keepdims=True)
-    cards(C,N_,r.uniform(.75,1.2,n)*(h/8),'cypress',M('cypress',cls='VL',gloss=.05),r,vt=np.array([1.02,1.04,.74])*r.uniform(.7,1.15,(n,1)))
+    cards(C,N_,r.uniform(.75,1.2,n)*(h/8),'cypress',M('cypress',cls='VL',gloss=.05),r,vt=np.array([.74,.80,.60])*r.uniform(.7,1.15,(n,1)))
 def bush(x,z,r0,h,layer,n,seed=0,tint=(1,1,1),y=0.,sz=.5):
     r=np.random.default_rng(500+seed);a=r.random(n)*6.28;R=r0*np.sqrt(r.random(n));C=np.stack([x+R*np.cos(a),np.full(n,y+.03),z+R*np.sin(a)],1);N_=np.stack([np.cos(a)*.4,np.full(n,.9),np.sin(a)*.4],1);up=np.stack([np.cos(a)*.35*R/r0,np.ones(n),np.sin(a)*.35*R/r0],1)
     cards(C,N_,h*r.uniform(.75,1.15,n),layer,M(layer,cls='VL',gloss=.05),r,up=up,vt=np.array(tint)*r.uniform(.8,1.15,(n,1)))
@@ -380,7 +410,7 @@ for k in range(20): shrub(-16.2+k*1.7,-15.9,.55,40+k,(.85,1.,.65))
 for k in range(5): shrub(12.2+k*1.05,17.9,.42,70+k)
 for x,z in((-6.6,7.5),(-10.6,7.3)): pot(x,z);shrub(x,z,.40,int(x*9)+200,(.95,1.02,.75),y=.5,n=60)
 for x,z in((-5.05,-1.15),(5.0,-1.15)): pot(x,z,.30,.5,(.86,.80,.70));cypress(x,z,1.7,60+int(x),.42)
-for i,(x,z,h) in enumerate(((-24,8,9),(-26,-10,8.),(25,-4,9.5),(27,12,8),(-10,-25,8.5),(12,-27,9.),(22,-22,8),(-25,-24,8),(-22,31,8.5),(20,32,8))): pine(x,z,h,i)
+for i,(x,z,h) in enumerate(((-21.5,13,8.5),(-22,-13,8.),(21.5,-13.5,8.5),(22,13.2,8),(-10,-25,8.5),(12,-27,9.),(27,-24,8),(-28,-26,8),(-21,33,7.5),(8.5,32.6,7.),(24,33,8.),(-7,33.4,6.6),(39,33,7.5),(-37,33,8))): pine(x,z,h,i)
 # ================= etraf =================
 ED=M('gravel',(1.02,.95,.82),dens=1,cls='VL',scale=9.)
 def terrain():
@@ -399,15 +429,8 @@ def terrain():
 terrain()
 hole=rect(-60,60,18.6,27.4).union(rect(-17.95,17.95,-16.95,18.95));ring=sbox(-34,-34,34,34).difference(hole)
 ground(ring,M('gravel',(1.02,.95,.82),dens=.14,scale=9.),-.02)
-NB=M('stone',(1,.98,.95),cls='VL')
-r=np.random.default_rng(21)
-for (x,z,w,d,h) in((-38,2,12,10,6.2),(-40,-18,10,12,3.6),(38,4,11,12,6.4),(41,-16,12,9,3.6),(-34,38,13,9,6.),(-10,40,11,9,3.8),(12,41,13,10,6.4),(36,37,10,10,3.8),(-62,14,14,12,6),(62,20,14,11,6),(-60,42,12,12,6),(60,46,12,12,4),(0,62,16,12,6.5),(-30,64,12,12,4),(30,66,14,12,6.5)):
-    box(x-w/2,x+w/2,-.5,h,z-d/2,z+d/2,NB(tint=tuple(np.array([1,.97,.92])*r.uniform(.86,1.06))),skip='-y');box(x-w/2-.1,x+w/2+.1,h,h+.35,z-d/2-.1,z+d/2+.1,NB(tint=(.95,.9,.82)),skip='-y')
-    for fl in range(int(h//3)):
-        for k in range(int(w//2.2)):
-            for s,zz in((-1,z-d/2-.03),(1,z+d/2+.03)):
-                on=r.random()<.45;a=arch(x-w/2+1.4+k*2.2,1.0,fl*3+.8,fl*3+1.8,n=4);extrude(a,'z',zz-.01,zz+.01,M('white',(1,.80,.52) if on else (.10,.12,.14),em=CITY if on else None,ems=.8 if on else 0,cls='VL',gloss=.6),caps='1' if s>0 else '0',sides=False)
-# ================= sebeke panelleri, perdeler, su, suse =================
+exec(open('/home/claude/ev/py/more.py').read())
+b=len(parts);lathe(0,.012,0,[(0,0),(.165,0),(.175,.015),(.175,.07),(.16,.085),(0,.085)],M('white',(.10,.10,.11),gloss=.6,cls='VL',grp='vac'),28);lathe(0,.097,.03,[(0,0),(.05,0),(.05,.018),(0,.02)],M('white',(.2,.2,.22),gloss=.7,cls='VL',grp='vac'),16);cbox(0,.0985,-.09,.05,.003,.012,M('white',(1,1,1),em=15,ems=1.2,cls='VL',grp='vac'));grpart(b,1.0,F0,-5.4)
 special={'sheb':[],'curt':[],'glass':[],'water':[]}
 for i,c in enumerate(CX):
     o=rect(c-.86,c+.86,4.06,6.98);special['sheb'].append(dict(c=c,poly=[c-.86,c+.86,4.06,6.98],z=-3.86+.05*(i%2),park=(-6.6 if c<0 else 6.6) if c!=0 else -6.6))

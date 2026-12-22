@@ -76,3 +76,6 @@ void raster(int R,int nt,uint32_t*ix,float*uv,float*pos,float*nrm,float*op,float
    if(!pass){if(w0<-1e-4f||w1<-1e-4f||w2<-1e-4f)continue;}else{ // en yaxin noqte
      w0=fmaxf(0,w0);w1=fmaxf(0,w1);w2=fmaxf(0,w2);float s=w0+w1+w2;w0/=s;w1/=s;w2/=s;float qx=w0*x0+w1*x1+w2*x2-px,qy=w0*y0+w1*y1+w2*y2-py;if(qx*qx+qy*qy>1.3f)continue;}
    ok[i]=pass?2:1;for(int k=0;k<3;k++){op[i*3+k]=w0*pos[q[0]*3+k]+w1*pos[q[1]*3+k]+w2*pos[q[2]*3+k];on[i*3+k]=w0*nrm[q[0]*3+k]+w1*nrm[q[1]*3+k]+w2*nrm[q[2]*3+k];}}}}
+void shoot(int n,float*o,float*d,int*pr,float*tt){
+ #pragma omp parallel for schedule(dynamic,1024)
+ for(int i=0;i<n;i++){float t=1e5f,u,w;int p=-1;if(!hit(v(o[i*3],o[i*3+1],o[i*3+2]),v(d[i*3],d[i*3+1],d[i*3+2]),1e-3f,&t,&p,&u,&w)){p=-1;}pr[i]=p;tt[i]=t;}}
