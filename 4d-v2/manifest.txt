@@ -1,4 +1,4 @@
-5e20d9c28e00a1ee6ed81916be9f7a6934f53be0 css/site.css
+79ab022c85dba28e1e8600fb774b5b3583dbc919 css/site.css
 90cc97b46659322a498da043c07c345a4ad899a8 fonts/manrope-ext.woff2
 498cf8247b4e46a62c6cb00057601c71d50eec34 fonts/manrope.woff2
 f83d6d3f7cd9e24e07cb7bc18648fb3649db1adf img/apple-touch-icon.png
@@ -7,6 +7,10 @@ abdf6f78348ec69382d478679ec6565c2357364d img/cover-guest.webp
 62021601386ff77ae5e59e523b6fcd9dda1d7c0b img/cover-security.webp
 84cd401e98a2348ba5417eb538bb1e56c31ab459 img/cover-street.webp
 d61f620d988884d2f19b1efa489508522ba1865d img/favicon.png
+d5e2662197abb419c9966533a280f8526b5af392 img/g-a.png
+f75b211053f698887d0f78525a5ac3398b78cd53 img/g-b.png
+72c044bd6c9bffbf0674e39ee6b0b903fc951aa0 img/g-c.png
+f6155a38ec1f0d20a8c80d523f6ab3127482e560 img/g-d.png
 1fd572534f43ea9f2c795bc1cdeb3dd94cf37194 img/logo.webp
 93414d3b9d02dd40acaee0254c19d3367056f94f img/m-facade.png
 36041f0d41554acc7407eb7da6b52e543e60c8e4 img/m-family.png
@@ -96,6 +100,7 @@ a72fd49242d9a7369ba524b64d15820c9c27c3bc img/vt/street.webp
 ac9115ec9c3ab56392efa6853954ada64e62d6b0 img/vt/suite.webp
 b4135c6db5fb628a73050d72a8317d6fec98a811 img/vt/wake_all.webp
 77964c1f90c7e1328a7335ca2b68d9663d6a7203 img/vt/yard.webp
-7cd748a451bc2aa69f1722edc8103619e9f0f136 index.html
+23bbfa34909c8493a851b26e5a9b8d434323b001 index.html
 5a06ec0b98575456cf25f505e08390786c1f47f8 js/data.js
-c4f3ef5389495a1a7f2b50cca0c3149c4c6333bf js/site.js
+50788062819919f0216a46c5c89e9dfd6dd0dbce js/live.js
+5a702855e1c4cf99796af0bb8f73685b8d5b14b4 js/site.js

@@ -55,7 +55,8 @@
     gate: 0, tone: 'warm', clock: '19:15', sound: 0
   };
   const TONES = [['warm', 'İsti'], ['neutral', 'Neytral'], ['cool', 'Soyuq'], ['color', 'Rəngli']];
-  const SKY = { dusk: ['sunset', 'Axşam'], night: ['moon', 'Gecə'], dawn: ['sunrise', 'Səhər'] };
+  const SKY = { dusk: ['sunset', 'Axşam'], night: ['moon', 'Gecə'], dawn: ['sunrise', 'Səhər'], day: ['sun', 'Gündüz'] };
+  const LIVE = window.VillaLive;
   const stage = $('#stage'), scene = $('#scene'), viewport = $('#viewport'), base = $('#base');
   const layers = Object.fromEntries($$('.ly', scene).map(el => [el.dataset.ly, el]));
   const blindEls = Object.fromEntries($$('.blind', scene).map(el => [el.dataset.blind, el]));
@@ -80,12 +81,19 @@
     const onSrc = base.currentSrc || base.src;
     const offSrc = onSrc.replace('villa-on-', 'villa-off-');
     const masks = ['garden', 'facade', 'master', 'family', 'living', 'kitchen', 'pool', 'sky'].map(m => `img/m-${m}.png`);
-    Promise.all([loadImg(offSrc), ...masks.map(loadImg)]).then(() => {
+    const glMasks = ['a', 'b', 'c', 'd'].map(m => `img/g-${m}.png`);
+    Promise.all([loadImg(offSrc), ...masks.map(loadImg), loadImg(onSrc)]).then(imgs => {
+      const offImg = imgs[0], onImg = imgs[imgs.length - 1];
       scene.style.setProperty('--on', `url("${onSrc}")`);
       scene.classList.add('ready');
       requestAnimationFrame(() => requestAnimationFrame(() => {
         base.removeAttribute('srcset'); base.removeAttribute('sizes'); base.src = offSrc;
         ready = true; $('#loading').classList.add('done'); apply();
+        // canlı WebGL qatı (uğursuz olsa CSS qatları qalır)
+        if (LIVE) Promise.all(glMasks.map(loadImg)).then(ms => {
+          const ok = LIVE.init($('#glc'), onImg, offImg, ms, () => scene.classList.remove('gl'));
+          if (ok) { LIVE.set(S); requestAnimationFrame(() => scene.classList.add('gl')); LIVE.setVisible(stageVisible && !document.hidden); }
+        }).catch(() => {});
       }));
     }).catch(() => { $('#loading').classList.add('done'); });
   };
@@ -120,6 +128,7 @@
     });
     scene.classList.toggle('is-night', S.sky === 'night');
     scene.classList.toggle('is-dawn', S.sky === 'dawn');
+    scene.classList.toggle('is-day', S.sky === 'day');
     scene.classList.toggle('music-on', !!S.music);
     scene.classList.toggle('alarm', !!S.alarm);
     scene.dataset.tone = S.tone;
@@ -137,6 +146,7 @@
     tweenKw(calcKw());
     renderTiles();
     S.irr ? fxStart() : fxStop();
+    if (LIVE && LIVE.ok) LIVE.set(S);
     Audio.update();
   }
 
@@ -265,9 +275,9 @@
     clearScene(); S.L[r.dataset.dim] = +r.value / 100; apply();
   });
   timeBtn.addEventListener('click', () => {
-    const order = ['dusk', 'night', 'dawn'];
-    S.sky = order[(order.indexOf(S.sky) + 1) % 3];
-    S.clock = { dusk: '19:15', night: '23:30', dawn: '07:00' }[S.sky];
+    const order = ['dusk', 'night', 'dawn', 'day'];
+    S.sky = order[(order.indexOf(S.sky) + 1) % 4]; S.liveClock = false;
+    S.clock = { dusk: '19:15', night: '23:30', dawn: '07:00', day: '13:00' }[S.sky];
     toast(SKY[S.sky][1] + ' görünüşü'); apply();
   });
 
@@ -340,7 +350,7 @@
     if (!SC[id]) return;
     if (keepDay) { timers.forEach(clearTimeout); timers = []; if (S.alarm) { S.alarm = 0; scene.classList.remove('rec-on'); } }
     else clearScene();
-    const sc = sceneById[id]; S.clock = sc.clock; S.sky = sc.sky;
+    const sc = sceneById[id]; S.clock = sc.clock; S.sky = sc.sky; S.liveClock = false;
     markScene(id); SC[id]();
     if (scroll) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: isPhone() ? 'start' : 'center' });
   }
@@ -411,7 +421,10 @@
       resume() { if (ac && S.sound) ac.resume(); }
     };
   })();
-  document.addEventListener('visibilitychange', () => document.hidden ? Audio.pause() : Audio.resume());
+  document.addEventListener('visibilitychange', () => {
+    document.hidden ? Audio.pause() : Audio.resume();
+    if (LIVE && LIVE.ok) LIVE.setVisible(stageVisible && !document.hidden);
+  });
 
   /* ---------- alətlər ---------- */
   const soundBtn = $('#soundBtn');
@@ -507,6 +520,7 @@
     if (!canPan) { panX = 0; scene.style.transform = ''; hint.classList.add('gone'); }
     else { if (!layout.done) panX = (vw - sw) * 0.5; panX = Math.max(minX, Math.min(0, panX)); scene.style.transform = `translate3d(${panX}px,0,0)`; layout.done = true; }
     fxResize();
+    if (LIVE && LIVE.ok) LIVE.resize();
   };
   let px0 = 0, py0 = 0, pan0 = 0, active = false, horiz = null, vx = 0, lastX = 0, lastT = 0, inertia = 0;
   viewport.addEventListener('pointerdown', e => {
@@ -586,6 +600,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => {
       stageVisible = es[0].isIntersecting;
+      if (LIVE && LIVE.ok) LIVE.setVisible(stageVisible && !document.hidden);
       if (stageVisible && fxRun) { tPrev = performance.now(); cancelAnimationFrame(fxRaf); fxRaf = requestAnimationFrame(fxLoop); }
     }).observe(stage);
   }
@@ -751,6 +766,20 @@
   });
   renderDays(); renderEvents();
 
+  // real Bakı vaxtı: canlı nişan və səma
+  const bakuFmt = (() => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Baku', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch (_) { return null; } })();
+  const bakuNow = () => { if (bakuFmt) return bakuFmt.format(new Date()).replace(/^24/, '00'); const d = new Date(Date.now() + (4 * 60 + new Date().getTimezoneOffset()) * 60000); const p = n => String(n).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; };
+  const skyFor = hr => hr < 6 ? 'night' : hr < 9 ? 'dawn' : hr < 17 ? 'day' : hr < 20 ? 'dusk' : 'night';
+  const liveClockEl = $('#liveClock');
+  S.liveClock = true;
+  { const now = bakuNow(); S.clock = now.slice(0, 5); S.sky = skyFor(+now.slice(0, 2)); if (S.sky === 'day') { S.L.garden = 0; S.L.facade = 0; } }
+  let lastMin = '';
+  const tickLive = () => {
+    const now = bakuNow(); liveClockEl.textContent = now;
+    const m = now.slice(0, 5);
+    if (S.liveClock && m !== lastMin) { lastMin = m; const sk = skyFor(+m.slice(0, 2)); const changed = sk !== S.sky; S.clock = m; S.sky = sk; if (changed || ready) apply(); }
+  };
+  tickLive(); setInterval(tickLive, 1000);
   layout(); apply(); unread = 0; LOG.length = 0; logCount.hidden = true;
 
   /* ---------- mərtəbə planı ---------- */
