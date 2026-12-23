@@ -94,7 +94,8 @@ function lead_form(string $topic = ''): void { ?>
 <?php $rad = function (string $n, string $l, array $o) { echo '<fieldset><legend>' . e($l) . '</legend><div class="opts">'; foreach ($o as $x) echo '<label><input type="radio" name="' . $n . '" value="' . e($x) . '"><span>' . e($x) . '</span></label>'; echo '</div></fieldset>'; };
  $rad('type', 'Obyekt', ['Bina evi', 'Həyət evi', 'Ofis', 'Otel', 'Digər']); $rad('state', 'Vəziyyəti', ['Təmirli', 'Təmirsiz', 'Təmir gedir']); ?>
  <div class="f2"><div class="f"><label for="l-r">Otaq sayı</label><input id="l-r" name="rooms" inputmode="numeric" maxlength="6"></div><div class="f"><label for="l-s">Sahə, m²</label><input id="l-s" name="area" inputmode="numeric" maxlength="8"></div></div>
- <fieldset><legend>Nəyi idarə etmək istəyirsiniz?</legend><div class="opts"><?php foreach (['İşıq', 'Su', 'Qaz', 'İstilik', 'Pərdə', 'Kamera', 'Ümumi təhlükəsizlik'] as $x): ?><label><input type="checkbox" name="need[]" value="<?= e($x) ?>"><span><?= e($x) ?></span></label><?php endforeach; ?></div></fieldset>
+ <?php $rad('light', 'İşıq necə idarə olunsun?', ['Hər otaq ayrıca', 'Bütün ev birlikdə', 'Hələ bilmirəm']); ?>
+ <fieldset><legend>Daha nəyi idarə etmək istəyirsiniz?</legend><div class="opts"><?php foreach (['Su', 'Qaz', 'Kondisioner', 'Kombi və radiator', 'İsti döşəmə', 'Pərdə', 'Kamera', 'Ümumi təhlükəsizlik'] as $x): ?><label><input type="checkbox" name="need[]" value="<?= e($x) ?>"><span><?= e($x) ?></span></label><?php endforeach; ?></div></fieldset>
  <div class="f"><label for="l-m">Əlavə qeyd</label><textarea id="l-m" name="msg" maxlength="1500"><?= e($topic) ?></textarea></div>
  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
  <button class="btn btn-primary" type="submit">Sorğunu göndər</button>
@@ -261,7 +262,7 @@ function api_lead(): void {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { jout(['ok' => false], 405); return; }
     $g = fn(string $k, int $n) => mb_substr(trim((string)preg_replace('/[\x00-\x08\x0B-\x1F]/u', ' ', (string)($_POST[$k] ?? ''))), 0, $n);
     if ($g('website', 10) !== '') { jout(['ok' => true]); return; }
-    $l = ['id' => bin2hex(random_bytes(6)), 'at' => date('Y-m-d H:i'), 'name' => $g('name', 80), 'phone' => $g('phone', 30), 'type' => $g('type', 60), 'state' => $g('state', 30), 'rooms' => $g('rooms', 6), 'area' => $g('area', 8), 'need' => mb_substr(implode(', ', array_filter((array)($_POST['need'] ?? []), 'is_string')), 0, 200), 'msg' => $g('msg', 1500), 'page' => $g('page', 160), 'src' => $g('src', 200), 'st' => 'yeni'];
+    $l = ['id' => bin2hex(random_bytes(6)), 'at' => date('Y-m-d H:i'), 'name' => $g('name', 80), 'phone' => $g('phone', 30), 'type' => $g('type', 60), 'state' => $g('state', 30), 'rooms' => $g('rooms', 6), 'area' => $g('area', 8), 'need' => mb_substr(implode(', ', array_filter(array_merge([$g('light', 30) !== '' ? 'İşıq: ' . mb_strtolower($g('light', 30)) : ''], array_filter((array)($_POST['need'] ?? []), 'is_string')))), 0, 260), 'msg' => $g('msg', 1500), 'page' => $g('page', 160), 'src' => $g('src', 200), 'st' => 'yeni'];
     if ($l['name'] === '' || strlen(preg_replace('/\D/', '', $l['phone'])) < 7) { jout(['ok' => false, 'e' => 'Ad və telefon nömrəsini yazın.'], 422); return; }
     $key = client_key(); $ok = true;
     mutate('rate', function ($d) use ($key, &$ok) { $t = time(); foreach ($d as $k => $v) if (($v['t'] ?? 0) < $t - 3600) unset($d[$k]); $n = $d['L' . $key]['n'] ?? 0; if ($n >= 6) { $ok = false; return $d; } $d['L' . $key] = ['n' => $n + 1, 't' => $d['L' . $key]['t'] ?? $t]; return $d; });
