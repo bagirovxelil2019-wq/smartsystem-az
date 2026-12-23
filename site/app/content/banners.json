@@ -14,13 +14,13 @@
  {
   "tab": "Canlı demo",
   "title": "Ağıllı villanı indi özünüz idarə edin",
-  "text": "İşığı yandırın, darvazanı açın, 8 kameraya baxın. Brauzerdə açılır, qeydiyyat lazım deyil.",
+  "text": "Evə girin, işığı yandırın, 8 kameraya baxın. Brauzerdə açılır, qeydiyyat lazım deyil.",
   "btn": "Demonu aç",
   "url": "https://smartsystem-smarthome.vercel.app/",
   "btn2": "",
   "url2": "",
   "vis": "photo",
-  "img": "/images/banner-villa.webp",
+  "img": "/images/banner-villa-2.webp",
   "on": 1
  },
  {

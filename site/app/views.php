@@ -22,7 +22,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-cache');
     /* köhnə statik saytı yaddaşında saxlayan brauzerlər yenisini görsün deyə bir dəfəlik (yanvarın ortasına kimi) */
     if (!isset($_COOKIE['ss_c']) && time() < 1800000000 && !headers_sent()) { header('Clear-Site-Data: "cache"'); setcookie('ss_c', '1', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'secure' => true, 'httponly' => true]); }
-    $v = '10';
+    $v = '11';
     ?><!DOCTYPE html>
 <html lang="az">
 <head><meta charset="utf-8">
