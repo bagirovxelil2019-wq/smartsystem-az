@@ -20,7 +20,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     $c = $o['crumb'] ?? [];
     if ($c) { $i = 1; $it = [['@type'=>'ListItem','position'=>1,'name'=>'Ana səhifə','item'=>url('/')]]; foreach ($c as [$n, $u]) $it[] = ['@type'=>'ListItem','position'=>++$i,'name'=>$n,'item'=>url($u ?: $path)]; $ld[] = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$it]; }
     header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-cache');
-    $v = '9';
+    $v = '10';
     ?><!DOCTYPE html>
 <html lang="az">
 <head><meta charset="utf-8">
@@ -106,24 +106,36 @@ function lead_form(string $topic = ''): void { ?>
 function faq_ld(array $f): array { return ['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>array_map(fn($x)=>['@type'=>'Question','name'=>$x[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$x[1]]], $f)]; }
 function faq(array $f): void { echo '<div class="faq">'; foreach ($f as [$q, $a]) echo '<details><summary>' . e($q) . '</summary><p>' . e($a) . '</p></details>'; echo '</div>'; }
 
-function page_home(): void {
-    layout('/', 'Ağıllı ev və bina idarəetmə sistemləri Bakıda | SmartSystem', 'Ağıllı ev, bina idarəetmə, girişə nəzarət və PLC SCADA sistemləri. ELSMART qurğularının satışı, quraşdırılması və servisi. Ölçü götürmə ödənişsizdir.', function () {
-        $svc = load('services'); $pr = load('projects'); ?>
-<section class="hero"><div class="wrap">
- <div><h1>Eviniz və binanız bir ekrandan idarə olunsun</h1>
-  <p class="lead">İşıq, istilik, pərdə, su, qaz və təhlükəsizlik vahid sistemdə. Layihəni hazırlayırıq, ELSMART qurğularını quraşdırırıq, servisini də özümüz edirik.</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="/elaqe.html">Ödənişsiz baxış sifariş et</a><a class="btn btn-ghost" href="/gorulen-isler.html">Layihələrə bax</a></div>
- </div>
+/** Hərəkətli banner: mətnlər paneldən (banners.json) dəyişilir */
+function ext(string $u): string { return str_starts_with($u, 'https://') && !str_starts_with($u, cfg('url')) ? ' target="_blank" rel="noopener"' : ''; }
+function slider(): void {
+    $b = array_values(array_filter(load('banners'), fn($x) => !empty($x['on']) && ($x['title'] ?? '') !== '')); if (!$b) return; $n = count($b); ?>
+<section class="hero sld" id="sld" aria-roledescription="karusel" aria-label="Əsas bannerlər"><div class="slides">
+<?php foreach ($b as $i => $x): $v = $x['vis'] ?? ''; ?><div class="sl v-<?= e($v) ?><?= $i ? '' : ' on' ?>" role="group" aria-roledescription="slayd" aria-label="<?= $i + 1 ?> / <?= $n ?>"<?= $i ? ' inert' : '' ?>>
+<?php if ($v === 'photo' && ($x['img'] ?? '') !== ''): ?><img class="sl-bg" src="<?= e($x['img']) ?>" alt="" <?= $i ? 'fetchpriority="low"' : 'fetchpriority="high"' ?> decoding="async"><?php endif; ?>
+<div class="wrap"><div class="sl-tx"><?= $i ? '<h2>' : '<h1>' ?><?= e($x['title']) ?><?= $i ? '</h2>' : '</h1>' ?>
+  <?php if (($x['text'] ?? '') !== ''): ?><p class="lead"><?= e($x['text']) ?></p><?php endif; ?>
+  <div class="hero-actions"><?php if (($x['btn'] ?? '') !== '' && ($x['url'] ?? '') !== ''): ?><a class="btn btn-primary" href="<?= e($x['url']) ?>"<?= ext($x['url']) ?>><?= e($x['btn']) ?></a><?php endif; if (($x['btn2'] ?? '') !== '' && ($x['url2'] ?? '') !== ''): ?><a class="btn btn-ghost" href="<?= e($x['url2']) ?>"<?= ext($x['url2']) ?>><?= e($x['btn2']) ?></a><?php endif; ?></div></div>
+<?php if ($v === 'panel') sl_panel(); elseif ($v === 'products') sl_products(); elseif ($v === 'projects') sl_projects(); ?></div></div>
+<?php endforeach; ?></div>
+<?php if ($n > 1): ?><div class="wrap sl-nav"><div class="sl-tabs"><?php foreach ($b as $i => $x): ?><button type="button" data-i="<?= $i ?>"<?= $i ? '' : ' class="on" aria-current="true"' ?>><i><b></b></i><?= e(($x['tab'] ?? '') ?: 'Banner ' . ($i + 1)) ?></button><?php endforeach; ?></div>
+ <div class="sl-ctl"><button type="button" data-go="-1" aria-label="Əvvəlki banner"><?= ic('arr') ?></button><button type="button" data-pause aria-label="Hərəkəti dayandır"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button><button type="button" data-go="1" aria-label="Növbəti banner"><?= ic('arr') ?></button></div></div><?php endif; ?>
+</section>
+<?php }
+function sl_panel(): void { ?>
  <div class="panel" id="hp" aria-label="Ağıllı ev paneli nümunəsi">
   <div class="ph-top"><b>Evin paneli</b><span id="hpS">2 zona aktivdir</span></div>
   <div class="panel-grid"><?php foreach ([['light','İşıq','Qonaq otağı',1],['temp','İstilik','22 °C',1],['blind','Pərdə','Bağlı',0],['lock','Giriş qapısı','Açıq',0],['cam','Kameralar','Sönük',0],['drop','Su və qaz','Bağlı',0]] as [$i,$n,$s,$on]): ?><button type="button" class="tile<?= $on ? ' on' : '' ?>" aria-pressed="<?= $on ? 'true' : 'false' ?>" data-n="<?= e($n) ?>"><?= ic($i) ?><b><?= e($n) ?></b><span><?= e($s) ?></span></button><?php endforeach; ?></div>
   <div class="scn"><button type="button" data-s="home">Evdəyəm</button><button type="button" data-s="night">Gecə</button><button type="button" data-s="out">Evdən çıxıram</button></div>
  </div>
-</div></section>
+<?php }
+function sl_products(): void { $l = load('products'); ?><div class="fan"><?php foreach (['reqemsal-termostat', 'sensorlu-elektrik-acari-3-duyme', 'accesso-as8005b3-bg', 'merkezi-server-el1-s-44m'] as $s) if (($p = by_slug($l, $s)) && !empty($p['on'] ?? 1) && $p['img'] !== ''): ?><a href="/mehsul/<?= e($s) ?>.html"><img src="<?= e($p['img']) ?>" alt="" loading="lazy"><span><?= e($p['name']) ?></span></a><?php endif; ?></div><?php }
+function sl_projects(): void { ?><div class="mos"><?php foreach (array_slice(load('projects'), 0, 5) as $p) if (($p['img'] ?? '') !== ''): ?><a href="/gorulen-isler.html"><img src="<?= e($p['img']) ?>" alt="" loading="lazy"><span><?= e($p['name']) ?></span></a><?php endif; ?></div><?php }
 
-<section class="demo-sec"><div class="wrap"><a class="demo" href="https://smartsystem-smarthome.vercel.app/" target="_blank" rel="noopener">
- <span class="demo-art"><?= demo_art() ?></span>
- <span class="demo-tx"><h2>Ağıllı villanı özünüz idarə edin</h2><span>Canlı demoda işığı yandırın, darvazanı açın, kameralara baxın. Qeydiyyat lazım deyil.</span><span class="btn btn-primary">Demonu aç <?= ic('arr') ?></span></span></a></div></section>
+function page_home(): void {
+    layout('/', 'Ağıllı ev və bina idarəetmə sistemləri Bakıda | SmartSystem', 'Ağıllı ev, bina idarəetmə, girişə nəzarət və PLC SCADA sistemləri. ELSMART qurğularının satışı, quraşdırılması və servisi. Ölçü götürmə ödənişsizdir.', function () {
+        $svc = load('services'); $pr = load('projects'); ?>
+<?php slider(); ?>
 
 <section><div class="wrap"><div class="sec-head"><h2>Obyektinizə nə lazımdır?</h2><p>Mənzildən istehsalat xəttinə qədər hər obyekt üçün ayrıca layihə hazırlayırıq.</p></div>
  <div class="grid g3"><?php foreach (['agilli-ev-sistemi','bina-idareetme-sistemi','agilli-otel-sistemi','girise-nezaret-sistemi','plc-scada','su-idareetmesi','yangin-siqnalizasiya-sistemi','iot-cihazlar','proqram-teminati'] as $sl) if ($s = by_slug($svc, $sl)) svc_card($s); ?></div>
@@ -133,7 +145,8 @@ function page_home(): void {
  <div class="cats"><?php $ps = products_live(); foreach (load('categories') as $k): $n = count(array_filter($ps, fn($p) => $p['cat'] === $k['slug'])); $f = null; foreach ($ps as $p) if ($p['cat'] === $k['slug'] && $p['img'] !== '') { $f = $p; break; } ?><a class="cat" href="/mehsullar/<?= e($k['slug']) ?>.html"><span class="pic"><?= $f ? pimg($f) : art($k['art']) ?></span><b><?= e($k['name']) ?></b><i><?= $n ?> məhsul</i></a><?php endforeach; ?></div></div></section>
 
 <section><div class="wrap"><div class="sec-head split"><div><h2>Görülən işlər</h2><p>ELSMART sistemləri quraşdırılan dövlət obyektləri, yaşayış kompleksləri, restoran və showroomlar.</p></div><a class="btn btn-line" href="/gorulen-isler.html">Bütün layihələr</a></div>
- <div class="grid g3"><?php foreach (array_slice($pr, 0, 6) as $p) media($p); ?></div></div></section>
+ </div>
+ <div class="strip" data-strip tabindex="0" role="region" aria-label="Görülən işlərin şəkilləri"><div><?php foreach ($pr as $p) media($p); ?></div></div></section>
 
 <section class="soft"><div class="wrap two"><div><h2>İş necə gedir</h2><ol class="steps"><li><b>Obyektə baxış</b><span>Ölçü götürürük, mövcud kabel və avadanlığı yoxlayırıq. Ödənişsizdir.</span></li><li><b>Layihə və qiymət</b><span>Zonaların siyahısı, avadanlıq və yekun məbləğ yazılı şəkildə.</span></li><li><b>Quraşdırma</b><span>Montaj, proqramlaşdırma, sınaq və istifadəçi təlimi.</span></li><li><b>Servis</b><span>Zəmanət, yenilənmə və texniki dəstək.</span></li></ol></div>
  <div><h2>Tez-tez verilən suallar</h2><?php faq(home_faq()); ?></div></div></section>
