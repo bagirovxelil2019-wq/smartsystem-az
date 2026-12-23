@@ -1,0 +1,107 @@
+[
+ {
+  "name": "Heydər Əliyev Mərkəzi",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/heydar-aliyev-merkezi.jpg"
+ },
+ {
+  "name": "Şuşa İcra Hakimiyyəti",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/susa-icra-hakimiyyeti.jpg"
+ },
+ {
+  "name": "DOST Mərkəzi",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/dost-merkezi.jpg"
+ },
+ {
+  "name": "KOBİA",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/kobia.webp"
+ },
+ {
+  "name": "Sea Breeze",
+  "cat": "Ağıllı bağ evi",
+  "img": "/images/portfolio/sea-breeze.jpg"
+ },
+ {
+  "name": "Baku Bay Restaurant",
+  "cat": "Ticarət obyekti",
+  "img": "/images/portfolio/baku-bay-restaurant.jpg"
+ },
+ {
+  "name": "Ferrari Baku",
+  "cat": "Ticarət obyekti",
+  "img": "/images/portfolio/ferrari-baku.jpg"
+ },
+ {
+  "name": "Port Baku Residence",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/port-baku-residence.jpg"
+ },
+ {
+  "name": "Javahir Residence",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/javahir-residence.jpg"
+ },
+ {
+  "name": "City Garden",
+  "cat": "Ağıllı bina",
+  "img": "/images/portfolio/city-garden.jpg"
+ },
+ {
+  "name": "Premium Hotel",
+  "cat": "Ağıllı otel",
+  "img": "/images/portfolio/premium-hotel.webp"
+ },
+ {
+  "name": "Ağ Şəhər",
+  "cat": "Ağıllı mənzil",
+  "img": "/images/portfolio/ag-seher.jpg"
+ },
+ {
+  "name": "Rich MTK",
+  "cat": "Ağıllı mənzil",
+  "img": "/images/portfolio/rich-mtk.webp"
+ },
+ {
+  "name": "Rahatlığın Məkanı MTK",
+  "cat": "Ağıllı mənzil",
+  "img": "/images/portfolio/rahatligin-mekani.webp"
+ },
+ {
+  "name": "Vurğun Residence",
+  "cat": "Ağıllı mənzil",
+  "img": "/images/portfolio/vurgun-residence.webp"
+ },
+ {
+  "name": "Capital Towers",
+  "cat": "Ağıllı mənzil",
+  "img": "/images/portfolio/capital-towers.webp"
+ },
+ {
+  "name": "Şəxsi mənzil, Abbas Mirzə Şərifzadə küçəsi",
+  "cat": "Ağıllı mənzil",
+  "img": "/images/portfolio/sexsi-menzil.webp"
+ },
+ {
+  "name": "Mərdəkan qəsəbəsi, bağ evi",
+  "cat": "Ağıllı bağ evi",
+  "img": "/images/portfolio/merdekan-bag-evi.webp"
+ },
+ {
+  "name": "Vişnyovka, Albalılıq",
+  "cat": "Ağıllı bağ evi",
+  "img": "/images/portfolio/visnyovka-albaliliq.webp"
+ },
+ {
+  "name": "Novxanı bağı",
+  "cat": "Ağıllı bağ evi",
+  "img": "/images/portfolio/novxani-bagi.webp"
+ },
+ {
+  "name": "BALACANS, Balakən konserva zavodu",
+  "cat": "Sənaye avtomatikası",
+  "img": "/images/portfolio/balacans.webp"
+ }
+]

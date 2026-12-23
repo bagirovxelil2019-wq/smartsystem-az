@@ -1,0 +1,27 @@
+[
+ {
+  "name": "ISO 9001:2015 keyfiyyət idarəetmə sertifikatı",
+  "desc": "TÜV AUSTRIA. ALLSMART TECHNOLOGIES MMC. Etibarlıdır: 13.06.2025-dək",
+  "img": "/images/certs/c1.webp"
+ },
+ {
+  "name": "KNX Association üzvlük sertifikatı",
+  "desc": "ALLSMART TECHNOLOGIES MMC. Etibarlıdır: 01.06.2025-dək",
+  "img": "/images/certs/c2.webp"
+ },
+ {
+  "name": "Uyğunluq sertifikatı: PLC SCADA, IEC 62443-4-1",
+  "desc": "ALLSMART TECHNOLOGIES MMC. Etibarlıdır: 15.05.2025-dək",
+  "img": "/images/certs/c3.webp"
+ },
+ {
+  "name": "Uyğunluq sertifikatı: ağıllı ev və bina cihazları",
+  "desc": "ALLSMART TECHNOLOGIES MMC. Etibarlıdır: 18.08.2023-dək",
+  "img": "/images/certs/c4.webp"
+ },
+ {
+  "name": "Uyğunluq sertifikatı: quraşdırma, təmir və servis",
+  "desc": "ALLSMART TECHNOLOGIES MMC. Etibarlıdır: 18.08.2023-dək",
+  "img": "/images/certs/c5.webp"
+ }
+]

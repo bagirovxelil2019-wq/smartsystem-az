@@ -1,0 +1,909 @@
+[
+ {
+  "slug": "agilli-ev-sistemi",
+  "grp": "ev",
+  "icon": "home",
+  "name": "Ağıllı ev sistemi",
+  "h1": "Ağıllı ev sistemi",
+  "title": "Ağıllı ev sistemi Bakıda: layihə və quraşdırma",
+  "short": "İşıq, istilik, pərdə, su, qaz və təhlükəsizlik bir tətbiqdən idarə olunur.",
+  "intro": "Ağıllı ev bir cihaz deyil, evdəki sistemlərin bir-biri ilə danışmasıdır. Çıxanda bir düymə ilə bütün işıqlar sönür, su və qaz bağlanır, mühafizə işə düşür. Qayıdanda ev artıq isti olur.\n\nLayihəni otaqların sayına və həyat tərzinizə görə qururuq: istifadə etməyəcəyiniz funksiyanı təklif etmirik.",
+  "feats": [
+   [
+    "İşıq idarəetməsi",
+    "Hər xətt ayrıca, qrup halında və ya ssenari ilə. Parlaqlığı dəyişmək üçün dimmer əlavə olunur."
+   ],
+   [
+    "İstilik və kondisioner",
+    "Hər otağın öz temperaturu. Kombi, radiator, döşəmə istiliyi və kondisioner bir qrafiklə işləyir."
+   ],
+   [
+    "Su və qaz xətti",
+    "Sızma sensoru işə düşəndə klapan xətti bağlayır, telefona bildiriş gəlir."
+   ],
+   [
+    "Pərdə və jalüz",
+    "Günün vaxtına, günəşə və ya ssenariyə görə açılıb bağlanır."
+   ],
+   [
+    "Təhlükəsizlik",
+    "Kamera, hərəkət və qapı sensorları eyni tətbiqdə."
+   ],
+   [
+    "Ssenarilər",
+    "\"Gecə\", \"Evdən çıxış\", \"Qonaq\": bir toxunuşla bir neçə əməliyyat."
+   ]
+  ],
+  "where": [
+   "Yeni tikilən ev",
+   "Təmir mərhələsində mənzil",
+   "Təmiri bitmiş mənzil (simsiz həll)",
+   "Villa və bağ evi"
+  ],
+  "faq": [
+   [
+    "Ağıllı evin qiyməti nədən asılıdır?",
+    "Əsasən idarə olunan zonaların sayından: neçə işıq xətti, neçə pərdə, neçə istilik zonası var. Otaqların planını göndərin, zonaları sayıb dəqiq təklif hazırlayaq."
+   ],
+   [
+    "Təmirdən sonra quraşdırmaq olar?",
+    "Bəli. Simsiz Zigbee cihazları mövcud açar qutularında yerləşir, divar sökülmür. Kabelli sistem isə daha çox imkan verir, onu təmirdən əvvəl planlaşdırmaq lazımdır."
+   ],
+   [
+    "İnternet kəsiləndə ev işləyir?",
+    "Divar açarları və mərkəzi serverdəki ssenarilər lokal şəbəkədə işləyir. İnternet yalnız evdən kənardan idarə üçün lazımdır."
+   ]
+  ],
+  "rel": [
+   "idareetme-modullari",
+   "sensorlar",
+   "sensorlu-acarlar"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "bina-idareetme-sistemi",
+  "grp": "ev",
+  "icon": "bld",
+  "name": "Bina idarəetmə (BMS)",
+  "h1": "Bina idarəetmə sistemi (BMS / BİS)",
+  "title": "Bina idarəetmə sistemi (BMS, BİS) | layihə və quraşdırma",
+  "short": "Ventilyasiya, işıq, istilik, su və yanğın sistemləri bir ekranda.",
+  "intro": "Böyük binada nasazlığı sakin deyil, sistem birinci görməlidir. BMS bütün mühəndis sistemlərindən məlumat yığır, avtomatik rejimləri işlədir və problem yarananda növbətçiyə xəbər verir.",
+  "feats": [
+   [
+    "Vahid monitorinq",
+    "Ventilyasiya, soyutma, isitmə, nasoslar və işıqlandırma bir paneldə."
+   ],
+   [
+    "Enerji uçotu",
+    "Sərfiyyat mərtəbə və bölmə üzrə görünür, itki olan yer tapılır."
+   ],
+   [
+    "Avtomatik rejim",
+    "Hava keyfiyyətinə, temperatura və iş saatına görə sistem özü tənzimlənir."
+   ],
+   [
+    "Həyəcan bildirişi",
+    "Nasos dayananda, temperatur aşanda və ya su sızanda dərhal mesaj gəlir."
+   ],
+   [
+    "Hesabat",
+    "Avadanlığın iş saatı və nasazlıq tarixçəsi saxlanılır."
+   ],
+   [
+    "İnteqrasiya",
+    "MODBUS və digər protokollarla müxtəlif istehsalçıların avadanlığı birləşir."
+   ]
+  ],
+  "where": [
+   "Biznes mərkəzi",
+   "Yaşayış kompleksi",
+   "Ticarət mərkəzi",
+   "İctimai bina"
+  ],
+  "faq": [
+   [
+    "Mövcud binaya BMS qurmaq olar?",
+    "Əksər hallarda olar. Əvvəlcə avadanlığın hansı siqnalları verdiyini yoxlayırıq, sonra mərhələli qoşma planı təklif edirik."
+   ],
+   [
+    "Ağıllı evdən fərqi nədir?",
+    "Ağıllı ev sakinin rahatlığı üçündür. BMS isə binanı istismar edən komanda üçün: nəzarət, enerji uçotu və nasazlıqların idarəsi."
+   ]
+  ],
+  "rel": [
+   "plc-scada-avadanligi",
+   "idareetme-modullari"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "agilli-otel-sistemi",
+  "grp": "ev",
+  "icon": "bed",
+  "name": "Ağıllı otel",
+  "h1": "Ağıllı otel sistemi",
+  "title": "Ağıllı otel sistemi: kart açarı, kilid, nömrə idarəsi",
+  "short": "Kart açarı, nömrə idarəsi və boş otaqda avtomatik enerji qənaəti.",
+  "intro": "Qonaq nömrədən çıxanda işıq və kondisioner işləməyə davam edirsə, bu xərci otel ödəyir. Ağıllı otel sistemi boş otağı qənaət rejiminə keçirir, qonağa isə rahat idarə verir.",
+  "feats": [
+   [
+    "Kart enerji açarı",
+    "Kart yuvada deyilsə, otaqda artıq enerji sərf olunmur."
+   ],
+   [
+    "Elektron kilid",
+    "Kartın müddəti resepşndə təyin olunur, açar itəndə kilid dəyişmir."
+   ],
+   [
+    "Nömrə panelləri",
+    "İşıq, pərdə və temperatur yataqdan idarə olunur."
+   ],
+   [
+    "Xidmət işarələri",
+    "\"Narahat etməyin\" və \"otağı yığın\" qapı panelində görünür."
+   ],
+   [
+    "Təhlükəsizlik",
+    "Dəhliz kameraları və giriş nəzarəti vahid sistemdə."
+   ],
+   [
+    "Mərhələli keçid",
+    "Oteli bağlamadan mərtəbə-mərtəbə quraşdırmaq mümkündür."
+   ]
+  ],
+  "where": [
+   "Otel",
+   "Hostel",
+   "Kirayə apartamentlər",
+   "İstirahət mərkəzi"
+  ],
+  "faq": [
+   [
+    "Neçə nömrədən sonra məntiqlidir?",
+    "Kart açarı və elektron kilid kiçik oteldə də işə yarayır. Mərkəzi nəzarət isə nömrə sayı artdıqca daha çox qazandırır. Nömrə sayını deyin, hər iki variantı hesablayaq."
+   ],
+   [
+    "Batareyası bitən kilid qapını bağlı saxlayır?",
+    "Mexaniki ehtiyat açar var. Batareyanın vaxtında dəyişdirilməsi servis planına salınır."
+   ]
+  ],
+  "rel": [
+   "otel-acarlari",
+   "otel-qapi-kilidleri"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "agilli-jaluz-sistemi",
+  "grp": "ev",
+  "icon": "blind",
+  "name": "Ağıllı jalüz və pərdə",
+  "h1": "Ağıllı jalüz və pərdə sistemi",
+  "title": "Ağıllı jalüz və motorlu pərdə sistemi",
+  "short": "Pərdə və jalüz günəşə, saata və ya ssenariyə görə hərəkət edir.",
+  "intro": "Yayda günəş düşən pəncərə otağı kondisionerdən tez qızdırır. Avtomatik jalüz günəş gələndə bağlanır, axşam açılır. Evdə olmayanda isə pərdənin hərəkəti evin boş olmadığı təəssüratını yaradır.",
+  "feats": [
+   [
+    "Günəş sensoru",
+    "İşıq güclənəndə jalüz özü bağlanır."
+   ],
+   [
+    "Külək və yağış",
+    "Xarici jalüz güclü küləkdə qorunma vəziyyətinə keçir."
+   ],
+   [
+    "Qrup idarəsi",
+    "Bir otağın və ya bütün evin pərdələri bir düymə ilə."
+   ],
+   [
+    "Səssiz ssenari",
+    "\"Səhər\" rejimində pərdə tədricən açılır."
+   ]
+  ],
+  "where": [
+   "Mənzil",
+   "Villa",
+   "Ofis",
+   "Otel nömrəsi"
+  ],
+  "faq": [
+   [
+    "Mövcud pərdəmi motorlu etmək olar?",
+    "Çox vaxt karniz dəyişir, parça qalır. Pərdənin eni və çəkisini bilmək lazımdır."
+   ]
+  ],
+  "rel": [
+   "idareetme-modullari",
+   "sensorlu-acarlar"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "avtomatik-qaraj-qapilari",
+  "grp": "ev",
+  "icon": "gate",
+  "name": "Avtomatik qaraj qapısı",
+  "h1": "Avtomatik qaraj qapıları və darvazalar",
+  "title": "Avtomatik qaraj qapısı və darvaza: telefonla idarə",
+  "short": "Qaraj və həyət darvazası telefondan, pultdan və ya avtomobil nömrəsi ilə açılır.",
+  "intro": "Qapını bağlayıb-bağlamadığınızı xatırlamırsınız? Telefondan baxırsınız. Açıq qalıbsa, sistem özü xəbər verir və ya müəyyən vaxtdan sonra bağlayır.",
+  "feats": [
+   [
+    "Telefon və pult",
+    "Ailə üzvlərinin hər birinə ayrıca icazə verilir."
+   ],
+   [
+    "Vəziyyət nəzarəti",
+    "Qapının açıq və ya bağlı olduğu tətbiqdə görünür."
+   ],
+   [
+    "Avtomatik bağlanma",
+    "Uzun müddət açıq qalanda bildiriş gəlir və ya qapı bağlanır."
+   ],
+   [
+    "Maneə sensoru",
+    "Qapı bağlananda altında maşın və ya uşaq varsa, hərəkət dayanır."
+   ]
+  ],
+  "where": [
+   "Villa",
+   "Bağ evi",
+   "Yaşayış kompleksi",
+   "Anbar"
+  ],
+  "faq": [
+   [
+    "Mövcud darvazaya motor qoşmaq olar?",
+    "Darvazanın tipinə, çəkisinə və rahat hərəkət etməsinə baxmaq lazımdır. Ölçü götürəndə deyirik."
+   ]
+  ],
+  "rel": [
+   "sensorlar"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "ip-domofon-sistemi",
+  "grp": "giris",
+  "icon": "call",
+  "name": "IP domofon",
+  "h1": "IP domofon sistemi",
+  "title": "IP domofon sistemi: bina və villa üçün quraşdırma",
+  "short": "Qapının zəngi telefona gəlir: görürsünüz, danışırsınız, açırsınız.",
+  "intro": "Kuryer gəlib, siz isə işdəsiniz. IP domofonda zəng telefona düşür. Çoxmənzilli binada hər mənzilə ayrıca analoq xətt çəkmək əvəzinə şəbəkə kabeli istifadə olunur.",
+  "feats": [
+   [
+    "Telefona zəng",
+    "Evdə olmasanız da cavab verib qapını açırsınız."
+   ],
+   [
+    "Video və arxiv",
+    "Zəng edənlərin görüntüsü saxlanılır."
+   ],
+   [
+    "Kart, kod, QR",
+    "Sakin üçün kart, qonaq üçün müvəqqəti kod."
+   ],
+   [
+    "Giriş nəzarəti ilə birlikdə",
+    "Blok qapısı, lift və parkinq eyni kartla."
+   ]
+  ],
+  "where": [
+   "Yaşayış binası",
+   "Villa",
+   "Biznes mərkəzi",
+   "Klinika və tədris mərkəzi"
+  ],
+  "faq": [
+   [
+    "Köhnə domofon kabeli ilə işləyir?",
+    "Bəzi modellər iki naqilli xətt üzərində işləyə bilir. Mövcud kabeli yoxlayıb deyirik."
+   ]
+  ],
+  "rel": [
+   "tehlukesizlik-avadanligi"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "girise-nezaret-sistemi",
+  "grp": "giris",
+  "icon": "lock",
+  "name": "Girişə nəzarət",
+  "h1": "Girişə nəzarət: biometrik, kart və turniket",
+  "title": "Girişə nəzarət sistemi: biometrik, kart, turniket",
+  "short": "Kim, hara və nə vaxt girib: barmaq izi, üz tanıma, kart və turniket.",
+  "intro": "Açar itəndə kilid dəyişmək lazım gəlir, kart itəndə isə bir kliklə ləğv olunur. Giriş nəzarəti hər qapı üçün ayrıca icazə verir və bütün keçidləri qeyd edir.",
+  "feats": [
+   [
+    "Biometrik oxuyucu",
+    "Barmaq izi və ya üz tanıma: kartı başqasına vermək problemi aradan qalxır."
+   ],
+   [
+    "Kart və kod",
+    "Müvəqqəti icazə, qonaq kartı, saat məhdudiyyəti."
+   ],
+   [
+    "Turniket",
+    "Keçidi bir-bir edir, sıxlıqda da nəzarəti saxlayır."
+   ],
+   [
+    "Keçid jurnalı",
+    "İstənilən tarix üçün kimin hansı qapıdan keçdiyi görünür."
+   ],
+   [
+    "Zonalar",
+    "Server otağı, anbar və kassa üçün ayrıca icazə."
+   ],
+   [
+    "Fövqəladə açılış",
+    "Yanğın siqnalında çıxış qapıları avtomatik açılır."
+   ]
+  ],
+  "where": [
+   "Ofis",
+   "Zavod və anbar",
+   "İdman klubu",
+   "Tədris müəssisəsi"
+  ],
+  "faq": [
+   [
+    "Biometrik məlumat təhlükəsizdir?",
+    "Avadanlıq adətən barmaq izinin şəklini deyil, riyazi şablonunu saxlayır. Bu məlumat fərdi məlumatdır, işçinin razılığını almaq və girişi məhdudlaşdırmaq lazımdır."
+   ]
+  ],
+  "rel": [
+   "tehlukesizlik-avadanligi"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "isci-nezaret-sistemi",
+  "grp": "giris",
+  "icon": "user",
+  "name": "İşçilərə nəzarət",
+  "h1": "İşçilərin giriş-çıxış və iş vaxtı uçotu",
+  "title": "İşçilərə nəzarət və iş vaxtı uçotu sistemi",
+  "short": "Gecikmə, artıq iş saatı və davamiyyət avtomatik hesablanır.",
+  "intro": "Ayın sonunda davamiyyəti jurnaldan saymaq əvəzinə hazır hesabat alırsınız. Sistem gəliş və gediş vaxtını qeyd edir, qrafiklə müqayisə edir.",
+  "feats": [
+   [
+    "Gəliş və gediş",
+    "Kart, barmaq izi və ya üz tanıma ilə."
+   ],
+   [
+    "Qrafiklər",
+    "Növbəli, sərbəst və standart iş rejimi."
+   ],
+   [
+    "Artıq iş saatı",
+    "Qaydanı siz təyin edirsiniz, sistem hesablayır."
+   ],
+   [
+    "Hesabat",
+    "Maaş hesablanması üçün cədvəl şəklində çıxarılır."
+   ]
+  ],
+  "where": [
+   "Ofis",
+   "İstehsalat",
+   "Pərakəndə şəbəkə",
+   "Tikinti sahəsi"
+  ],
+  "faq": [
+   [
+    "Bir neçə filial üçün işləyir?",
+    "Bəli, filiallardakı oxuyucular şəbəkə ilə bir bazaya bağlanır."
+   ]
+  ],
+  "rel": [
+   "tehlukesizlik-avadanligi"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "slaqbaum-sistemi",
+  "grp": "giris",
+  "icon": "gate",
+  "name": "Şlaqbaum",
+  "h1": "Avtomatik şlaqbaum sistemi",
+  "title": "Avtomatik şlaqbaum: nömrə tanıma ilə giriş",
+  "short": "Tanınan avtomobil nömrəsi üçün şlaqbaum özü qalxır.",
+  "intro": "Həyətə kənar maşınların girməsi ən çox şikayət olunan mövzulardandır. Şlaqbaum icazəli avtomobili nömrəsindən, pultdan və ya telefondan tanıyır, qalanını dayandırır.",
+  "feats": [
+   [
+    "Nömrə tanıma",
+    "Kamera nömrəni oxuyur, siyahıda varsa keçid açılır."
+   ],
+   [
+    "Pult və telefon",
+    "Sakin və əməkdaşlar üçün ayrıca icazə."
+   ],
+   [
+    "Qonaq girişi",
+    "Bir dəfəlik və ya vaxtla məhdud icazə."
+   ],
+   [
+    "Jurnal",
+    "Giriş və çıxışların tarixçəsi."
+   ]
+  ],
+  "where": [
+   "Yaşayış kompleksi",
+   "Biznes mərkəzi",
+   "Zavod ərazisi",
+   "Klinika"
+  ],
+  "faq": [
+   [
+    "Elektrik kəsiləndə nə olur?",
+    "Qolu əl ilə açmaq mümkündür. Ehtiyat qida bloku da əlavə olunur."
+   ]
+  ],
+  "rel": [],
+  "on": 1
+ },
+ {
+  "slug": "agilli-parkinq",
+  "grp": "giris",
+  "icon": "car",
+  "name": "Ağıllı parkinq",
+  "h1": "Ağıllı parkinq sistemi",
+  "title": "Ağıllı parkinq sistemi: boş yer, giriş, ödəniş",
+  "short": "Boş yerlərin sayı, giriş-çıxış və doluluq hesabatı.",
+  "intro": "Sürücü parkinqə girəndə boş yerin harada olduğunu bilir, dairə vurmur. İdarə edən tərəf isə doluluğu real vaxtda görür.",
+  "feats": [
+   [
+    "Boş yer göstəricisi",
+    "Yer sensoru və ya kamera ilə, mərtəbə üzrə."
+   ],
+   [
+    "Şlaqbaum və nömrə tanıma",
+    "Bilet olmadan giriş."
+   ],
+   [
+    "Abunə və qonaq",
+    "Sakin, icarədar və birdəfəlik istifadəçi üçün ayrı qayda."
+   ],
+   [
+    "Statistika",
+    "Doluluq saatları və ortalama dayanma müddəti."
+   ]
+  ],
+  "where": [
+   "Ticarət mərkəzi",
+   "Biznes mərkəzi",
+   "Yaşayış kompleksi",
+   "Otel"
+  ],
+  "faq": [
+   [
+    "Açıq parkinqdə işləyir?",
+    "Bəli, açıq ərazi üçün kamera əsaslı həll daha uyğundur."
+   ]
+  ],
+  "rel": [],
+  "on": 1
+ },
+ {
+  "slug": "yangin-siqnalizasiya-sistemi",
+  "grp": "giris",
+  "icon": "fire",
+  "name": "Yanğın siqnalizasiyası",
+  "h1": "Ağıllı yanğın siqnalizasiya sistemi",
+  "title": "Yanğın siqnalizasiya sistemi: ev, ofis, obyekt",
+  "short": "Tüstü və istiliyi erkən aşkarlayıb xəbər verir, çıxış yolunu açır.",
+  "intro": "Yanğında ilk dəqiqələr həlledicidir. Sistem tüstünü aşkarlayan kimi sirenanı işə salır, telefona xəbər verir, ventilyasiyanı dayandırır və çıxış qapılarını açır.",
+  "feats": [
+   [
+    "Tüstü və istilik detektorları",
+    "Otağın təyinatına görə seçilir: mətbəx və yataq otağı üçün eyni detektor qoyulmur."
+   ],
+   [
+    "Ünvanlı sistem",
+    "Hansı otaqda siqnal yarandığı dəqiq görünür."
+   ],
+   [
+    "Uzaqdan bildiriş",
+    "Obyekt boş olanda da xəbər tutursunuz."
+   ],
+   [
+    "Digər sistemlərlə əlaqə",
+    "Lift, ventilyasiya, giriş nəzarəti və işıqlandırma."
+   ]
+  ],
+  "where": [
+   "Ofis",
+   "Otel",
+   "Anbar",
+   "Yaşayış evi"
+  ],
+  "faq": [
+   [
+    "Obyektimə hansı sistem lazımdır?",
+    "Bu, binanın təyinatından və yanğın təhlükəsizliyi normalarından asılıdır. İctimai və istehsalat obyektlərində layihə müvafiq qurumun tələblərinə uyğun hazırlanmalıdır."
+   ]
+  ],
+  "rel": [
+   "sensorlar"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "plc-scada",
+  "grp": "senaye",
+  "icon": "gear",
+  "name": "PLC və SCADA",
+  "h1": "PLC və SCADA ilə sənaye avtomatlaşdırması",
+  "title": "PLC və SCADA sistemləri: sənaye avtomatlaşdırması",
+  "short": "Avadanlığı PLC idarə edir, SCADA isə prosesi ekranda göstərir.",
+  "intro": "PLC nasosu, konveyeri və ya klapanı proqrama görə işlədən kontrollerdir. SCADA həmin kontrollerlərdən məlumatı yığıb operatora göstərir: göstəricilər, həyəcan siqnalları, tarixçə. Biri olmadan digəri yarımçıq qalır.",
+  "feats": [
+   [
+    "Proqramlaşdırma",
+    "İş məntiqi sizin texnoloji prosesə görə yazılır."
+   ],
+   [
+    "Operator ekranı (HMI)",
+    "Avadanlığın sxemi, göstəricilər və idarə düymələri."
+   ],
+   [
+    "Məlumat arxivi",
+    "Qəzadan əvvəl nə baş verdiyini göstərən tarixçə."
+   ],
+   [
+    "Həyəcan siqnalları",
+    "Hədd aşanda operatora və mühəndisə bildiriş."
+   ],
+   [
+    "Uzaqdan nəzarət",
+    "Bir neçə obyekt bir mərkəzdən izlənir."
+   ],
+   [
+    "Mövcud xəttə qoşulma",
+    "MODBUS dəstəkləyən avadanlıq sistemə daxil edilir."
+   ]
+  ],
+  "where": [
+   "İstehsal xətti",
+   "Qida sənayesi",
+   "Nasos stansiyası",
+   "Qazanxana"
+  ],
+  "faq": [
+   [
+    "Köhnə avadanlığı avtomatlaşdırmaq olar?",
+    "Çox vaxt olar: sensor və rele əlavə etməklə. Bunun yeni avadanlıqdan sərfəli olub-olmadığını audit göstərir."
+   ],
+   [
+    "SCADA kiçik istehsalata lazımdır?",
+    "Bir-iki avadanlıq üçün PLC və kiçik ekran kifayət edir. SCADA avadanlıq çox olanda və tarixçə lazım olanda özünü doğruldur."
+   ]
+  ],
+  "rel": [
+   "plc-scada-avadanligi"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "senaye-avtomatlasdirma",
+  "grp": "senaye",
+  "icon": "chip",
+  "name": "Ağıllı sənaye",
+  "h1": "Ağıllı sənaye sistemləri",
+  "title": "Ağıllı sənaye: istehsalın rəqəmsal idarəsi",
+  "short": "İstehsal xəttindən anbara qədər göstəricilər real vaxtda.",
+  "intro": "Xətt niyə dayandı, hansı növbədə qüsur çoxdur, avadanlıq nə vaxt servis istəyir? Bu suallara təxminlə deyil, ölçülən məlumatla cavab vermək üçün sensor, kontroller və hesabat sistemi qururuq.",
+  "feats": [
+   [
+    "Dayanma uçotu",
+    "Hər dayanmanın vaxtı və səbəbi qeyd olunur."
+   ],
+   [
+    "Avadanlığın vəziyyəti",
+    "Temperatur, titrəyiş və iş saatı izlənir."
+   ],
+   [
+    "Enerji sərfiyyatı",
+    "Avadanlıq üzrə ayrıca ölçü."
+   ],
+   [
+    "Keyfiyyət göstəriciləri",
+    "Parametr normadan çıxanda operator xəbərdar olunur."
+   ]
+  ],
+  "where": [
+   "Qida istehsalı",
+   "Tikinti materialları",
+   "Anbar və logistika",
+   "Emal sexi"
+  ],
+  "faq": [
+   [
+    "Haradan başlamaq lazımdır?",
+    "Ən çox itki verən bir nöqtədən. Bir xətdə nəticəni ölçürük, sonra genişləndiririk."
+   ]
+  ],
+  "rel": [
+   "plc-scada-avadanligi"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "su-idareetmesi",
+  "grp": "senaye",
+  "icon": "drop",
+  "name": "Su idarəetməsi",
+  "h1": "Avtomatlaşdırılmış su idarəetmə sistemi",
+  "title": "Su idarəetmə sistemi: nasos, sızma, suvarma",
+  "short": "Nasos, klapan və sayğaclar uzaqdan idarə olunur, sızma dərhal görünür.",
+  "intro": "Su itkisi adətən hesab gələndə bilinir. Avtomatik sistem təzyiq və axını daim ölçür, qeyri-adi dəyişiklikdə xəbər verir və lazımi klapanı bağlayır.",
+  "feats": [
+   [
+    "Sərfiyyat monitorinqi",
+    "Bina, zona və ya sahə üzrə real vaxt göstəricisi."
+   ],
+   [
+    "Sızmanın aşkarlanması",
+    "Təzyiq və axındakı dəyişikliyə görə."
+   ],
+   [
+    "Nasosların idarəsi",
+    "Quru işləmədən qoruma, növbəli iş, səviyyəyə görə işə düşmə."
+   ],
+   [
+    "Uzaqdan klapan",
+    "Xətti sahəyə getmədən açıb bağlayırsınız."
+   ],
+   [
+    "Suvarma qrafiki",
+    "Torpağın nəmliyi və hava şəraitinə görə."
+   ],
+   [
+    "Suyun keyfiyyəti",
+    "pH, bulanıqlıq və xlor sensorları ilə nəzarət."
+   ]
+  ],
+  "where": [
+   "Yaşayış kompleksi",
+   "Təsərrüfat və istixana",
+   "Nasos stansiyası",
+   "İstehsalat"
+  ],
+  "faq": [
+   [
+    "Mövcud nasosa qoşulur?",
+    "Əksər nasoslar idarəetmə şkafı ilə qoşulur. Nasosun gücü və qidalanma növü lazımdır."
+   ]
+  ],
+  "rel": [
+   "plc-scada-avadanligi",
+   "sensorlar"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "fiber-optik-siqnalizasiya",
+  "grp": "senaye",
+  "icon": "cable",
+  "name": "Fiber optik siqnalizasiya",
+  "h1": "Fiber optik siqnalizasiya sistemi",
+  "title": "Fiber optik siqnalizasiya: perimetr və rabitə",
+  "short": "Uzun məsafədə müdaxiləyə davamlı rabitə və siqnalizasiya xətti.",
+  "intro": "Mis kabel uzun məsafədə siqnal itirir, elektromaqnit müdaxiləsindən təsirlənir. Optik lifdə məlumat işıqla ötürülür, ona görə iri ərazilər, sənaye obyektləri və perimetr üçün daha etibarlıdır.",
+  "feats": [
+   [
+    "Uzun məsafə",
+    "Bir neçə kilometrlik xətt aralıq gücləndirici olmadan."
+   ],
+   [
+    "Müdaxiləyə davamlılıq",
+    "Yüksək gərginlikli avadanlığın yanında da sabit işləyir."
+   ],
+   [
+    "Yüksək ötürmə sürəti",
+    "Kameralar, siqnalizasiya və şəbəkə eyni xətdə."
+   ],
+   [
+    "Layihə və qaynaq",
+    "Kabel marşrutu, lif qaynağı və ölçü protokolu."
+   ]
+  ],
+  "where": [
+   "Zavod ərazisi",
+   "Yaşayış kompleksi",
+   "Anbar şəbəkəsi",
+   "Perimetr mühafizəsi"
+  ],
+  "faq": [
+   [
+    "Fiber nə vaxt lazımdır?",
+    "Məsafə 100 metrdən çoxdursa və ya xətt güclü elektrik avadanlığının yanından keçirsə. Qısa məsafədə adi şəbəkə kabeli daha sərfəlidir."
+   ]
+  ],
+  "rel": [],
+  "on": 1
+ },
+ {
+  "slug": "iot-cihazlar",
+  "grp": "senaye",
+  "icon": "temp",
+  "name": "IoT həlləri",
+  "h1": "IoT cihazlar və uzaqdan monitorinq",
+  "title": "IoT cihazlar: uzaqdan monitorinq və sensorlar",
+  "short": "Sensorlar məlumatı internetə ötürür, siz telefondan izləyirsiniz.",
+  "intro": "Soyuducu kamera gecə istiləşsə, bunu səhər yox, həmin dəqiqə bilmək lazımdır. IoT cihazları temperatur, rütubət, sərfiyyat və avadanlığın vəziyyətini ölçüb panelə göndərir.",
+  "feats": [
+   [
+    "Temperatur və rütubət",
+    "Anbar, soyuducu, aptek və istixana üçün."
+   ],
+   [
+    "Bildiriş",
+    "Hədd aşanda telefona mesaj."
+   ],
+   [
+    "Tarixçə və qrafik",
+    "Göstəricilər saxlanılır, hesabat çıxarılır."
+   ],
+   [
+    "Simsiz qoşulma",
+    "Kabel çəkmək çətin olan yerlər üçün."
+   ],
+   [
+    "Bir neçə obyekt",
+    "Filiallar bir paneldə."
+   ],
+   [
+    "Mövcud sistemlə əlaqə",
+    "Məlumat CRM və ya uçot proqramına ötürülə bilər."
+   ]
+  ],
+  "where": [
+   "Ərzaq anbarı",
+   "Aptek",
+   "İstixana",
+   "Ticarət şəbəkəsi"
+  ],
+  "faq": [
+   [
+    "İnternet kəsilsə məlumat itir?",
+    "Yaddaşlı qurğu seçiləndə məlumat cihazda saxlanır və əlaqə bərpa olunanda göndərilir. Bunu layihədə ayrıca nəzərə alırıq."
+   ]
+  ],
+  "rel": [
+   "sensorlar",
+   "plc-scada-avadanligi"
+  ],
+  "on": 1
+ },
+ {
+  "slug": "proqram-teminati",
+  "grp": "it",
+  "icon": "code",
+  "name": "Proqramlaşdırma",
+  "h1": "Proqram təminatının hazırlanması",
+  "title": "Proqram təminatı: veb, mobil və inteqrasiya",
+  "short": "Biznesinizə uyğun veb, mobil proqram və sistemlərin inteqrasiyası.",
+  "intro": "Hazır proqram işin 80 %-ni görür, qalanını isə işçilər Excel-də edir. Prosesinizə uyğun proqram yazırıq və avadanlıqdan gələn məlumatı ona bağlayırıq.",
+  "feats": [
+   [
+    "Veb sistemlər",
+    "Uçot, sifariş, idarəetmə paneli."
+   ],
+   [
+    "Mobil tətbiq",
+    "iOS və Android üçün."
+   ],
+   [
+    "Avadanlıqla inteqrasiya",
+    "Sensor, kontroller, kamera və oxuyuculardan məlumat."
+   ],
+   [
+    "Texniki tapşırıq",
+    "İş başlamazdan əvvəl funksiyalar və müddət yazılı təsdiqlənir."
+   ]
+  ],
+  "where": [
+   "İstehsalat",
+   "Xidmət şirkəti",
+   "Otel",
+   "Daşınmaz əmlak"
+  ],
+  "faq": [
+   [
+    "Mövcud proqramımıza əlavə yazılır?",
+    "Proqramın API-si və ya məlumat bazasına çıxış varsa, inteqrasiya mümkündür."
+   ]
+  ],
+  "rel": [],
+  "on": 1
+ },
+ {
+  "slug": "mini-ats-sistemi",
+  "grp": "it",
+  "icon": "call",
+  "name": "Mini ATS",
+  "h1": "Mini ATS və IP telefoniya",
+  "title": "Mini ATS və IP telefoniya: ofis üçün quraşdırma",
+  "short": "Ofis daxili nömrələr, zəng yönləndirmə və bir şəhər nömrəsi.",
+  "intro": "Müştəri bir nömrəyə zəng edir, sistem onu lazımi əməkdaşa yönləndirir. Daxili zənglər pulsuzdur, əməkdaş ofisdən kənarda olanda da zəng ona çatır.",
+  "feats": [
+   [
+    "Daxili nömrələr",
+    "3 və ya 4 rəqəmli, filiallar arasında da."
+   ],
+   [
+    "Səsli menyu",
+    "\"Satış üçün 1, servis üçün 2\"."
+   ],
+   [
+    "Zəngin yönləndirilməsi",
+    "Məşğul və ya cavabsız olanda başqa əməkdaşa."
+   ],
+   [
+    "Təchizat və servis",
+    "Quraşdırma, təmir və sonrakı dəstək."
+   ]
+  ],
+  "where": [
+   "Ofis",
+   "Klinika",
+   "Otel",
+   "Zəng mərkəzi"
+  ],
+  "faq": [
+   [
+    "Mövcud nömrəmiz qalır?",
+    "Adətən qalır. Operatorunuzun şərtlərini yoxlamaq lazımdır."
+   ]
+  ],
+  "rel": [],
+  "on": 1
+ },
+ {
+  "slug": "texniki-destek",
+  "grp": "it",
+  "icon": "server",
+  "name": "Texniki dəstək",
+  "h1": "Texniki dəstək və servis",
+  "title": "Texniki dəstək və servis: ağıllı ev, kamera, BMS",
+  "short": "Quraşdırmadan sonra profilaktika, yenilənmə və nasazlığın aradan qaldırılması.",
+  "intro": "Sistem təslim olunandan sonra da işləməlidir. Zəmanət dövründə və ondan sonra servis göstəririk, başqa şirkətin qurduğu sistemə də baxırıq.",
+  "feats": [
+   [
+    "Uzaqdan diaqnostika",
+    "Problemlərin bir hissəsi gəlmədən həll olunur."
+   ],
+   [
+    "Dövri baxış",
+    "Batareya, sensor və proqram yenilənmələri."
+   ],
+   [
+    "Başqasının qurduğu sistem",
+    "Əvvəlcə audit edirik, sonra bərpa və ya əvəzləmə təklif edirik."
+   ],
+   [
+    "İstifadəçi təlimi",
+    "Yeni sakin və ya əməkdaş üçün izah."
+   ]
+  ],
+  "where": [
+   "Mənzil və villa",
+   "Ofis",
+   "Otel",
+   "Yaşayış kompleksi"
+  ],
+  "faq": [
+   [
+    "Dəstək hansı saatlarda işləyir?",
+    "Müraciəti WhatsApp ilə istənilən vaxt göndərə bilərsiniz. Ofis bazar ertəsindən cüməyə qədər 09:00–18:00 işləyir."
+   ]
+  ],
+  "rel": [],
+  "on": 1
+ }
+]

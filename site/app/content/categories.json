@@ -1,0 +1,44 @@
+[
+ {
+  "slug": "sensorlu-acarlar",
+  "name": "Sensorlu elektrik açarları",
+  "desc": "Toxunuşla işləyən açar, rozetka və yuvalar. Bir seriya, dörd rəng: divarda hər şey eyni üslubda görünür.",
+  "art": "switch:2"
+ },
+ {
+  "slug": "idareetme-modullari",
+  "name": "Ağıllı ev modulları",
+  "desc": "Şitdə quraşdırılan aktuatorlar, server və qida blokları. Ağıllı evin işini görən hissə buradır.",
+  "art": "din:12|EL1-SA-12M"
+ },
+ {
+  "slug": "sensorlar",
+  "name": "Ağıllı ev sensorları",
+  "desc": "Hərəkət, qapı, su, qaz və tüstü sensorları, simsiz Zigbee cihazları.",
+  "art": "pir"
+ },
+ {
+  "slug": "otel-acarlari",
+  "name": "Ağıllı otel açarları",
+  "desc": "Nömrədə enerji qənaəti və qonaq rahatlığı üçün panel seriyası.",
+  "art": "hotel:card"
+ },
+ {
+  "slug": "otel-qapi-kilidleri",
+  "name": "Otel qapı kilidləri",
+  "desc": "Kartla açılan ACCESSO kilidləri: qapıya kabel çəkilmir.",
+  "art": "lock"
+ },
+ {
+  "slug": "plc-scada-avadanligi",
+  "name": "PLC SCADA avadanlığı",
+  "desc": "Sənaye və mühəndis sistemləri üçün proqramlaşdırılan kontroller.",
+  "art": "din:6|PLC"
+ },
+ {
+  "slug": "tehlukesizlik-avadanligi",
+  "name": "Təhlükəsizlik avadanlığı",
+  "desc": "Video nəzarət və domofon.",
+  "art": "camera"
+ }
+]

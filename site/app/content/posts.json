@@ -1,0 +1,72 @@
+[
+ {
+  "slug": "agilli-evin-qiymeti-neden-asilidir",
+  "date": "2026-12-23",
+  "art": "panel",
+  "title": "Ağıllı evin qiyməti nədən asılıdır?",
+  "desc": "Eyni sahəli iki mənzilin smetası niyə fərqli çıxır və büdcəni necə idarə etmək olar.",
+  "body": "\"3 otaqlı mənzilə ağıllı ev neçəyədir?\" sualına bir rəqəmlə cavab vermək olmur. Qiyməti otaq sayı yox, **idarə olunan zonaların sayı** müəyyən edir.\n\n## Zona nədir\n\nZona ayrıca idarə etdiyiniz hər şeydir: bir işıq xətti, bir motorlu pərdə, bir otağın istiliyi. Qonaq otağında çilçıraq, nöqtəvi işıq və dekorativ lent ayrı yanırsa, bu artıq üç işıq zonasıdır.\n\nEyni 100 m²-lik mənzildə bir ailə 12, başqa ailə 30 zona istəyə bilər. Avadanlıq da buna görə hesablanır.\n\n## Qiyməti artıran 5 amil\n\n- **Zonaların sayı.** Hər zona modulda bir kanal tutur.\n- **Dimmer.** İşığın parlaqlığını dəyişmək adi yandır-söndürdən ayrı modul tələb edir.\n- **Pərdə motorları.** Motorun özü və ona ayrıca xətt lazımdır.\n- **Kabelli və ya simsiz həll.** Kabelli sistem təmir mərhələsində qurulur, simsiz isə hazır evdə rahatdır.\n- **Açarların dizaynı.** Sensorlu panellərin sayı və rəngi smetaya təsir edir.\n\n## Büdcəni necə qorumaq olar\n\n- Əvvəlcə işıq, su və qaz təhlükəsizliyini qurun, qalanını sonraya saxlayın.\n- Kabeli isə bütün planlar üçün indi çəkdirin. Kabel ucuzdur, divarı yenidən açmaq bahadır.\n- Hər otaq üçün \"bunu ayda neçə dəfə istifadə edəcəyəm?\" sualını verin.\n\n## Dəqiq təklif üçün nə lazımdır\n\nOtaqların planı, işıq nöqtələrinin təxmini sayı, istilik sisteminin növü və təmirin hansı mərhələdə olduğu. Bunları [sorğu formasında](/elaqe.html) qeyd edin, zonaları birlikdə sayaq.",
+  "on": 1,
+  "img": ""
+ },
+ {
+  "slug": "temirden-evvel-agilli-ev-kabelleri",
+  "date": "2026-12-22",
+  "art": "din:12|EL1-SA-12M",
+  "title": "Təmirdən əvvəl ağıllı ev üçün hansı kabellər çəkilməlidir?",
+  "desc": "Divar bağlanmadan bilməli olduğunuz kabel planı: ağıllı evi sonra qursanız belə.",
+  "body": "Ağıllı evi bu gün qurmasanız da, kabeli bu gün çəkdirmək olar. Divar bağlanandan sonra eyni iş bir neçə dəfə baha və tozlu olur.\n\n## Adi elektrik sxemindən fərqi\n\nAdi evdə açar işıq xəttini birbaşa kəsir. Kabelli ağıllı evdə isə **hər işıq xətti ayrıca şitə gedir**, divardakı açar yalnız siqnal verir. Ona görə də şit böyük olur, divarda isə nazik siqnal kabeli kifayət edir.\n\n## Yoxlama siyahısı\n\n- Hər işıq qrupundan şitə ayrıca xətt.\n- Açar yerlərinə siqnal kabeli.\n- Pərdə karnizinin yanına qida xətti.\n- Hər otaqda termostat yerinə kabel.\n- Hamam, mətbəx və qazanxanada döşəməyə yaxın su sensoru üçün xətt.\n- Su və qaz girişində motorlu klapan üçün qida.\n- Giriş qapısı və kamera nöqtələrinə şəbəkə kabeli.\n- Şitdə ehtiyat yer. Modulların çoxu 9 modulluq yer tutur.\n\n## Ən çox edilən səhvlər\n\n- Şiti kiçik seçmək.\n- Kamera və Wi-Fi nöqtələrini unutmaq.\n- Kabelləri nişanlamamaq. Bir il sonra hansının hara getdiyini heç kim xatırlamır.\n- Divar bağlanmadan foto çəkməmək. Hər divarın şəklini saxlayın.\n\nKabel işini yalnız ixtisaslı elektrik görməlidir. Planınız varsa, [göndərin](/elaqe.html), nöqtələri üzərində qeyd edək.",
+  "on": 1,
+  "img": ""
+ },
+ {
+  "slug": "sensorlu-elektrik-acari-nece-secilir",
+  "date": "2026-12-21",
+  "art": "switch:3",
+  "title": "Sensorlu elektrik açarı necə seçilir?",
+  "desc": "Düymə sayı, sıfır xətti, lampa növü və rəng: almazdan əvvəl yoxlanılmalı 6 məqam.",
+  "body": "Sensorlu açar divarda gözəl görünür, amma səhv seçiləndə lampa titrəyir və ya açar ümumiyyətlə işləmir. Alış-verişdən əvvəl bunları yoxlayın.\n\n## 1. Neçə xətt idarə olunur\n\nBir düymə bir işıq xətti deməkdir. Çilçıraq və nöqtəvi işıq ayrı yanmalıdırsa, 2 düyməli açar lazımdır. [Kataloqda](/mehsullar/sensorlu-acarlar.html) 1-dən 4 düyməyə qədər modellər var.\n\n## 2. Qutuda sıfır xətti varmı\n\nBəzi sensorlu açarlara qidalanmaq üçün sıfır (neytral) naqil lazımdır, köhnə evlərdə isə açar qutusuna çox vaxt yalnız faza gətirilib. Bunu elektrik yoxlamalıdır.\n\n## 3. Qutunun ölçüsü\n\n86 × 86 mm-lik panel üçün uyğun montaj qutusu lazımdır. Dərinliyi də ölçün: mexanizm adi açardan qalın olur.\n\n## 4. Lampanın gücü\n\nÇox zəif LED lampalar bəzi açarlarda sönülü halda da zəif işıqlana bilər. Lampanın gücünü əvvəlcədən deyin, uyğun model seçək.\n\n## 5. Bütün divar eyni seriyada olsun\n\nAçar, rozetka, TV və pərdə paneli bir seriyadan olanda ölçü və rəng düz gəlir. Fərqli brendləri yan-yana qoyanda fərq dərhal görünür.\n\n## 6. Ağıllı evə qoşulacaqmı\n\nGələcəkdə telefondan idarə planlaşdırırsınızsa, bunu əvvəldən deyin. Adi sensorlu açar və simsiz idarə olunan variant fərqli modellərdir.",
+  "on": 1,
+  "img": ""
+ },
+ {
+  "slug": "su-ve-qaz-sizmasindan-qorunma",
+  "date": "2026-12-20",
+  "art": "dome:water",
+  "title": "Su və qaz sızmasından avtomatik qorunma necə işləyir?",
+  "desc": "Sensor, klapan və bildiriş birlikdə nə edir, harada quraşdırılmalıdır.",
+  "body": "Paltaryuyan maşının şlanqı siz işdə olanda partlayır. Sensor yoxdursa, bunu qonşudan öyrənirsiniz.\n\n## Sistem üç hissədən ibarətdir\n\n- **Sensor** suyu və ya qazı aşkarlayır.\n- **Klapan** xətti fiziki olaraq bağlayır.\n- **Mərkəz** sizə bildiriş göndərir və lazım olsa digər cihazları dayandırır.\n\nYalnız sensor alsanız, xəbər tutacaqsınız, amma su axmağa davam edəcək. Ona görə sensor və [motorlu klapan](/mehsul/motorlu-su-ve-qaz-klapani.html) birlikdə planlaşdırılmalıdır.\n\n## Su sensoru harada olmalıdır\n\n- Paltaryuyan və qabyuyan maşının altında.\n- Əl-üz yuyanın və mətbəx çanağının altında.\n- Kombi və su qızdırıcısının yanında.\n- Hamamda döşəmənin ən aşağı nöqtəsində.\n\n## Qaz sensoru\n\nTəbii qaz havadan yüngüldür, yuxarı qalxır, ona görə detektor tavana yaxın qoyulur. Maye qaz (balon) isə ağırdır, döşəməyə yaxın yığılır. Quraşdırma hündürlüyünü həmişə cihazın təlimatına görə seçin.\n\n## Qaz iyi hiss etsəniz\n\n- İşığı və heç bir elektrik cihazını yandırıb-söndürməyin.\n- Mümkündürsə, pəncərəni açın və qaz kranını bağlayın.\n- Otağı tərk edin və çöldən 104 qaz xidmətinə zəng edin.\n\nAvtomatik sistem əlavə qorunmadır, qaz xidmətinin yoxlamasını əvəz etmir.",
+  "on": 1,
+  "img": ""
+ },
+ {
+  "slug": "bms-nedir-bina-idareetme-sistemi",
+  "date": "2026-12-19",
+  "art": "din:6|BMS",
+  "title": "BMS nədir və hansı binaya lazımdır?",
+  "desc": "Bina idarəetmə sisteminin nə etdiyi, ağıllı evdən fərqi və haradan başlamaq lazım olduğu.",
+  "body": "BMS (Building Management System, azərbaycanca BİS) binanın ventilyasiya, isitmə, soyutma, işıq, nasos və yanğın sistemlərini bir ekrana yığan idarəetmə sistemidir.\n\n## Ağıllı evdən fərqi\n\nAğıllı ev sakin üçündür: rahatlıq və ssenarilər. BMS binanı istismar edən komanda üçündür. Onun işi nasazlığı şikayətdən əvvəl görmək və enerjini boşuna xərcləməməkdir.\n\n## BMS nə göstərir\n\n- Hansı avadanlıq işləyir, hansı dayanıb.\n- Mərtəbə və bölmə üzrə enerji sərfiyyatı.\n- Temperatur, rütubət və hava keyfiyyəti.\n- Nasosların təzyiqi və iş saatı.\n- Həyəcan siqnalları və onların tarixçəsi.\n\n## Hansı binaya lazımdır\n\nMühəndis sistemləri bir nəfərin gəzib yoxlaya bilməyəcəyi qədər çox olan binaya. Bu, adətən biznes mərkəzi, ticarət mərkəzi, otel, xəstəxana və böyük yaşayış kompleksidir.\n\n## Mövcud binada haradan başlamaq olar\n\nHər şeyi birdən qoşmaq vacib deyil. Əvvəlcə ən çox enerji çəkən və ən çox xarab olan sistemləri seçin. Çox vaxt bu, soyutma və nasoslardır. Nəticə görünəndən sonra digərləri əlavə olunur.\n\nƏtraflı: [bina idarəetmə sistemi](/xidmet/bina-idareetme-sistemi.html).",
+  "on": 1,
+  "img": ""
+ },
+ {
+  "slug": "plc-ve-scada-ferqi",
+  "date": "2026-12-18",
+  "art": "din:6|PLC",
+  "title": "PLC və SCADA: fərq nədir?",
+  "desc": "Biri avadanlığı idarə edir, digəri prosesi göstərir. Sadə nümunə ilə izah.",
+  "body": "Bu iki söz çox vaxt birlikdə işlədilir, amma eyni şey deyil.\n\n## Nasos stansiyası nümunəsi\n\nTəsəvvür edin, çəndə su azalanda nasos işə düşməli, dolanda dayanmalıdır.\n\n- **Sensor** səviyyəni ölçür.\n- **PLC** \"səviyyə azdırsa, nasosu işə sal\" qaydasını yerinə yetirir. Bu, avadanlığın yanında, şitdə duran kontrollerdir.\n- **SCADA** operatora çənin səviyyəsini, nasosun vəziyyətini və son bir ayın qrafikini göstərir.\n\nSCADA kompüteri sönsə belə, PLC nasosu idarə etməyə davam edir. PLC dayansa, proses də dayanır.\n\n## Yalnız PLC kifayət edir?\n\nBir və ya iki avadanlıq üçün bəli. Yanında kiçik operator ekranı (HMI) olsa, gündəlik iş üçün bəs edir.\n\n## SCADA nə vaxt lazımdır\n\n- Avadanlıq bir neçə otaqda və ya obyektdədirsə.\n- Göstəricilərin tarixçəsi lazımdırsa.\n- Həyəcan siqnalı məsul şəxsə dərhal çatmalıdırsa.\n- Rəhbərlik hesabat istəyirsə.\n\n## Köhnə avadanlıq qoşulur?\n\nAvadanlığın çıxış siqnalı və ya rabitə portu varsa, çox vaxt qoşulur. Yoxdursa, kənar sensor əlavə etmək olar. Bunu audit zamanı müəyyən edirik: [PLC və SCADA xidməti](/xidmet/plc-scada.html).",
+  "on": 1,
+  "img": ""
+ },
+ {
+  "slug": "otelde-enerji-qenaeti-kart-acari",
+  "date": "2026-12-17",
+  "art": "hotel:card",
+  "title": "Oteldə boş nömrənin enerji xərcini necə azaltmaq olar?",
+  "desc": "Kart enerji açarı, elektron kilid və temperatur paneli birlikdə necə işləyir.",
+  "body": "Qonaq səhər çıxır, kondisioner isə axşama qədər işləyir. Bir nömrədə bu, xırda görünür. Əlli nömrədə isə hər ay ödənilən ciddi məbləğdir.\n\n## Kart enerji açarı\n\nNömrənin girişində yuva olur. Kart içəridədirsə, işıq və rozetkalar işləyir. Qonaq çıxanda kartı götürür və bir qədər sonra otaq sönür. Soyuducu kimi daim işləməli olan xətlər ayrıca saxlanılır.\n\n## Temperatur paneli\n\nOtağı tam söndürmək həmişə yaxşı fikir deyil: qonaq qayıdanda isti otağa girir. Buna görə kondisioneri söndürmək əvəzinə qənaət temperaturuna keçirmək olar.\n\n## Elektron kilid\n\n- Kartın müddəti rezervasiyaya görə təyin olunur.\n- Kart itəndə kilid dəyişmir, köhnə kart ləğv edilir.\n- Personalın hansı otağa nə vaxt girdiyi görünə bilər. Bunu modelə görə dəqiqləşdiririk.\n\n## Haradan başlamaq olar\n\nBir mərtəbədə quraşdırın və iki ay sayğac göstəricisini digər mərtəbə ilə müqayisə edin. Nəticəni öz rəqəminizlə görəndən sonra qalan mərtəbələrə keçmək asan qərar olur.\n\nMəhsullar: [otel açarları](/mehsullar/otel-acarlari.html) və [qapı kilidləri](/mehsullar/otel-qapi-kilidleri.html).",
+  "on": 1,
+  "img": ""
+ }
+]
