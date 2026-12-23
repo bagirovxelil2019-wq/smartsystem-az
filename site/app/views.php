@@ -20,7 +20,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     $c = $o['crumb'] ?? [];
     if ($c) { $i = 1; $it = [['@type'=>'ListItem','position'=>1,'name'=>'Ana səhifə','item'=>url('/')]]; foreach ($c as [$n, $u]) $it[] = ['@type'=>'ListItem','position'=>++$i,'name'=>$n,'item'=>url($u ?: $path)]; $ld[] = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$it]; }
     header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-cache');
-    $v = '8';
+    $v = '9';
     ?><!DOCTYPE html>
 <html lang="az">
 <head><meta charset="utf-8">
