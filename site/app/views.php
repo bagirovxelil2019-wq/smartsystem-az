@@ -20,7 +20,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     $c = $o['crumb'] ?? [];
     if ($c) { $i = 1; $it = [['@type'=>'ListItem','position'=>1,'name'=>'Ana səhifə','item'=>url('/')]]; foreach ($c as [$n, $u]) $it[] = ['@type'=>'ListItem','position'=>++$i,'name'=>$n,'item'=>url($u ?: $path)]; $ld[] = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$it]; }
     header('Content-Type: text/html; charset=utf-8');
-    $v = '7';
+    $v = '8';
     ?><!DOCTYPE html>
 <html lang="az">
 <head><meta charset="utf-8">
@@ -54,6 +54,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     <div class="dd"><button type="button" aria-expanded="false">Şirkət <?= ic('down') ?></button><div class="dd-menu"><a href="/haqqimizda.html">Haqqımızda</a><a href="/sertifikatlar.html">Sertifikatlar</a><a href="/bloq.html">Bloq</a></div></div>
     <a href="/elaqe.html"<?= sel('/elaqe.html') ?>>Əlaqə</a>
   </nav>
+  <a class="cartb" href="/sebet.html" aria-label="Səbət"><?= ic('cart') ?><i data-cart hidden>0</i></a>
   <a class="btn btn-primary nav-cta" href="/elaqe.html">Qiymət al</a>
   <button class="burger" id="burger" aria-label="Menyu" aria-controls="mainnav" aria-expanded="false"><?= ic('menu') ?></button>
 </div></header>
@@ -220,7 +221,7 @@ function page_product(array $x): void {
     layout($p, cut($x['name'] . ($x['model'] ? ' (' . cut($x['model'], 24) . ')' : ''), 52) . ' | SmartSystem', cut($x['short'] . ' ' . strtok($x['desc'], "\n"), 158), function () use ($x, $c, $k) { ?>
 <section class="phero slim"><div class="wrap"><?php crumb($c); ?></div></section>
 <section class="tight"><div class="wrap prod"><div class="pfig"><?= pimg($x) ?><?php if (($x['img'] ?? '') === ''): ?><small>Sxematik təsvir</small><?php endif; foreach ($x['imgs'] ?? [] as $g): ?><img src="<?= e($g) ?>" alt="<?= e($x['name']) ?>" loading="lazy"><?php endforeach; ?></div>
-<div class="prose"><h1><?= e($x['name']) ?></h1><?php if ($x['model']): ?><p class="model">Model: <?= e($x['model']) ?></p><?php endif; ?><?= md($x['desc']) ?><div class="hero-actions"><a class="btn btn-wa" href="<?= e(wa('Salam. ' . $x['name'] . ($x['model'] ? ' (' . $x['model'] . ')' : '') . ' qiymətini bilmək istəyirəm.')) ?>" target="_blank" rel="noopener"><?= ic('wa') ?>Qiymət soruş</a><a class="btn btn-line" href="<?= tel() ?>"><?= ic('phone') ?>Zəng et</a></div>
+<div class="prose"><h1><?= e($x['name']) ?></h1><?php if ($x['model']): ?><p class="model">Model: <?= e($x['model']) ?></p><?php endif; ?><?= md($x['desc']) ?><div class="hero-actions"><a class="btn btn-wa" href="<?= e(wa('Salam. ' . $x['name'] . ($x['model'] ? ' (' . $x['model'] . ')' : '') . ' qiymətini bilmək istəyirəm.')) ?>" target="_blank" rel="noopener"><?= ic('wa') ?>Qiymət soruş</a><button type="button" class="btn btn-line" data-add="<?= e($x['slug']) ?>" data-name="<?= e($x['name']) ?>" data-model="<?= e(cut($x['model'], 40)) ?>"><?= ic('cart') ?><span>Səbətə at</span></button></div>
 <?php if ($x['spec']): ?><h2>Texniki göstəricilər</h2><table class="spec"><tbody><?php foreach ($x['spec'] as [$a, $b]): ?><tr><th scope="row"><?= e($a) ?></th><td><?= e($b) ?></td></tr><?php endforeach; ?></tbody></table><?php endif; ?><p class="note">Şəbəkə gərginliyi ilə işləyən qurğuları ixtisaslı elektrik quraşdırmalıdır.</p></div></div></section>
 <?php $r = array_values(array_filter(products_live(), fn($y) => $y['cat'] === $x['cat'] && $y['slug'] !== $x['slug'])); if ($r): ?><section class="soft tight"><div class="wrap"><h2><?= e($k['name']) ?></h2><div class="pgrid"><?php foreach (array_slice($r, 0, 4) as $y) prod_card($y); ?></div></div></section><?php endif;
     }, ['crumb' => $c, 'img' => ($x['img'] ?? '') ?: '/images/og.png']);
@@ -278,4 +279,11 @@ function api_event(): void {
     $k = (string)($_POST['k'] ?? '');
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && in_array($k, ['pv', 'wa', 'tel', 'mail', 'demo'], true) && !preg_match('/bot|crawl|spider|preview|headless/i', $_SERVER['HTTP_USER_AGENT'] ?? 'bot')) bump($k);
     http_response_code(204);
+}
+
+function page_cart(): void {
+    layout('/sebet.html', 'Səbət | SmartSystem', 'Seçdiyiniz məhsulların siyahısı.', function () { phero('Səbət', 'Siyahını göndərin, qiymət və çatdırılma müddətini yazaq. Bu mərhələdə ödəniş yoxdur.', [['Məhsullar', '/mehsullar.html'], ['Səbət', '']]); ?>
+<section class="tight"><div class="wrap two"><div><h2>Seçilmiş məhsullar</h2><div id="cart"></div><p id="cartE" class="note">Səbət boşdur. <a href="/mehsullar.html">Kataloqdan məhsul seçin</a>.</p><a class="btn btn-wa" id="cartW" hidden href="#" data-wa="<?= e(wa()) ?>" target="_blank" rel="noopener"><?= ic('wa') ?>Siyahını WhatsApp-a göndər</a></div>
+<div class="fcard"><h2>Qiymət sorğusu</h2><form class="lead" data-lead data-cartform novalidate><div class="f"><label for="l-n">Adınız</label><input id="l-n" name="name" autocomplete="name" required maxlength="80"></div><div class="f"><label for="l-p">Telefon</label><input id="l-p" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="050 000 00 00"></div><div class="f"><label for="l-m">Qeyd</label><textarea id="l-m" name="msg" maxlength="700" placeholder="Məsələn: rəngi ağ, quraşdırma da lazımdır"></textarea></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn-primary" type="submit">Sorğunu göndər</button><p class="note" role="status">Məlumatınız yalnız sizinlə əlaqə üçün istifadə olunur.</p></form></div></div></section>
+<?php }, ['noindex' => 1, 'nocta' => 1, 'crumb' => [['Məhsullar', '/mehsullar.html'], ['Səbət', '']]]);
 }
