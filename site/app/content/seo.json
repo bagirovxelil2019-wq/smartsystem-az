@@ -1,0 +1,442 @@
+{
+ "/": {
+  "t": "Ağıllı ev sistemi Bakıda: satış, quraşdırma | SmartSystem",
+  "d": "Ağıllı ev və bina idarəetmə sistemləri: işıq, istilik, pərdə, kamera, su və qaz bir tətbiqdə. ELSMART qurğuları, ödənişsiz ölçü götürmə. ☎ 050 999 96 97",
+  "n": 0
+ },
+ "/xidmetler.html": {
+  "t": "Xidmətlər: ağıllı ev, BMS, domofon, SCADA | SmartSystem",
+  "d": "Ağıllı ev, bina idarəetmə, domofon, girişə nəzarət, şlaqbaum, yanğın siqnalizasiyası, PLC SCADA və proqramlaşdırma. Layihə, quraşdırma və servis Bakıda.",
+  "n": 0
+ },
+ "/agilli-seher.html": {
+  "t": "Ağıllı şəhər sistemləri: işıqlandırma, nəqliyyat, enerji",
+  "d": "Küçə işıqlandırması, nəqliyyat, enerji uçotu və video nəzarət mərkəzi: ağıllı şəhər layihələrinin hazırlanması və quraşdırılması Azərbaycanda.",
+  "n": 0
+ },
+ "/agilli-ferma.html": {
+  "t": "Ağıllı ferma və istixana: avtomatik suvarma sistemi",
+  "d": "Torpaq nəmliyinə görə avtomatik suvarma, istixana iqlimi, nasos idarəsi və telefondan nəzarət. Təsərrüfatınız üçün hesablama ödənişsizdir.",
+  "n": 0
+ },
+ "/paketler.html": {
+  "t": "Ağıllı ev paketləri: Standart, Premium, Lux | SmartSystem",
+  "d": "Ağıllı ev paketlərini müqayisə edin: işıq, iqlim, pərdə, kamera və siqnalizasiya. Mənzil və villa üçün qiymət təklifi WhatsApp ilə.",
+  "n": 0
+ },
+ "/mehsullar.html": {
+  "t": "Ağıllı ev məhsulları: sensorlu açar, sensor, modul | Bakı",
+  "d": "ELSMART kataloqu: sensorlu elektrik açarları, hərəkət, su və qaz sensorları, aktuatorlar, otel kilidləri. Satış, quraşdırma və zəmanət Bakıda.",
+  "n": 0
+ },
+ "/gorulen-isler.html": {
+  "t": "Görülən işlər: ağıllı bina və ev layihələri | SmartSystem",
+  "d": "ELSMART sistemləri quraşdırılan obyektlər: Heydər Əliyev Mərkəzi, Şuşa İcra Hakimiyyəti, DOST Mərkəzi, KOBİA, Sea Breeze, Port Baku və digərləri.",
+  "n": 0
+ },
+ "/haqqimizda.html": {
+  "t": "SmartSystem haqqında: ELSMART qurğularının satışı",
+  "d": "SmartSystem ELSMART qurğularının satışını, quraşdırılmasını və servisini həyata keçirir. Ağıllı ev, bina, otel və sənaye avtomatlaşdırması Bakıda.",
+  "n": 0
+ },
+ "/sertifikatlar.html": {
+  "t": "ELSMART sertifikatları: ISO 9001, KNX | SmartSystem",
+  "d": "ELSMART istehsalçısı ALLSMART TECHNOLOGIES MMC-yə verilmiş ISO 9001, KNX üzvlük və uyğunluq sertifikatları, etibarlılıq tarixləri ilə.",
+  "n": 0
+ },
+ "/bloq.html": {
+  "t": "Ağıllı ev bloqu: qiymət, quraşdırma, məsləhət | SmartSystem",
+  "d": "Ağıllı evin qiyməti, kabel hazırlığı, sensorlu açar seçimi, BMS və SCADA haqqında sadə dildə praktik yazılar.",
+  "n": 0
+ },
+ "/elaqe.html": {
+  "t": "Əlaqə və qiymət sorğusu: +994 50 999 96 97 | SmartSystem",
+  "d": "Ağıllı ev üçün qiymət alın: otaq sayını və sahəni yazın, zonaları hesablayaq. Ünvan: Azure Biznes Mərkəzi, 8 Noyabr pr. 15, Bakı.",
+  "n": 0
+ },
+ "/xidmet/agilli-ev-sistemi.html": {
+  "t": "Ağıllı ev sistemi: qiymət və quraşdırma, Bakı | SmartSystem",
+  "d": "Mənzil və villa üçün ağıllı ev sistemi: işıq, kombi, kondisioner, pərdə, su və qaz telefondan idarə olunur. Təmirli evə simsiz quraşdırma mümkündür.",
+  "n": 0
+ },
+ "/xidmet/bina-idareetme-sistemi.html": {
+  "t": "Bina idarəetmə sistemi (BMS, BİS) Bakıda | SmartSystem",
+  "d": "Biznes mərkəzi və yaşayış kompleksi üçün BMS: ventilyasiya, işıq, istilik, nasos və enerji uçotu bir ekranda. Audit, layihə və quraşdırma.",
+  "n": 0
+ },
+ "/xidmet/agilli-otel-sistemi.html": {
+  "t": "Ağıllı otel sistemi: kart açarı və elektron kilid",
+  "d": "Otel üçün kart enerji açarı, RFID qapı kilidi, nömrə idarə panelləri. Boş otaqda enerji sərfini azaldın. Layihə və quraşdırma SmartSystem-dən.",
+  "n": 0
+ },
+ "/xidmet/agilli-jaluz-sistemi.html": {
+  "t": "Motorlu pərdə və avtomatik jalüz sistemi | SmartSystem",
+  "d": "Telefondan, açardan və günəşə görə idarə olunan motorlu pərdə və jalüz. Mənzil, villa, ofis və otel üçün ölçü götürmə və quraşdırma Bakıda.",
+  "n": 0
+ },
+ "/xidmet/avtomatik-qaraj-qapilari.html": {
+  "t": "Avtomatik qaraj qapısı və darvaza: quraşdırma, Bakı",
+  "d": "Pult və telefonla açılan qaraj qapısı və həyət darvazası, maneə sensoru ilə. Mövcud darvazaya motor quraşdırılması. Ölçü götürmə ödənişsizdir.",
+  "n": 0
+ },
+ "/xidmet/ip-domofon-sistemi.html": {
+  "t": "IP domofon sistemi: satış və quraşdırma, Bakı | SmartSystem",
+  "d": "Bina, villa və ofis üçün IP video domofon: zəng telefona gəlir, qapını uzaqdan açırsınız. Kart, kod və QR ilə giriş. Quraşdırma və servis.",
+  "n": 0
+ },
+ "/xidmet/girise-nezaret-sistemi.html": {
+  "t": "Girişə nəzarət sistemi: biometrik, kart, turniket | Bakı",
+  "d": "Barmaq izi, üz tanıma, kart və turniket ilə girişə nəzarət. Keçid jurnalı və zonalar üzrə icazə. Ofis, zavod və klublar üçün quraşdırma.",
+  "n": 0
+ },
+ "/xidmet/isci-nezaret-sistemi.html": {
+  "t": "İşçilərə nəzarət və iş vaxtı uçotu sistemi | SmartSystem",
+  "d": "İşçilərin gəliş-gedişi, gecikmə və artıq iş saatı avtomatik hesablanır. Barmaq izi, üz və ya kart oxuyucu, maaş üçün hazır hesabat.",
+  "n": 0
+ },
+ "/xidmet/slaqbaum-sistemi.html": {
+  "t": "Avtomatik şlaqbaum: qiymət və quraşdırma, Bakı",
+  "d": "Həyət, parkinq və müəssisə üçün avtomatik şlaqbaum: nömrə tanıma, pult və telefonla açılma, qonaq icazəsi. Quraşdırma və servis Bakıda.",
+  "n": 0
+ },
+ "/xidmet/agilli-parkinq.html": {
+  "t": "Ağıllı parkinq sistemi: nömrə tanıma, boş yer | SmartSystem",
+  "d": "Ağıllı parkinq: boş yer göstəricisi, avtomobil nömrəsinin tanınması, abunə və qonaq girişi, doluluq statistikası. Layihə və quraşdırma.",
+  "n": 0
+ },
+ "/xidmet/yangin-siqnalizasiya-sistemi.html": {
+  "t": "Yanğın siqnalizasiya sistemi: quraşdırma, Bakı",
+  "d": "Ev, ofis, otel və anbar üçün yanğın siqnalizasiyası: tüstü və istilik detektorları, ünvanlı sistem, telefona bildiriş. Layihə və quraşdırma.",
+  "n": 0
+ },
+ "/xidmet/plc-scada.html": {
+  "t": "PLC və SCADA sistemləri Azərbaycanda | SmartSystem",
+  "d": "PLC proqramlaşdırma, SCADA və HMI ekranları: istehsal xətti, nasos stansiyası və qazanxana üçün avtomatlaşdırma. Audit və texniki təklif.",
+  "n": 0
+ },
+ "/xidmet/senaye-avtomatlasdirma.html": {
+  "t": "Sənaye avtomatlaşdırması və ağıllı istehsal | SmartSystem",
+  "d": "İstehsal xəttinin monitorinqi, dayanma uçotu, enerji və keyfiyyət göstəriciləri real vaxtda. Zavod və sexlər üçün avtomatlaşdırma həlləri.",
+  "n": 0
+ },
+ "/xidmet/su-idareetmesi.html": {
+  "t": "Su idarəetmə sistemi: nasos və sızma nəzarəti",
+  "d": "Nasosların avtomatik idarəsi, su sızmasının aşkarlanması, uzaqdan klapan və suvarma qrafiki. Yaşayış kompleksi, təsərrüfat və istehsalat üçün.",
+  "n": 0
+ },
+ "/xidmet/fiber-optik-siqnalizasiya.html": {
+  "t": "Fiber optik kabel və siqnalizasiya: quraşdırma, Bakı",
+  "d": "Fiber optik xəttin layihəsi, çəkilişi, lif qaynağı və ölçüsü. İri ərazi, zavod və perimetr mühafizəsi üçün müdaxiləyə davamlı həll.",
+  "n": 0
+ },
+ "/xidmet/iot-cihazlar.html": {
+  "t": "IoT cihazlar: temperatur və uzaqdan monitorinq | Bakı",
+  "d": "Anbar, aptek, soyuducu və istixana üçün IoT sensorları: temperatur və rütubət telefonda, hədd aşanda bildiriş. Layihə və quraşdırma.",
+  "n": 0
+ },
+ "/xidmet/proqram-teminati.html": {
+  "t": "Proqram təminatı hazırlanması: veb, mobil | SmartSystem",
+  "d": "Biznes üçün veb sistem, mobil tətbiq və avadanlıqla inteqrasiya. Texniki tapşırıq, müddət və qiymət iş başlamazdan əvvəl yazılı təsdiqlənir.",
+  "n": 0
+ },
+ "/xidmet/mini-ats-sistemi.html": {
+  "t": "Mini ATS və IP telefoniya: ofis üçün, Bakı | SmartSystem",
+  "d": "Ofis üçün mini ATS və IP telefoniya: daxili nömrələr, səsli menyu, zəng yönləndirmə. Təchizat, quraşdırma, təmir və servis Bakıda.",
+  "n": 0
+ },
+ "/xidmet/texniki-destek.html": {
+  "t": "Ağıllı ev, kamera və domofon servisi, Bakı | SmartSystem",
+  "d": "Ağıllı ev, kamera, domofon və BMS üçün texniki dəstək. Başqa şirkətin qurduğu sistemə də baxırıq: diaqnostika, təmir və profilaktika.",
+  "n": 0
+ },
+ "/mehsullar/sensorlu-acarlar.html": {
+  "t": "Sensorlu elektrik açarları: qiymət, satış, Bakı",
+  "d": "1, 2, 3 və 4 düyməli sensorlu elektrik açarları, pərdə açarı, rozetka və USB. Ağ, qara, boz və qızılı. Satış və quraşdırma Bakıda.",
+  "n": 0
+ },
+ "/mehsullar/idareetme-modullari.html": {
+  "t": "Ağıllı ev modulları: aktuator, dimmer, server | ELSMART",
+  "d": "Kommutasiya, pərdə və universal aktuatorlar, LED dimmer, termostat, mərkəzi server və qida blokları. Texniki göstəricilər və qiymət sorğusu.",
+  "n": 0
+ },
+ "/mehsullar/sensorlar.html": {
+  "t": "Ağıllı ev sensorları: hərəkət, su, qaz, tüstü | Bakı",
+  "d": "Hərəkət, maqnit, su sızması, qaz və tüstü sensorları, motorlu klapan və Zigbee cihazları. Satış, quraşdırma və zəmanət SmartSystem-dən.",
+  "n": 0
+ },
+ "/mehsullar/otel-acarlari.html": {
+  "t": "Otel üçün kart enerji açarı və nömrə panelləri",
+  "d": "Kart enerji açarı, işıq, pərdə və temperatur panelləri, zəng və məlumat paneli. Otel, hostel və apartamentlər üçün satış və quraşdırma.",
+  "n": 0
+ },
+ "/mehsullar/otel-qapi-kilidleri.html": {
+  "t": "Otel qapı kilidləri: RFID kartla açılan ACCESSO",
+  "d": "RFID kartla açılan ACCESSO otel qapı kilidləri: batareya ilə işləyir, kabel lazım deyil. Otel və hostellər üçün satış və quraşdırma Bakıda.",
+  "n": 0
+ },
+ "/mehsullar/plc-scada-avadanligi.html": {
+  "t": "PLC SCADA avadanlığı: kontroller satışı | SmartSystem",
+  "d": "EL1-RO5-AI2-DI6 avtomatika serveri: MODBUS, MQTT, veb server. Kiçik və orta sənaye obyektləri üçün proqramlaşdırılan kontroller.",
+  "n": 0
+ },
+ "/mehsullar/tehlukesizlik-avadanligi.html": {
+  "t": "Video nəzarət kamerası və domofon satışı | SmartSystem",
+  "d": "IP video nəzarət kameraları və video domofon: gecə görüntüsü, telefondan baxış, hərəkət bildirişi. Satış və quraşdırma Bakıda.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-elektrik-acari-1-duyme.html": {
+  "t": "Sensorlu elektrik açarı, 1 düymə: qiymət, Bakı",
+  "d": "Dəhliz, sanitar qovşaq və kiçik otaqlar üçün: bir işıq xətti, bir toxunuş. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-elektrik-acari-2-duyme.html": {
+  "t": "Sensorlu elektrik açarı, 2 düymə: qiymət, Bakı",
+  "d": "Əsas və əlavə işığı ayrıca idarə etmək istəyən otaqlar üçün ən çox seçilən variant. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-elektrik-acari-3-duyme.html": {
+  "t": "Sensorlu elektrik açarı, 3 düymə: qiymət, Bakı",
+  "d": "Qonaq otağı və mətbəx üçün: çilçıraq, nöqtəvi işıqlar və dekorativ xətt bir paneldə. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-elektrik-acari-4-duyme.html": {
+  "t": "Sensorlu elektrik açarı, 4 düymə: qiymət, Bakı",
+  "d": "Böyük otaqlar və açıq planlı məkanlar üçün: dörd işıq xətti tək çərçivədə, divarda bir neçə açar yan-yana düzülmür. Satış və quraşdırma Bakıda.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-perde-idareetme-acari.html": {
+  "t": "Sensorlu pərdə idarəetmə açarı EL-01C seriyası: qiymət, Bakı",
+  "d": "Motorlu pərdə və jalüzü bir toxunuşla açıb bağlayan panel. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-acar-rozetka-usb.html": {
+  "t": "Sensorlu açar, rozetka və USB EL-001UB: qiymət, satış | Bakı",
+  "d": "Açar, rozetka və USB çıxışı bir çərçivədə: yataq yanı və iş masası üçün. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/universal-sensorlu-elektrik-acari.html": {
+  "t": "Universal sensorlu elektrik açarı EL-001U: qiymət, Bakı",
+  "d": "146 mm-lik geniş panel: açar və universal rozetka birlikdə. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/rj11-ve-tv-yuvasi.html": {
+  "t": "RJ11 və TV yuvası EL-01RJ11TV: qiymət, satış | Bakı",
+  "d": "Telefon və televiziya xətti üçün birləşmiş yuva, açarlarla eyni dizaynda. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/satv-yuvasi.html": {
+  "t": "SATV yuvası EL-001SATV: qiymət və satış, Bakı | SmartSystem",
+  "d": "Peyk və TV siqnalı üçün yuva, sensorlu açarlarla eyni seriyada. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/kommutasiya-aktuatoru-12-kanal.html": {
+  "t": "Kommutasiya aktuatoru, 12 kanal EL1-SA-12M: qiymət, Bakı",
+  "d": "12 işıq və ya elektrik xəttini bir moduldan qoşub söndürür. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/kommutasiya-aktuatoru-8-kanal.html": {
+  "t": "Kommutasiya aktuatoru, 8 kanal EL1-SA-88M: qiymət, Bakı",
+  "d": "Mənzil və kiçik obyektlər üçün 8 xətli rele modulu. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/universal-aktuator-12-kanal.html": {
+  "t": "Universal aktuator, 12 kanal EL1-UA-12M: qiymət, Bakı",
+  "d": "İşıq və istiliyi bir moduldan idarə edir: 6 düymə və 6 termostat girişi. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/perde-aktuatoru-6-kanal.html": {
+  "t": "Pərdə aktuatoru, 6 kanal EL1-CA-66M: qiymət, satış | Bakı",
+  "d": "6 motorlu pərdə və ya jalüzün mərkəzi idarəsi. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/perde-aktuatoru-4-kanal.html": {
+  "t": "Pərdə aktuatoru, 4 kanal EL1-CA-44M: qiymət, satış | Bakı",
+  "d": "4 pərdəyə qədər olan mənzillər üçün modul. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/siqnalizasiya-aktuatoru-12-kanal.html": {
+  "t": "Siqnalizasiya aktuatoru, 12 kanal EL1-AA-12M: qiymət, Bakı",
+  "d": "12 sensoru bir yerə yığır və həyəcan zamanı lazımi xətti işə salır. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/led-dimmer-aktuatoru.html": {
+  "t": "LED dimmer aktuatoru EL1-DH-40MH: qiymət, satış | Bakı",
+  "d": "İşığın parlaqlığını tənzimləyir: 4 və 8 kanallı variant. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/reqemsal-termostat.html": {
+  "t": "Rəqəmsal termostat EL1-TR-20W: qiymət, satış | Bakı",
+  "d": "Otaq və döşəmə temperaturunu həftəlik qrafiklə saxlayır. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/audio-seslendirici.html": {
+  "t": "Audio səsləndirici EL1-MA-01B: qiymət, satış | Bakı",
+  "d": "Musiqi və bildirişləri ağıllı ev sisteminə qoşan media modulu. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/merkezi-server-el1-s-44m.html": {
+  "t": "Mərkəzi server (kontroller) EL1-S-44M: qiymət, satış | Bakı",
+  "d": "Bütün modulları birləşdirən \"beyin\": ssenarilər və uzaqdan idarə buradadır. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/qida-bloku-el1-ps.html": {
+  "t": "Qida bloku, 12 V və 24 V EL1-PS-4/12M: qiymət, satış | Bakı",
+  "d": "Ağıllı ev modulları üçün sabit cərəyan mənbəyi, 54 W-dan 100 W-a qədər. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/hereket-sensoru.html": {
+  "t": "Hərəkət sensoru EL1-MD-01: qiymət, satış | Bakı",
+  "d": "Otağa girəndə işığı yandırır, evdə olmayanda isə həyəcan verir. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/pilleken-ucun-hereket-sensoru.html": {
+  "t": "Pilləkən üçün hərəkət sensoru EL1-SD-01: qiymət, Bakı",
+  "d": "Pilləyə yaxınlaşanda işıq özü yanır, keçəndən sonra sönür. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/maqnit-detektoru.html": {
+  "t": "Maqnit detektoru (qapı və pəncərə) EL1-MaD-01: qiymət, Bakı",
+  "d": "Qapı və ya pəncərənin açıq qaldığını dərhal bildirir. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/su-sizmasina-qarsi-sensor.html": {
+  "t": "Su sızmasına qarşı sensor EL1-WD-01: qiymət, satış | Bakı",
+  "d": "Döşəmədə su görən kimi xəbər verir, klapanla birlikdə suyu kəsir. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/qaz-sizmasina-qarsi-sensor.html": {
+  "t": "Qaz sızmasına qarşı sensor EL1-GD-01: qiymət, satış | Bakı",
+  "d": "Mətbəx və qazanxanada qaz sızmasını aşkarlayır. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/tustu-sensoru.html": {
+  "t": "Tüstü sensoru: qiymət və satış, Bakı",
+  "d": "Yanğının ilk əlamətini tutub evdə olmasanız da xəbər verir. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/motorlu-su-ve-qaz-klapani.html": {
+  "t": "Motorlu su və qaz klapanı EL1-WG-01: qiymət, satış | Bakı",
+  "d": "Sızma sensoru işə düşəndə xətti avtomatik bağlayır. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/zigbee-mini-server.html": {
+  "t": "Zigbee mini server EL-G100ZW: qiymət, satış | Bakı",
+  "d": "Simsiz sensor və relelər üçün mərkəz: divar sökülmədən ağıllı ev. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/zigbee-idareetme-paneli.html": {
+  "t": "Zigbee ağıllı idarəetmə paneli EL-AC105CH: qiymət, Bakı",
+  "d": "5 kanallı simsiz divar paneli. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/zigbee-coxfunksiyali-rele.html": {
+  "t": "Zigbee çoxfunksiyalı rele EL-A100ZW: qiymət, satış | Bakı",
+  "d": "Adi lampa və ya cihazı simsiz idarə olunan edir. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/ir-idareetme-cihazi.html": {
+  "t": "IR idarəetmə cihazı EL1-IR-03B: qiymət, satış | Bakı",
+  "d": "Pultla işləyən kondisioner və televizoru ağıllı evə qoşur. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/kart-enerji-acari.html": {
+  "t": "Kart enerji açarı: otel üçün, qiymət və satış | SmartSystem",
+  "d": "Kart yuvadadırsa enerji var, qonaq çıxanda otaq sönür. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/otel-isiq-idareetme-acari.html": {
+  "t": "İşıq idarəetmə açarı: qiymət və satış, Bakı",
+  "d": "Nömrədəki işıq zonalarını yataqdan idarə etmək üçün panel. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/otel-perde-idareetme-acari.html": {
+  "t": "Pərdə idarəetmə açarı: qiymət və satış, Bakı",
+  "d": "Qonaq pərdəni yataqdan qalxmadan açıb bağlayır. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/otel-temperatur-idareetme-acari.html": {
+  "t": "Temperatur idarəetmə açarı: qiymət və satış, Bakı",
+  "d": "Nömrənin temperaturunu qonaq özü tənzimləyir. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/idareetme-ve-sifaris-acari.html": {
+  "t": "İdarəetmə və sifariş açarı: qiymət və satış, Bakı",
+  "d": "İşıq idarəsi və otaq xidməti bir paneldə. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/zeng-ve-melumat-paneli.html": {
+  "t": "Zəng və məlumat paneli: qiymət və satış, Bakı",
+  "d": "Otaq nömrəsi, zəng, \"narahat etməyin\" və \"otağı yığın\" işarələri. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/sensorlu-cagri-acari.html": {
+  "t": "Sensorlu çağrı açarı: qiymət və satış, Bakı",
+  "d": "Personal çağırmaq üçün sensorlu düymə. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/accesso-as8005b3-bg.html": {
+  "t": "ACCESSO AS8005B3-BG: qiymət və satış, Bakı",
+  "d": "MIFARE kartla açılan RFID otel kilidi, paslanmayan polad korpus. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/accesso-as8005a-bss.html": {
+  "t": "ACCESSO AS8005A-BSS: qiymət və satış, Bakı",
+  "d": "Kartla açılan otel qapı kilidi, polad rəngli tutacaqla. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/accesso-as8005d-bss.html": {
+  "t": "ACCESSO AS8005D-BSS: qiymət və satış, Bakı",
+  "d": "AS8005 seriyasından fərqli dizaynlı kart kilidi. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/plc-scada-avtomatika-serveri.html": {
+  "t": "PLC SCADA avtomatika serveri EL1-RO5-AI2-DI6: qiymət, Bakı",
+  "d": "Kiçik və orta obyektlər üçün proqramlaşdırılan kontroller. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/ip-video-nezaret-kamerasi.html": {
+  "t": "IP video nəzarət kamerası: qiymət və satış, Bakı",
+  "d": "Gecə görüntüsü, hərəkət bildirişi və telefondan canlı baxış. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/mehsul/video-domofon.html": {
+  "t": "Video domofon: Bakı, qiymət və satış | SmartSystem",
+  "d": "Qapıdakını görün, danışın və qapını uzaqdan açın. Satış, quraşdırma və zəmanət SmartSystem-dən, Bakı.",
+  "n": 0
+ },
+ "/bloq/agilli-evin-qiymeti-neden-asilidir.html": {
+  "t": "Ağıllı ev neçəyə başa gəlir? Qiymətə təsir edən 5 amil",
+  "d": "Ağıllı evin qiyməti otaq sayından yox, zonaların sayından asılıdır. Smetanı artıran 5 amil və büdcəni qorumağın yolları.",
+  "n": 0
+ },
+ "/bloq/temirden-evvel-agilli-ev-kabelleri.html": {
+  "t": "Ağıllı ev üçün elektrik kabelləri: təmirdən əvvəl siyahı",
+  "d": "Təmir vaxtı ağıllı ev üçün hansı kabellər çəkilməlidir: işıq, pərdə, termostat, su sensoru və kamera nöqtələri üzrə yoxlama siyahısı.",
+  "n": 0
+ },
+ "/bloq/sensorlu-elektrik-acari-nece-secilir.html": {
+  "t": "Sensorlu elektrik açarı necə seçilir? 6 vacib məqam",
+  "d": "Sensorlu açar almazdan əvvəl düymə sayını, sıfır xəttini, qutu ölçüsünü və lampa gücünü yoxlayın. Titrəyən lampanın səbəbi də burada.",
+  "n": 0
+ },
+ "/bloq/su-ve-qaz-sizmasindan-qorunma.html": {
+  "t": "Su və qaz sızması sensoru: necə işləyir, hara qoyulur",
+  "d": "Su və qaz sızmasından avtomatik qorunma: sensor və motorlu klapan necə işləyir, hansı hündürlükdə və harada quraşdırılmalıdır.",
+  "n": 0
+ },
+ "/bloq/bms-nedir-bina-idareetme-sistemi.html": {
+  "t": "BMS nədir? Bina idarəetmə sistemi sadə dildə",
+  "d": "BMS (BİS) nədir, ağıllı evdən nə ilə fərqlənir, hansı binaya lazımdır və mövcud binada quraşdırmağa haradan başlamaq olar.",
+  "n": 0
+ },
+ "/bloq/plc-ve-scada-ferqi.html": {
+  "t": "PLC və SCADA nədir, fərqi nədir? Sadə nümunə",
+  "d": "PLC avadanlığı idarə edir, SCADA prosesi göstərir. Nasos stansiyası nümunəsi ilə fərqi, hansının nə vaxt lazım olduğunu izah edirik.",
+  "n": 0
+ },
+ "/bloq/otelde-enerji-qenaeti-kart-acari.html": {
+  "t": "Oteldə enerji qənaəti: kart açarı necə işləyir",
+  "d": "Boş nömrədə işləyən kondisioner otelə neçəyə başa gəlir? Kart enerji açarı, elektron kilid və temperatur paneli ilə xərci azaltmaq.",
+  "n": 0
+ }
+}
