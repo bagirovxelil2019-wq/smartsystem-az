@@ -20,6 +20,8 @@ function layout(string $path, string $title, string $desc, callable $body, array
     $c = $o['crumb'] ?? [];
     if ($c) { $i = 1; $it = [['@type'=>'ListItem','position'=>1,'name'=>'Ana səhifə','item'=>url('/')]]; foreach ($c as [$n, $u]) $it[] = ['@type'=>'ListItem','position'=>++$i,'name'=>$n,'item'=>url($u ?: $path)]; $ld[] = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$it]; }
     header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-cache');
+    /* köhnə statik saytı yaddaşında saxlayan brauzerlər yenisini görsün deyə bir dəfəlik (yanvarın ortasına kimi) */
+    if (!isset($_COOKIE['ss_c']) && time() < 1800000000 && !headers_sent()) { header('Clear-Site-Data: "cache"'); setcookie('ss_c', '1', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'secure' => true, 'httponly' => true]); }
     $v = '10';
     ?><!DOCTYPE html>
 <html lang="az">
