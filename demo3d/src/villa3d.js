@@ -1006,7 +1006,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(DTC,(now-last
  su.rayleigh.value=lerp(2.3,.4,rv);su.turbidity.value=lerp(3.2,16,rv);su.mieCoefficient.value=lerp(.0035,.012,rv);
  const acv=ap('ac',S.ac?1:0,3,dt);acLed.color.setHex(S.ac?0x35e0d8:0xff4d5e).multiplyScalar(S.ac?3:.6);acFan.rotation.x+=dt*acv*14;ACS.forEach(s=>{const u=s.userData,p=(t*.42+u.p)%1;s.position.set(u.x,u.y-p*.75,u.z+p*1.5);s.scale.setScalar(.22+p*.7);s.material.opacity=acv*Math.sin(PI*p)*.2});
  const pf=ap('pit',S.garden||S.party?1:0,2,dt);pitF.forEach((f,i)=>f.scale.set(Math.max(.001,pf),Math.max(.001,pf*(.75+Math.sin(t*(11+i*2.1)+i)*.28)),Math.max(.001,pf)));pitD.material.opacity=pf*(.25+.55*night)*(.85+.15*Math.sin(t*13));
- linesUpd(dt,t,now);fN++;pinsUpd(fN);storyUpd(now);backUpd();
+ linesUpd(dt,t,now);fN++;if(MOB){renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=fN<3||fN%3===0&&sun.intensity>.02}pinsUpd(fN);storyUpd(now);backUpd();
  // overlays
  if(!hinted){const[x,y,ok]=proj(-5.4,2.1,3.5);hint.style.transform=`translate(${x}px,${y}px)`;hint.style.opacity=ok?1:0}
  if(CC.on)CC.draw(now,t);else if(composer)composer.render(dt);else renderer.render(scene,camera);
