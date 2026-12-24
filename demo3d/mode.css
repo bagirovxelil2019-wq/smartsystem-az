@@ -1,0 +1,58 @@
+/* smartsystem.az villa: yan menyu, addımlar, ev sahibi, kondisioner */
+.logo img{width:62px;height:auto;display:block}
+.logo .lgT{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.hero{padding:20px 0 14px!important}
+.hero h1{font-size:clamp(28px,3.2vw,42px);letter-spacing:-1.2px;line-height:1.12;padding-bottom:4px}
+.hero .kick{margin-bottom:6px}
+.bnr{flex:0 0 auto;padding:0;background:none;border:0}.bnrB{margin:0}
+[hidden]{display:none!important}
+.stage{grid-template-columns:minmax(0,1fr) 340px;gap:18px}.phone{width:340px}
+.rail{display:flex;gap:8px}
+.rail button{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 11px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#C6D1EA;text-align:left;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+.rail button:hover{background:rgba(255,255,255,.09)}
+.rail .ico{width:20px;height:20px;flex:none}
+.rail b{display:block;font:700 13.5px/1.2 Manrope,sans-serif;color:#fff;white-space:nowrap}
+.rail i{display:block;font:600 12px/1.25 Manrope,sans-serif;color:#93A2C4;white-space:nowrap}
+.rail button.on{background:rgba(46,125,255,.2);border-color:rgba(76,141,255,.65)}.rail button.on .ico,.rail button.on i{color:#8FD9FF}
+.rail [data-r=thief].on{background:rgba(255,77,94,.22);border-color:#FF4D5E}.rail [data-r=thief].on .ico,.rail [data-r=thief].on i{color:#FF9AA4}
+.flowst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:center;padding:12px 14px;background:#070B16;border-top:1px solid var(--line);min-height:58px}
+.flowst em{font:600 13.5px/1.4 Manrope,sans-serif;color:#A9B7D6;font-style:normal}
+.flowst b{font:800 13px Manrope,sans-serif;color:#fff;margin-right:4px}
+.flowst span{font:700 12.5px Manrope,sans-serif;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.04);color:#8D9BBB;border:1px solid rgba(255,255,255,.1);transition:background .3s,color .3s}
+.flowst span.ok{color:#D8F7E7;border-color:rgba(54,211,153,.45)}.flowst span.ok::before{content:"✓ ";color:#36D399}
+.flowst span.now{background:#0F5B45;color:#fff}
+@media(min-width:1181px){
+ .sceneCard{display:grid;grid-template-columns:186px minmax(0,1fr);grid-template-rows:1fr auto}
+ .rail{grid-column:1;grid-row:1/3;flex-direction:column;padding:12px;background:#070B16;border-right:1px solid var(--line)}
+ .rail button{flex:1 1 0}
+ .sceneCard>#scene{grid-column:2;grid-row:1}.sceneCard>.bar{grid-column:2;grid-row:2}
+ .sceneCard .ov.l{left:200px}
+ .sceneCard{align-self:stretch;grid-template-rows:auto auto 1fr}.rail{grid-row:1/4}.flowst{grid-column:2;grid-row:3;min-height:118px}
+}
+@media(max-width:1180px){
+ .rail{overflow-x:auto;padding:10px 12px;background:#070B16;border-top:1px solid var(--line);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail button{flex:0 0 auto}
+ .sceneCard{display:flex;flex-direction:column}.sceneCard>#scene{order:1}.sceneCard>.bar{order:4}.sceneCard>#rail{order:3}
+ .flowst{order:2;padding:9px 12px;min-height:52px;flex-wrap:nowrap;overflow:hidden}
+ .flowst span{display:none}.flowst span.now{display:block}
+}
+@media(max-width:1040px){.stage{grid-template-columns:minmax(0,1fr)}.phone{width:100%}}
+@media(max-width:620px){.bnr{width:100%}.bnrB .btn{flex:1;justify-content:center}.hero h1{font-size:30px}}
+/* kondisioner */
+.acl{fill:#FF6B6B;transition:fill .4s}.acOn .acl{fill:#36D399}
+.acw path{fill:none;stroke:#9FE3FF;stroke-width:1.7;stroke-linecap:round;opacity:0;transition:opacity .5s}
+.acOn .acw path{opacity:.75;animation:acw 1.8s ease-in-out infinite alternate}.acw path:nth-child(2n){animation-delay:-.9s!important}
+@keyframes acw{to{transform:translateY(5px);opacity:.25}}
+.acu{cursor:pointer}
+/* ev sahibi */
+#me{transition:opacity .45s}#me.gone{opacity:0}
+#me.lf .mf{transform:scaleX(-1)}
+#me .lg path{stroke:#D9DEEA;stroke-width:5.6;stroke-linecap:round;fill:none}#me .lg .sh{stroke:#fff;stroke-width:4.4}
+#me .ar path{stroke:#1F5FD0;stroke-width:4.8;stroke-linecap:round;fill:none}
+#me .lg,#me .ar{transform-box:view-box}
+#me .lg{transform-origin:0 -24px}#me .ar{transform-origin:0 -42px}
+#me .lg.a{transform:translateX(2.500px)}#me .lg.b{transform:translateX(-2.500px)}
+#me.wk .lg.a{animation:lg .52s ease-in-out infinite alternate}#me.wk .lg.b{animation:lg .52s ease-in-out infinite alternate-reverse}
+#me.wk .ar.a{animation:ar .52s ease-in-out infinite alternate-reverse}#me.wk .ar.b{animation:ar .52s ease-in-out infinite alternate}
+@keyframes lg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes ar{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@media(prefers-reduced-motion:reduce){.acw path,#me *{animation:none!important}}

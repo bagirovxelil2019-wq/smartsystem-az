@@ -1,0 +1,153 @@
+/* ===== VILLA ===== */
+.hero{padding:34px 0 22px}
+.wrap#ev,header .wrap{max-width:1480px}
+.stage{grid-template-columns:minmax(0,1fr) 360px;align-items:stretch}
+.sceneCard{align-self:start}
+.phone{width:360px;height:auto;min-height:580px;contain:size;position:relative;top:0}
+.conc{fill:var(--conc)}.slab{fill:var(--slab)}.stone{fill:var(--stone)}
+.shadeW{fill:#04060C;pointer-events:none}
+.gref{pointer-events:none}
+.blind{transform-box:fill-box;transform-origin:top center;transform:scaleY(0);transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.blindsDown .blind{transform:scaleY(1)}
+.spill{pointer-events:none;transition:opacity .8s}
+.fire{opacity:0;transition:opacity .6s}
+.fireOn .fire{opacity:1}
+.fire path{transform-box:fill-box;transform-origin:center bottom;animation:fl .22s infinite alternate}
+.fire path:nth-child(2n){animation-duration:.31s}
+.fireGlow{opacity:0;transition:opacity .8s;pointer-events:none}
+.fireOn .fireGlow{opacity:.6}
+.notes{opacity:0;transition:opacity .5s;pointer-events:none}
+.musicOn .notes{opacity:1}
+.notes text{animation:note 3s linear infinite}
+.notes text:nth-child(2){animation-delay:-1s}.notes text:nth-child(3){animation-delay:-2s}
+@keyframes note{0%{transform:translate(0,10px);opacity:0}20%{opacity:1}100%{transform:translate(16px,-50px);opacity:0}}
+.eq rect{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.15);transition:transform .4s}
+.musicOn .eq rect{animation:eq .45s infinite alternate}
+.eq rect:nth-child(2){animation-delay:-.2s!important}.eq rect:nth-child(3){animation-delay:-.35s!important}.eq rect:nth-child(4){animation-delay:-.1s!important}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.fh{opacity:0;transition:opacity 1.2s;pointer-events:none}
+.heatOn .fh{opacity:.8;animation:fhp 2.4s infinite alternate}
+@keyframes fhp{to{opacity:.4}}
+.gl{opacity:0;transition:opacity .7s;pointer-events:none}
+.gardenOn .gl{opacity:1}
+.poolGlow{opacity:0;transition:opacity .9s}
+.poolOn .poolGlow{opacity:1}
+.party .poolGlow{animation:hue 4s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.caus path{animation:caus 3.5s ease-in-out infinite alternate}
+.caus path:nth-child(2){animation-delay:-1.2s}.caus path:nth-child(3){animation-delay:-2.3s}
+@keyframes caus{to{transform:translateX(22px)}}
+.steam path{opacity:0}
+.poolHeat .steam path{animation:steam 3.2s ease-out infinite}
+.steam path:nth-child(2){animation-delay:-1.1s!important}.steam path:nth-child(3){animation-delay:-2.2s!important}
+@keyframes steam{0%{transform:translateY(4px);opacity:0}30%{opacity:.45}100%{transform:translateY(-46px);opacity:0}}
+.spr{opacity:0;transition:opacity .4s}
+.irrigOn .spr{opacity:1}
+.spr path{stroke-dasharray:2 6;animation:flow .5s linear infinite}
+.wet{opacity:0;transition:opacity 3s}
+.irrigOn .wet{opacity:.35}
+#gate{transition:transform 1.9s cubic-bezier(.5,0,.2,1)}
+.gateOpen #gate{transform:translateX(122px)}
+#gDoor{transform-box:fill-box;transform-origin:top center;transition:transform 1.5s cubic-bezier(.5,0,.2,1)}
+.garageOpen #gDoor{transform:scaleY(.07)}
+#car{transition:transform 1.4s cubic-bezier(.45,0,.25,1)}
+.evc{opacity:0;transition:opacity .4s}
+.evCharging .evc{opacity:1}
+.evCharging .evc rect:last-child{animation:blink 1.3s infinite}
+#evLed{fill:#3A4256;transition:fill .3s}
+.evCharging #evLed{fill:#36D399}
+.pbeam{opacity:0;stroke-dasharray:4 6;animation:flow 1s linear infinite;transition:opacity .4s}
+.alarmOn .pbeam{opacity:.85}
+.breach .pbeam{opacity:1;stroke-width:2.4}
+#siren{fill:#3A4256}
+.alarmOn #siren{fill:#FF4D5E;animation:blink 2s infinite}
+.breach #siren{animation:strobe .25s infinite}
+@keyframes strobe{50%{fill:#2E7DFF}}
+.strobeWash{opacity:0;pointer-events:none}
+.breach .strobeWash{animation:wash .5s infinite}
+@keyframes wash{0%,100%{opacity:.04;fill:#FF2D45}50%{opacity:.16;fill:#2E7DFF}}
+.cone{transform-box:fill-box;transform-origin:0 0;animation:sweep 5s ease-in-out infinite alternate;fill:rgba(53,224,216,.11);transition:opacity .5s,fill .3s}
+.camOff .cone{opacity:0}
+.alert .cone{fill:rgba(255,77,94,.3)}
+.camled{fill:#3A4256}
+.camOn .camled{fill:#FF4D5E;animation:blink 1.2s infinite}
+
+/* phone */
+.stats.mini{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:0}
+.stats.mini div{padding:8px 9px;border-radius:12px}
+.stats.mini span{font-size:9.5px}
+.stats.mini b{font-size:13.5px}
+.scenes.s6{grid-template-columns:repeat(3,1fr);margin-top:10px}
+.scenes button{font-size:11px;padding:11px 2px 9px}
+.scenes button .ico{width:19px;height:19px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);margin:12px 0 10px;position:sticky;top:-56px;z-index:4;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ptabs button{border:0;background:none;color:var(--mut);font:700 10.5px Manrope,sans-serif;padding:8px 2px 7px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s}
+.ptabs button .ico{width:17px;height:17px}
+.ptabs button.on{background:rgba(46,125,255,.28);color:#fff}
+.pane{display:none}
+.pane.on{display:block;animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}}
+.tile .ic .ico{width:17px;height:17px;color:#A8CBFF}
+.tile.on .ic .ico{color:#fff}
+.tests{margin-top:10px}
+.tests button .ico{width:17px;height:17px}
+.pane .stats{margin-top:8px}
+
+/* sections — minimal */
+.svc2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.s2{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;color:var(--txt);font:700 15.5px Manrope,sans-serif;text-align:left;letter-spacing:-.2px}
+.s2 .ib{width:46px;height:46px;border-radius:14px}
+.s2 .ar{margin-left:auto;width:16px;height:16px;color:#4A5675;transition:transform .25s,color .25s}
+.s2:hover .ar{transform:translateX(4px);color:var(--cyan)}
+.pr{padding:16px}
+.ct2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.ct2 .sh{display:block;margin:0}
+.cbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px}
+.btn .ico{width:18px;height:18px}
+.ft{padding:34px 0}
+.ft .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#56637F;font-size:12.5px}
+
+@media(max-width:1040px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .phone{width:100%;height:auto;min-height:0;contain:none}
+  .ptabs{position:static}
+  .svc2{grid-template-columns:1fr 1fr}
+  .ct2{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:620px){
+  .svc2{grid-template-columns:1fr 1fr;gap:8px}
+  .s2{padding:12px;gap:10px;font-size:13.5px}
+  .s2 .ib{width:38px;height:38px;border-radius:11px}
+  .s2 .ar{display:none}
+}
+
+/* ===== v3: 3D + suvarma + parti ===== */
+.slabTop{fill:var(--slabTop)}
+.floor{fill:var(--floor)}
+#lyrSky,#lyrCity,#lyrHill{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+#sprinklers{opacity:0;transition:opacity .5s;pointer-events:none}
+.irrigOn #sprinklers{opacity:1}
+.jet{fill:none;stroke:#D6EEFF;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1.5 5;animation:flow .4s linear infinite}
+.sprRot{transform-box:fill-box;transform-origin:50% 100%;animation:osc 2.4s ease-in-out infinite alternate}
+@keyframes osc{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.mist{fill:#D6EEFF;opacity:.14}
+.irrigOn .wet{opacity:.45}
+#fairy{opacity:0;transition:opacity .6s;pointer-events:none}
+.party #fairy{opacity:1}
+.fb{animation:tw2 1.1s ease-in-out infinite alternate}
+@keyframes tw2{to{opacity:.3}}
+#disco{opacity:0;transition:opacity .6s;mix-blend-mode:screen;pointer-events:none}
+.party #disco{opacity:1}
+#disco polygon{transform-box:fill-box;transform-origin:50% 0;animation:disco 3s ease-in-out infinite alternate}
+#disco polygon:nth-child(2){animation-duration:2.2s;animation-direction:alternate-reverse}
+#disco polygon:nth-child(3){animation-duration:3.8s;animation-delay:-1s}
+@keyframes disco{from{transform:rotate(-58deg)}to{transform:rotate(58deg)}}
+.pwash{opacity:.14;animation:hue 3s linear infinite}
+#dball{opacity:0;transition:opacity .4s;pointer-events:none}
+.party #dball{opacity:1}
+.party .gl{animation:hue 3s linear infinite}
+@media(max-width:1040px){
+  .toasts{right:74px}
+  .fab{bottom:14px;width:50px;height:50px;border-radius:16px}
+}
