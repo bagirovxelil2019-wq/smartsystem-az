@@ -1,8 +1,8 @@
 [
  {
   "tab": "Ağıllı ev",
-  "title": "Eviniz və binanız bir ekrandan idarə olunsun",
-  "text": "İşıq, istilik, pərdə, su, qaz və təhlükəsizlik vahid sistemdə. Layihəni hazırlayırıq, ELSMART qurğularını quraşdırırıq, servisini də özümüz edirik.",
+  "title": "AĞILLI EV VƏ BİNA İDARƏETMƏ SİSTEMLƏRİ",
+  "text": "Evinizin işıq, su, qaz, pərdə, istilik, kondisioner və digər elektron əşyalarının idarə olunması vahid bir sistemdə.\nLayihəni hazırlayaraq ELSMART qurğularını quraşdırırıq. 3 il zəmanət və servis xidmətimizlə yanınızdayıq.",
   "btn": "Ödənişsiz baxış sifariş et",
   "url": "/elaqe.html",
   "btn2": "Layihələrə bax",
@@ -14,13 +14,13 @@
  {
   "tab": "Canlı demo",
   "title": "Ağıllı villanı indi özünüz idarə edin",
-  "text": "Evə girin, işığı yandırın, 8 kameraya baxın. Brauzerdə açılır, qeydiyyat lazım deyil.",
+  "text": "Evdən çıxın və uzaqdan baxın: işıq, kondisioner, televizor sönür, pərdələr bağlanır. Qaz xətti, mühafizə və oğru rejimi də var.",
   "btn": "Demonu aç",
   "url": "https://smartsystem-smarthome.vercel.app/",
   "btn2": "",
   "url2": "",
   "vis": "photo",
-  "img": "/images/banner-villa-2.webp",
+  "img": "/images/banner-villa-3.webp",
   "on": 1
  },
  {

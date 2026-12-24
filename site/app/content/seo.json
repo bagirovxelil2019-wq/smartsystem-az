@@ -1,7 +1,7 @@
 {
  "/": {
-  "t": "Ağıllı ev sistemi Bakıda: satış, quraşdırma | SmartSystem",
-  "d": "Ağıllı ev və bina idarəetmə sistemləri: işıq, istilik, pərdə, kamera, su və qaz bir tətbiqdə. ELSMART qurğuları, ödənişsiz ölçü götürmə. ☎ 050 999 96 97",
+  "t": "Ağıllı ev və bina idarəetmə sistemləri, Bakı | SmartSystem",
+  "d": "Evinizin işıq, su, qaz, pərdə, istilik və kondisionerinin idarəsi vahid sistemdə. ELSMART qurğuları, 3 il zəmanət və servis, ödənişsiz baxış.",
   "n": 0
  },
  "/xidmetler.html": {
@@ -437,6 +437,16 @@
  "/bloq/otelde-enerji-qenaeti-kart-acari.html": {
   "t": "Oteldə enerji qənaəti: kart açarı necə işləyir",
   "d": "Boş nömrədə işləyən kondisioner otelə neçəyə başa gəlir? Kart enerji açarı, elektron kilid və temperatur paneli ilə xərci azaltmaq.",
+  "n": 0
+ },
+ "/layihe-numunesi.html": {
+  "t": "Ağıllı ev layihəsi nümunəsi: Lüks Residence | SmartSystem",
+  "d": "Lüks Residence: ağıllı ev qurğularının planı, elektrik və kommunikasiya xətlərinin sxemi, kabel tipləri və hündürlüklər. Layihələrimizdən bir nümunə.",
+  "n": 0
+ },
+ "/teqdimatlar.html": {
+  "t": "Təqdimatlar və ELSMART kataloqu 2025 (PDF) | SmartSystem",
+  "d": "SmartSystem təqdimatı, ELSMART təqdimatı 2026 və ELSMART kataloqu 2025. PDF sənədləri onlayn açın və ya telefonunuza yükləyin.",
   "n": 0
  }
 }

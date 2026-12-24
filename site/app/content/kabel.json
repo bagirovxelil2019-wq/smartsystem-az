@@ -1,0 +1,296 @@
+[
+ [
+  "SRV",
+  "Server",
+  "-",
+  "-",
+  "Texniki otaq"
+ ],
+ [
+  "İşıq",
+  "İşıqlanma",
+  "İşıqlanmanın yerləşdiyi yer",
+  "8 × 0,22 mm² Dt 8 (siqnal kabeli)",
+  "Texniki otaq"
+ ],
+ [
+  "Ümumi işıq",
+  "Ümumi işığın idarə edilməsi",
+  "Elektrik panosu",
+  "__ × 1.5 (Qeyd 1)",
+  "Texniki otaq"
+ ],
+ [
+  "AC.1",
+  "Açar sadə",
+  "Divar, 90 sm",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "AC.2",
+  "Açar vavien əsas",
+  "Divar, 90 sm",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "AC.3",
+  "Açar vavien digər",
+  "Divar, 65 sm",
+  "1 × FTP Cat6",
+  "AC.2"
+ ],
+ [
+  "TR.1",
+  "Otaq termostatı",
+  "Divar, 145 sm",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "TR.2",
+  "Sensorlu otaq termostatı",
+  "Divar, 145 sm",
+  "3 × 1.5 / 1 × FTP Cat6",
+  "Kollektor / Texniki otaq"
+ ],
+ [
+  "TR.3",
+  "Sensorlu otel termostatı",
+  "Divar, 145 sm",
+  "-",
+  "-"
+ ],
+ [
+  "MP",
+  "Motorlu pərdə",
+  "Pərdəlik (pəncərənin sağ tərəfi)",
+  "3 × 1.5",
+  "Texniki otaq"
+ ],
+ [
+  "MQ",
+  "Motorlu qaraj qapısı",
+  "Qaraj qapısı (qapının sağ tərəfi)",
+  "5 × 1.5 / 1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "MD",
+  "Motorlu darvaza",
+  "Darvaza (qapının sağ tərəfi)",
+  "5 × 1.5 / 1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "MJ",
+  "Motorlu jalüz",
+  "Fasad",
+  "3 × 1.5",
+  "Texniki otaq"
+ ],
+ [
+  "DQ",
+  "Qaz detektoru",
+  "Divar (qaz istiqaməti, 250 sm)",
+  "2 × 1.5 / 1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "DS",
+  "Su detektoru",
+  "Divar, 2 sm",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "DT",
+  "Tüstü detektoru",
+  "Otaq tavanının mərkəzi (təqribən lüstr yerinə yaxın)",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "DH",
+  "Hərəkət detektoru",
+  "Holun divarı (giriş qapısına baxmalı)",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "DM",
+  "Maqnit detektoru",
+  "Evin giriş qapısı",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "KK",
+  "Kondisioner kanal tipli",
+  "Tavan (qurğunun yanına)",
+  "5 × 1.5 / 1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "VRV",
+  "Kondisioner kanal tipli, çöl blok",
+  "Qurğunun yanı",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "KS",
+  "Kondisioner split",
+  "Divar (kondisionerin yanı)",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "E.Y",
+  "Elektrik yuvasının idarə edilməsi",
+  "Divar, 90 sm",
+  "3 × 2.5",
+  "Texniki otaq"
+ ],
+ [
+  "H.S",
+  "Havalandırma sistemi",
+  "Ventilyasiya",
+  "2 × 1.5 mm elektrik kabeli",
+  "Texniki otaq"
+ ],
+ [
+  "Ek.R",
+  "Elektron klapan radiator",
+  "Radiator və ya isti döşəmə kollektoru",
+  "8 × 1.5",
+  "Texniki otaq"
+ ],
+ [
+  "Ek.S",
+  "Elektron klapan selenoid",
+  "Qaz sayğacının yanı",
+  "2 × 1.5",
+  "Texniki otaq"
+ ],
+ [
+  "Ek.M",
+  "Elektron klapan motorlu",
+  "Qaz sayğacının və su sayğacının yanı",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "KA",
+  "Kamin",
+  "Kamin",
+  "3 × 2.5 elektrik kabeli",
+  "Texniki otaq"
+ ],
+ [
+  "Ko.Q",
+  "Kombi",
+  "Kombinin yanı",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "PI",
+  "İsti pol",
+  "-",
+  "-",
+  "-"
+ ],
+ [
+  "Da.M",
+  "Domofon IP, monitor",
+  "Divar, 145 sm",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "Da.Z",
+  "Domofon IP, zəng paneli",
+  "Divar, 145 sm",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "Km.A",
+  "Kamera, analoq",
+  "Tavan",
+  "CCTV 4+1",
+  "Texniki otaq"
+ ],
+ [
+  "Ka.IP",
+  "Kamera, IP",
+  "Tavan",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "KN",
+  "Kontaktor",
+  "Elektrik panosu",
+  "2 × 6",
+  "Texniki otaq"
+ ],
+ [
+  "EZ",
+  "Elektron zamok",
+  "Texniki otaq",
+  "2 ədəd şəbəkə kabeli",
+  "Elektron zamok"
+ ],
+ [
+  "NTC",
+  "İsti döşəmədə temperaturu təyin etmək üçün NTC prob sensor",
+  "İsti pol",
+  "1.5 metr NTC sensorlu siqnal kabel",
+  "Divar, 145 sm"
+ ],
+ [
+  "Media",
+  "Media player",
+  "Media player nöqtəsi",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "T.D",
+  "Tavan dinamikləri",
+  "Tavan",
+  "2 × 0.5 / 2 × 1 audio kabel",
+  "Texniki otaq (audio sistemi, amplifer)"
+ ],
+ [
+  "S.R",
+  "Səs idarəedici",
+  "Divar",
+  "2 × X audio kabel",
+  "Amplifer"
+ ],
+ [
+  "DATA",
+  "DATA xətti",
+  "DATA nöqtəsindən",
+  "1 × FTP Cat6",
+  "Texniki otaq"
+ ],
+ [
+  "Ko.K",
+  "Kollektor",
+  "Klapanların sayından 1 artıq elektrik xətti",
+  "Elektrik kabeli",
+  "Texniki otaq"
+ ],
+ [
+  "HM",
+  "Havalandırma motoru",
+  "Təyin olunmuş yerindən",
+  "2 × 1.5",
+  "Texniki otaq"
+ ]
+]
