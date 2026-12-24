@@ -2,39 +2,641 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ağıllı villa: canlı demo | smartsystem.az</title>
-<meta name="description" content="Ağıllı evi özünüz idarə edin: evə girin, çıxın, işığı yandırın, kameralara baxın. SmartSystem canlı demosu, qeydiyyatsız.">
-<meta name="theme-color" content="#0B1430">
-<link rel="canonical" href="https://smartsystem-smarthome.vercel.app/">
-<meta property="og:title" content="Ağıllı villa: canlı demo | smartsystem.az"><meta property="og:description" content="Evə girin, çıxın, işığı yandırın, kameralara baxın."><meta property="og:image" content="https://smartsystem.az/images/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231769ff'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="scene.css?v=5"><link rel="stylesheet" href="app.css?v=5">
+<meta name="description" content="Ağıllı villanı özünüz idarə edin: evdən çıxın, uzaqdan baxın. İşıq, kondisioner, pərdə, qaz xətti, kamera, mühafizə və oğru rejimi.">
+<meta name="theme-color" content="#060A14">
 <script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="villa.css">
+<link rel="stylesheet" href="plus.css?v=6">
+<link rel="stylesheet" href="mode.css?v=6">
+<meta property="og:title" content="Ağıllı villa: bir toxunuşda | smartsystem.az">
+<meta property="og:description" content="İşıq, iqlim, kamera, darvaza və hovuzu canlı demoda özünüz idarə edin.">
 </head>
-<body class="night">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7l12-3 2 7-12 3z"/><path d="M9 13l1 4h-4M17 9l4-1v5l-3.5.5"/><circle cx="8.5" cy="9" r="1.2"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-gate" viewBox="0 0 24 24"><path d="M3 21V5M21 21V5M3 9h18M3 15h18M8 9v6M13 9v6M18 9v6"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-net" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.2 9.2c.2 2.8 2.8 5.4 5.6 5.6l1-1.4-2-1-.9.9a4 4 0 0 1-2.2-2.2l.9-.9-1-2z"/></symbol><symbol id="i-intercom" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="8" r="2"/><path d="M9 14h6M9 17h6"/></symbol><symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 11v4M8 8a5 5 0 0 1 8 0M6 13a6 6 0 0 1 1-5M18 12c0 3-1 6-3 8M9 20c-1-2-1-4-1-6a4 4 0 0 1 8 0"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-1H6v1H3z"/><path d="M7.5 13h.01M16.5 13h.01"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-blinds" viewBox="0 0 24 24"><path d="M3 4h18M5 4v12M19 4v12M5 8h14M5 12h14M5 16h14M12 16v4"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-3.8 2.5-5 0 2 1 3 2 3 0-3.5-1-5.5.5-8z"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol><symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 21V11M8 21h8M8 7h8l-1.5 4h-5z"/><path d="M12 2v2M6 4l1.2 1.2M18 4l-1.2 1.2"/></symbol><symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol><symbol id="i-steam" viewBox="0 0 24 24"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6M12 20c-2-2 2-4 0-6s2-4 0-6M16 20c-2-2 2-4 0-6s2-4 0-6"/></symbol><symbol id="i-sprink" viewBox="0 0 24 24"><path d="M12 21v-6M9 15h6M12 12c-4-1-7-4-8-8M12 12c4-1 7-4 8-8M12 12V4"/></symbol><symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v11H3z"/><path d="M6 21v-8h12v8M6 16h12"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol><symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20l5-14 9 9z"/><path d="M14 3l1 2M19 6l-2 1M21 11h-2M16 9l3-3"/></symbol><symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.6-8A6 6 0 0 1 18 6a4 4 0 0 1-.5 8M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></symbol><symbol id="i-robot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5 8h14"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M12 8l-3 3v3M12 8l2 5-3 3-1 5M14 13l2 3 1 5M12 8l4 3h3"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h2a2.500 2.500 0 0 1 0 5h-2M8 3v3M12 3v3"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19l8-8"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-bat" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21.500 11v3M6.500 11v3M10 11v3M13.500 11v3"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol></svg>
-<div id="app">
- <aside id="sb">
-  <a class="logo" href="https://smartsystem.az/"><i><svg class="ico"><use href="#i-home"/></svg></i><span>Smart System<small>smartsystem.az</small></span></a>
-  <nav id="side" aria-label="Bölmələr"></nav>
-  <div class="sbf"><a class="wab" id="wab" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Qiymət soruş</span></a><a class="back" href="https://smartsystem.az/"><svg class="ico"><use href="#i-left"/></svg><span>Əsas sayta qayıt</span></a></div>
- </aside>
- <main id="mid">
-  <header id="top"><button type="button" class="burger" data-menu aria-label="Menyu"><svg class="ico"><use href="#i-menu"/></svg></button><a class="logo mlogo" href="https://smartsystem.az/"><span>Smart System<small>smartsystem.az</small></span></a>
-   <div class="stat"><h1>Ağıllı villa</h1><span id="stat"></span></div><div class="wx"><span id="wxi"></span><span id="wx"></span><b id="clock">18:05</b></div></header>
-  <section id="stage" aria-label="Villanın canlı görünüşü"><svg id="scene" viewBox="1480 480 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="İki mərtəbəli villanın kəsiyi"></svg>
-   <div id="cams"></div><div id="toasts" role="status" aria-live="polite"></div>
-   <div id="call" hidden role="dialog" aria-label="Domofon"><canvas id="callCv" width="440" height="264"></canvas><b id="callT">Kuryer qapıdadır</b><div><button type="button" class="ok" data-call="open"><svg class="ico"><use href="#i-key"/></svg>Aç</button><button type="button" data-call="talk"><svg class="ico"><use href="#i-phone"/></svg>Danış</button><button type="button" class="no" data-call="no"><svg class="ico"><use href="#i-x"/></svg>Rədd et</button></div></div>
-  </section>
-  <div id="ctl"><div id="shots" aria-label="Kadrlar"></div><div class="tl"><button type="button" id="play" aria-label="Vaxtı dayandır"></button><input type="range" id="time" min="0" max="1439" value="1085" aria-label="Günün saatı"></div></div>
- </main>
- <section id="panel" aria-label="İdarə paneli"><div id="pbody"></div></section>
- <nav id="tabs" aria-label="Əsas bölmələr"></nav>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.500 7l17 10M20.500 7l-17 10M12 6l-3-2.500M12 6l3-2.500M12 18l-3 2.500M12 18l3 2.500"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7l12-3 2 7-12 3z"/><path d="M9 13l1 4h-4M17 9l4-1v5l-3.5.5"/><circle cx="8.5" cy="9" r="1.2"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+ <symbol id="i-gate" viewBox="0 0 24 24"><path d="M3 21V5M21 21V5M3 9h18M3 15h18M8 9v6M13 9v6M18 9v6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-net" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.2 9.2c.2 2.8 2.8 5.4 5.6 5.6l1-1.4-2-1-.9.9a4 4 0 0 1-2.2-2.2l.9-.9-1-2z"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h2v18M10 9h9M10 9l7-4M10 9l7 4"/></symbol>
+ <symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 21V8M2 21h6M5 11h16M10 11l1.5-3M15 11l1.5-3M5 11l1.5-3"/></symbol>
+ <symbol id="i-intercom" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="8" r="2"/><path d="M9 14h6M9 17h6"/></symbol>
+ <symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 11v4M8 8a5 5 0 0 1 8 0M6 13a6 6 0 0 1 1-5M18 12c0 3-1 6-3 8M9 20c-1-2-1-4-1-6a4 4 0 0 1 8 0"/></symbol>
+ <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9 10h.01M15 10h.01M9 15a4 4 0 0 0 6 0"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+ <symbol id="i-road" viewBox="0 0 24 24"><path d="M5 21L9 3M19 21L15 3M12 5v2M12 11v2M12 17v2"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-1H6v1H3z"/><path d="M7.5 13h.01M16.5 13h.01"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+ <symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M9.5 14.5l1.5-5 1.5 5M10 13h2M15 9.5v5"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="i-blinds" viewBox="0 0 24 24"><path d="M3 4h18M5 4v12M19 4v12M5 8h14M5 12h14M5 16h14M12 16v4"/></symbol>
+ <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+ <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.2-3.8 2.5-5 0 2 1 3 2 3 0-3.5-1-5.5.5-8z"/></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+ <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol>
+ <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 21V11M8 21h8M8 7h8l-1.5 4h-5z"/><path d="M12 2v2M6 4l1.2 1.2M18 4l-1.2 1.2"/></symbol>
+ <symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5S8 21 10 21s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>
+ <symbol id="i-steam" viewBox="0 0 24 24"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6M12 20c-2-2 2-4 0-6s2-4 0-6M16 20c-2-2 2-4 0-6s2-4 0-6"/></symbol>
+ <symbol id="i-sprink" viewBox="0 0 24 24"><path d="M12 21v-6M9 15h6M12 12c-4-1-7-4-8-8M12 12c4-1 7-4 8-8M12 12V4"/></symbol>
+ <symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v11H3z"/><path d="M6 21v-8h12v8M6 16h12"/></symbol>
+ <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+ <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20l5-14 9 9z"/><path d="M14 3l1 2M19 6l-2 1M21 11h-2M16 9l3-3"/></symbol>
+ <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.6-8A6 6 0 0 1 18 6a4 4 0 0 1-.5 8M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></symbol>
+ <symbol id="i-robot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5 8h14"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+ <symbol id="i-dn" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+ <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+
+<header><div class="wrap nav">
+  <a href="#" class="logo"><img src="logo-smart.webp" alt="smart systems" width="62" height="26"><span class="lgT">smartsystem.az</span></a>
+  <nav><a href="https://smartsystem.az/">Əsas sayt</a><a href="#ev" class="act">Ağıllı villa</a><a href="#xidmet">Xidmətlər</a><a href="#kamera">Kamera</a><a href="#giris">Giriş nəzarəti</a><a href="#elaqe">Əlaqə</a></nav>
+  <a href="#elaqe" class="cta">Bizə yazın</a>
+  <button class="burger" id="burger" aria-label="Menyu"><svg class="ico"><use href="#i-menu"/></svg></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="https://smartsystem.az/">Əsas sayt</a><a href="#ev">Ağıllı villa</a><a href="#xidmet">Xidmətlər</a><a href="#kamera">Kamera</a><a href="#giris">Giriş nəzarəti</a><a href="#elaqe">Əlaqə</a></div>
+
+<main class="wrap" id="ev">
+  <div class="hero">
+    <div>
+      <div class="kick">AĞILLI VİLLA · CANLI DEMO</div>
+      <h1>Villanız. <span>Bir toxunuşda.</span></h1>
+    </div>
+    <aside class="bnr">
+      
+      <div class="bnrB"><a class="btn p" data-wa target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Planı göndər</a><button class="btn g" data-cams type="button"><svg class="ico"><use href="#i-cam"/></svg>Kameralara bax</button></div>
+    </aside>
+  </div>
+
+  <div class="stage">
+    <div class="sceneCard">
+      <nav class="rail" id="rail" aria-label="Rejimlər və xətlər"></nav><div class="flowst" id="steps" role="status"></div>
+      <div class="ov l"><div class="chip"><span class="rec"></span>CANLI <span id="liveT">17:40</span></div></div>
+      <div class="ov r"><button class="chip btn" data-cams type="button"><svg class="ico"><use href="#i-cam"/></svg><span>KAMERALAR</span></button><button type="button" class="chip btn on" id="autoBtn">⚙ AVTO</button></div>
+
+<button class="sArr l" id="shPrev" hidden aria-label="Əvvəlki kadr"><svg class="ico"><use href="#i-left"/></svg></button><button class="sArr r" id="shNext" hidden aria-label="Növbəti kadr"><svg class="ico"><use href="#i-right"/></svg></button>
+      <div class="shName" id="shName"></div>
+      <div class="call" id="call" role="dialog" aria-label="Domofon"><div class="callH"><span class="rec"></span>DOMOFON · Giriş qapısı</div><canvas id="callCv" width="480" height="300"></canvas><b id="callT">Kuryer qapıdadır</b><div class="callB"><button data-call="open" class="ok"><svg class="ico"><use href="#i-key"/></svg>Aç</button><button data-call="talk"><svg class="ico"><use href="#i-phone"/></svg>Danış</button><button data-call="no" class="no"><svg class="ico"><use href="#i-x"/></svg>Rədd et</button></div></div>
+
+<svg id="scene" viewBox="0 120 1200 580" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02050F"/><stop offset="1" stop-color="#0E1A3A"/></linearGradient>
+  <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D8BF2"/><stop offset="1" stop-color="#CBE6FF"/></linearGradient>
+  <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1A48"/><stop offset=".55" stop-color="#9C4470"/><stop offset="1" stop-color="#FF9A52"/></linearGradient>
+  <radialGradient id="gLamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".95"/><stop offset=".45" stop-color="#FFB45E" stop-opacity=".4"/><stop offset="1" stop-color="#FF9D3D" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gHalo"><stop offset="0" stop-color="#FFF4D0" stop-opacity=".95"/><stop offset="1" stop-color="#FFC56B" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gSun"><stop offset="0" stop-color="#FFF7D6"/><stop offset=".28" stop-color="#FFD36B" stop-opacity=".9"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gMoon"><stop offset="0" stop-color="#E8EEFF" stop-opacity=".55"/><stop offset="1" stop-color="#C8D4FF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2450B8"/><stop offset="1" stop-color="#0A1B4D"/></linearGradient>
+  <linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17150F"/><stop offset="1" stop-color="#080705"/></linearGradient>
+  <linearGradient id="gTV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E7DFF"/><stop offset=".5" stop-color="#7A5CFF"/><stop offset="1" stop-color="#35E0D8"/></linearGradient>
+  <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FC6D6"/><stop offset=".5" stop-color="#0E6E9A"/><stop offset="1" stop-color="#072C4A"/></linearGradient>
+  <radialGradient id="gPoolGlow"><stop offset="0" stop-color="#9BFCFF" stop-opacity=".9"/><stop offset=".5" stop-color="#2FD4E6" stop-opacity=".4"/><stop offset="1" stop-color="#2FD4E6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".6"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC873" stop-opacity=".5"/><stop offset="1" stop-color="#FFC873" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gFH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B3D" stop-opacity="0"/><stop offset="1" stop-color="#FF6B3D" stop-opacity=".75"/></linearGradient>
+  <linearGradient id="gHead" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".8"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F7FB"/><stop offset="1" stop-color="#A9B3C3"/></linearGradient>
+  <linearGradient id="gGlassR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".42" stop-color="#fff" stop-opacity=".03"/><stop offset=".55" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+  <linearGradient id="gBlind" x1="0" y1="0" x2="0" y2=".07" spreadMethod="repeat"><stop offset="0" stop-color="#E8E2D6"/><stop offset=".82" stop-color="#E8E2D6"/><stop offset="1" stop-color="#C6BEAE"/></linearGradient>
+  <pattern id="woodPat" width="7" height="40" patternUnits="userSpaceOnUse"><rect width="7" height="40" fill="#7E5538"/><rect width="1.3" height="40" fill="#4A3020"/><rect x="3.4" width="1" height="40" fill="#946747" opacity=".6"/></pattern>
+  <clipPath id="cpPanels"><rect x="400" y="248" width="480" height="32"/></clipPath>
+  <clipPath id="cpLiving"><rect x="392" y="440" width="270" height="112"/></clipPath>
+  <filter id="fb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  <radialGradient id="gVig" cx=".5" cy=".42" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A52" stop-opacity="0"/><stop offset=".65" stop-color="#FF9A52" stop-opacity=".22"/><stop offset="1" stop-color="#FF9A52" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gAO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gD1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3DA5" stop-opacity=".75"/><stop offset="1" stop-color="#FF3DA5" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35E0D8" stop-opacity=".75"/><stop offset="1" stop-color="#35E0D8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gD3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD34D" stop-opacity=".75"/><stop offset="1" stop-color="#FFD34D" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gFac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--facC)" stop-opacity=".62"/><stop offset="1" stop-color="var(--facC)" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gFacU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--facC)" stop-opacity=".6"/><stop offset="1" stop-color="var(--facC)" stop-opacity="0"/></linearGradient>
+  <pattern id="stonePat" width="22" height="12" patternUnits="userSpaceOnUse"><rect width="22" height="12" fill="#6E675C"/><rect x=".6" y=".6" width="12" height="4.800" rx=".6" fill="#8B8375"/><rect x="13.400" y=".6" width="8" height="4.800" rx=".6" fill="#7B7467"/><rect x=".6" y="6.400" width="6" height="5" rx=".6" fill="#7F7869"/><rect x="7.400" y="6.400" width="14" height="5" rx=".6" fill="#968D7D"/></pattern>
+  <clipPath id="cpPool"><path d="M126 556 H364 V640 Q364 652 352 652 H138 Q126 652 126 640 Z"/></clipPath>
+</defs>
+
+<g id="world">
+<!-- SKY -->
+<rect width="1200" height="700" fill="url(#gNight)"/>
+<rect id="skyDusk" width="1200" height="700" fill="url(#gDusk)" opacity="0"/>
+<rect id="skyDay" width="1200" height="700" fill="url(#gDay)" opacity="0"/>
+<g id="lyrSky"><g id="stars"></g>
+<g id="moon"><circle r="70" fill="url(#gMoon)"/><circle r="17" fill="#EEF2FF"/><circle cx="-5" cy="-4" r="4" fill="#D3DBF2"/><circle cx="6" cy="5" r="3" fill="#D3DBF2"/></g>
+<g id="sun"><circle r="90" fill="url(#gSun)"/><circle r="22" fill="#FFEDB0"/></g>
+<g id="clouds" opacity=".15">
+  <g class="cloud"><ellipse cx="0" cy="215" rx="70" ry="18" fill="#fff"/><ellipse cx="30" cy="203" rx="40" ry="20" fill="#fff"/><ellipse cx="-30" cy="207" rx="30" ry="14" fill="#fff"/></g>
+  <g class="cloud c2"><ellipse cx="0" cy="250" rx="55" ry="13" fill="#fff"/><ellipse cx="20" cy="240" rx="30" ry="15" fill="#fff"/></g>
+</g>
+</g>
+<g id="lyrCity"><rect id="haze2" x="0" y="380" width="1200" height="160" fill="url(#gHaze)" opacity="0"/><g id="city"></g><g id="cityWin"></g></g>
+<g id="lyrHill"><path class="hill" d="M0 500 Q150 440 320 476 T640 462 T940 470 T1200 452 V560 H0Z"/></g>
+
+<!-- GROUND -->
+<rect class="grass" x="0" y="552" width="1200" height="16"/>
+<rect x="0" y="566" width="1200" height="134" fill="url(#gSoil)"/>
+<g id="stones"></g>
+<rect class="wet" x="0" y="552" width="900" height="14" fill="#0E2A1E"/>
+<ellipse cx="720" cy="556" rx="400" ry="10" fill="url(#gShadow)"/>
+<rect class="stone" x="900" y="550" width="300" height="10"/>
+
+<!-- POOL -->
+<path d="M118 552 H372 V644 Q372 660 356 660 H134 Q118 660 118 644 Z" fill="#1A202C"/>
+<path d="M126 556 H364 V640 Q364 652 352 652 H138 Q126 652 126 640 Z" fill="url(#gWater)"/>
+<g clip-path="url(#cpPool)">
+  <ellipse class="poolGlow" cx="245" cy="632" rx="160" ry="70" fill="url(#gPoolGlow)"/>
+  <path d="M150 556V652M174 556V652M198 556V652M222 556V652M246 556V652M270 556V652M294 556V652M318 556V652M342 556V652" stroke="#fff" stroke-opacity=".05"/>
+  <g class="caus"><path d="M110 580q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#E6FFFF" stroke-opacity=".22" fill="none" stroke-width="1.5"/><path d="M100 604q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#E6FFFF" stroke-opacity=".15" fill="none" stroke-width="1.5"/><path d="M106 628q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#E6FFFF" stroke-opacity=".1" fill="none" stroke-width="1.5"/></g>
+  <circle cx="246" cy="646" r="3" fill="#E6FFFF" class="poolGlow"/>
+</g>
+<rect x="126" y="554.5" width="238" height="2.5" fill="#C8FAFF" opacity=".55"/>
+<g pointer-events="none"><path d="M340 545q0-7 6-7t6 7v34M330 545q0-7 6-7t6 7v34M332 562h18M332 572h18" fill="none" stroke="#DCE6F2" stroke-width="2"/>
+<g class="ring"><ellipse cx="190" cy="555" rx="17" ry="4.500" fill="none" stroke="#FF6FB5" stroke-width="5"/><path d="M175 555a17 4.500 0 0 1 8-3.600M205 555a17 4.500 0 0 1-8 3.600" fill="none" stroke="#fff" stroke-width="5"/></g></g>
+<rect class="stone" x="100" y="550" width="26" height="8"/><rect class="stone" x="364" y="550" width="26" height="8"/>
+<g class="steam"><path d="M170 550c-6-8 6-14 0-22" stroke="#E6F4FF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><path d="M245 550c-6-8 6-14 0-22" stroke="#E6F4FF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><path d="M320 550c-6-8 6-14 0-22" stroke="#E6F4FF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/></g>
+
+<!-- GARDEN LEFT -->
+<polygon class="gl" points="52,552 70,552 118,330 20,330" fill="url(#gUp)"/>
+<path d="M62 552 C60 500 70 440 86 386" stroke="#3B2A1E" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g class="tree">
+  <path d="M86 386 Q58 362 24 378 Q58 370 86 392Z"/><path d="M86 386 Q70 350 40 344 Q72 356 86 390Z"/><path d="M86 386 Q100 346 132 340 Q102 360 88 390Z"/><path d="M86 386 Q118 366 150 384 Q118 376 88 392Z"/><path d="M86 386 Q92 404 112 420 Q88 408 84 392Z"/><path d="M86 386 Q74 400 52 410 Q76 396 86 390Z"/>
+</g>
+<path class="tree" d="M0 552v-22q10-7 20-2 8-6 18-1 6-5 14 0v25z"/><ellipse class="tree" cx="18" cy="548" rx="22" ry="12"/><ellipse class="tree" cx="100" cy="548" rx="16" ry="9"/>
+<rect x="110" y="536" width="4" height="15" fill="#2A3140"/><rect x="374" y="536" width="4" height="15" fill="#2A3140"/>
+<g class="gl"><circle cx="112" cy="536" r="3" fill="#FFE6B8"/><circle cx="376" cy="536" r="3" fill="#FFE6B8"/><ellipse cx="112" cy="552" rx="22" ry="4" fill="#FFD9A0" opacity=".35"/><ellipse cx="376" cy="552" rx="22" ry="4" fill="#FFD9A0" opacity=".35"/></g>
+
+<!-- CHIMNEY -->
+<g pointer-events="none"><rect x="346" y="246" width="26" height="32" fill="url(#stonePat)"/><rect class="shadeW" x="346" y="246" width="26" height="32"/><rect class="slab" x="342" y="242" width="34" height="5"/>
+<g class="smoke"><circle cx="359" cy="236" r="5"/><circle cx="359" cy="236" r="6"/><circle cx="359" cy="236" r="7"/></g></g>
+<!-- ROOF + SOLAR -->
+<polygon class="slabTop" points="310,286 892,286 914,274 332,274"/>
+<polygon class="slab" points="892,286 914,274 914,288 892,300"/><polygon points="892,286 914,274 914,288 892,300" fill="#000" opacity=".28"/>
+<rect class="slab" x="310" y="286" width="582" height="14"/><rect x="310" y="286" width="582" height="1.5" fill="#fff" opacity=".35"/>
+<g clip-path="url(#cpPanels)">
+  <g id="panels"></g>
+  <g id="shine" opacity="0"><rect x="380" y="250" width="60" height="50" fill="url(#gShine)"/></g>
+</g>
+
+<!-- UPPER FLOOR -->
+<polygon class="slabTop" points="318,420 912,420 934,408 340,408"/>
+<polygon points="880,300 902,288 902,408 880,420" fill="url(#woodPat)"/><polygon class="shadeW" points="880,300 902,288 902,408 880,420"/><polygon points="880,300 902,288 902,408 880,420" fill="#000" opacity=".35"/>
+<rect x="330" y="300" width="550" height="120" fill="url(#woodPat)"/>
+<rect class="shadeW" x="330" y="300" width="550" height="120"/>
+<rect x="330" y="300" width="550" height="16" fill="url(#gAO)"/>
+<polygon class="gl" points="352,420 368,420 390,302 330,302" fill="url(#gUp)"/>
+<polygon class="gl" points="862,420 878,420 880,302 840,302" fill="url(#gUp)"/>
+
+<g class="rm" id="rm-bedroom">
+  <rect class="wall" x="345" y="312" width="255" height="108" data-act="light:bedroom"/><g class="acu" data-act="ac"><rect x="536" y="322" width="46" height="14" rx="4" fill="#E9EEF7"/><rect x="540" y="332" width="38" height="1.600" fill="#9AA7BE"/><circle class="acl" cx="576" cy="327" r="1.500"/><g class="acw"><path d="M544 339q-4 6 0 11q4 5 0 11"/><path d="M554 339q-4 6 0 11q4 5 0 11"/><path d="M564 339q-4 6 0 11q4 5 0 11"/><path d="M574 339q-4 6 0 11q4 5 0 11"/></g></g>
+  <rect x="452" y="330" width="56" height="30" rx="2" fill="#2E3A5C" stroke="#9A8A66" stroke-width="2"/><circle cx="472" cy="345" r="8" fill="#C77E4E" opacity=".8"/><circle cx="488" cy="342" r="5" fill="#E2C48C" opacity=".8"/>
+  <rect x="425" y="370" width="110" height="26" rx="4" fill="#4A4F66"/>
+  <rect x="415" y="394" width="130" height="24" rx="5" fill="#2A2E42"/>
+  <rect x="415" y="392" width="130" height="12" rx="6" fill="#C9B79C"/>
+  <rect x="432" y="385" width="30" height="9" rx="4" fill="#ECE6DA"/><rect x="498" y="385" width="30" height="9" rx="4" fill="#ECE6DA"/>
+  <rect x="393" y="404" width="18" height="14" fill="#3A2C22"/><rect x="549" y="404" width="18" height="14" fill="#3A2C22"/>
+  <rect x="399" y="394" width="6" height="10" rx="2" fill="#E9E1D2"/><rect x="555" y="394" width="6" height="10" rx="2" fill="#E9E1D2"/>
+  <rect class="fh" x="345" y="410" width="255" height="10" fill="url(#gFH)"/>
+  <rect class="blind" x="345" y="312" width="255" height="108" fill="url(#gBlind)" opacity=".93" data-act="blinds"/>
+  <rect class="glow" x="345" y="312" width="255" height="108" fill="url(#gLamp)"/>
+  <circle class="halo" cx="402" cy="396" r="14" fill="url(#gHalo)"/><circle class="halo" cx="558" cy="396" r="14" fill="url(#gHalo)"/>
+  <circle class="bulb" cx="402" cy="398" r="3"/><circle class="bulb" cx="558" cy="398" r="3"/>
+  <rect class="gref" x="345" y="312" width="255" height="108" fill="url(#gGlassR)"/>
+  <path d="M430 312V420M515 312V420" stroke="#14171E" stroke-width="3"/>
+  <rect x="345" y="312" width="255" height="108" fill="none" stroke="#14171E" stroke-width="4"/>
+</g>
+
+<g class="rm" id="rm-bath">
+  <rect class="wall" x="612" y="312" width="110" height="108" data-act="light:bath"/>
+  <circle cx="650" cy="338" r="14" fill="#2B3550" stroke="#9AA6C0" stroke-width="2"/>
+  <path d="M630 398h66q4 0 4 4v4q0 12-14 12h-46q-14 0-14-12v-4q0-4 4-4z" fill="#E9EEF6"/>
+  <path d="M694 398v-14h8" stroke="#9FB0D6" stroke-width="2.5" fill="none"/>
+  <rect x="706" y="404" width="10" height="14" fill="#3A2C22"/><ellipse cx="707" cy="398" rx="5" ry="9" fill="#2F6B4A"/><ellipse cx="716" cy="396" rx="4" ry="10" fill="#3B8058"/>
+  <rect class="fh" x="612" y="410" width="110" height="10" fill="url(#gFH)"/>
+  <rect id="bathAlarm" class="alarmRect" x="612" y="312" width="110" height="108" fill="#FF3B4B"/>
+  <ellipse id="puddle" cx="665" cy="418" rx="44" ry="3" fill="#4AA8FF" opacity=".8"/>
+  <g id="leak"><circle class="drop" cx="700" cy="388" r="2.2" fill="#7FC4FF"/><circle class="drop" cx="703" cy="386" r="2" fill="#7FC4FF"/><circle class="drop" cx="698" cy="390" r="1.8" fill="#7FC4FF"/></g>
+  <rect x="612" y="312" width="110" height="42" fill="#DDE6F2" opacity=".5"/>
+  <rect class="glow" x="612" y="312" width="110" height="108" fill="url(#gLamp)"/>
+  <circle class="halo" cx="667" cy="318" r="14" fill="url(#gHalo)"/><circle class="bulb" cx="667" cy="318" r="3"/>
+  <rect class="gref" x="612" y="312" width="110" height="108" fill="url(#gGlassR)"/>
+  <rect x="612" y="312" width="110" height="108" fill="none" stroke="#14171E" stroke-width="4"/>
+</g>
+
+<g class="rm" id="rm-office">
+  <rect class="wall" x="734" y="312" width="132" height="108" data-act="light:office"/>
+  <rect x="742" y="334" width="32" height="3" fill="#8A6A4C"/><rect x="742" y="358" width="32" height="3" fill="#8A6A4C"/>
+  <rect x="745" y="320" width="5" height="14" fill="#E06A5A"/><rect x="751" y="323" width="4" height="11" fill="#4AA8FF"/><rect x="756" y="319" width="6" height="15" fill="#F2C14E"/><rect x="746" y="346" width="12" height="12" rx="6" fill="#3B8058"/>
+  <rect x="760" y="392" width="96" height="4" fill="#8A6A4C"/><rect x="764" y="396" width="3" height="22" fill="#5A4634"/><rect x="849" y="396" width="3" height="22" fill="#5A4634"/>
+  <rect x="790" y="364" width="40" height="26" rx="2" fill="#0A0F1E" stroke="#3A4766" stroke-width="1.5"/>
+  <rect class="scr" x="792" y="366" width="36" height="22" fill="#1B3A7A" opacity=".4"/>
+  <rect x="808" y="390" width="4" height="3" fill="#3A4766"/>
+  <rect x="774" y="382" width="4" height="20" rx="2" fill="#2F364F"/><rect x="774" y="398" width="22" height="4" rx="2" fill="#2F364F"/><rect x="784" y="402" width="3" height="16" fill="#2F364F"/>
+  <rect class="fh" x="734" y="410" width="132" height="10" fill="url(#gFH)"/>
+  <rect class="glow" x="734" y="312" width="132" height="108" fill="url(#gLamp)"/>
+  <circle class="halo" cx="800" cy="318" r="14" fill="url(#gHalo)"/><circle class="bulb" cx="800" cy="318" r="3"/>
+  <rect class="gref" x="734" y="312" width="132" height="108" fill="url(#gGlassR)"/>
+  <path d="M800 312V420" stroke="#14171E" stroke-width="3"/>
+  <rect x="734" y="312" width="132" height="108" fill="none" stroke="#14171E" stroke-width="4"/>
+</g>
+
+<rect class="slab" x="318" y="420" width="594" height="12"/><rect x="318" y="420" width="594" height="1.5" fill="#fff" opacity=".35"/>
+<polygon class="slab" points="912,420 934,408 934,420 912,432"/><polygon points="912,420 934,408 934,420 912,432" fill="#000" opacity=".28"/>
+
+<!-- FASAD: üst mərtəbə -->
+<g pointer-events="none">
+ <rect x="322" y="397" width="586" height="23" fill="#BFE3FF" opacity=".10"/><path d="M322 397H908" stroke="#DCE6F2" stroke-opacity=".75" stroke-width="1.6"/>
+ <path d="M322 397V420M395 397V420M468 397V420M541 397V420M614 397V420M687 397V420M760 397V420M833 397V420M908 397V420" stroke="#DCE6F2" stroke-opacity=".35" stroke-width="1"/>
+ <path d="M330 399L352 420M430 399L446 420M640 399L660 420M790 399L808 420" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+ <g class="bplant"><rect x="604" y="411" width="6" height="9" fill="#8C5A3C"/><ellipse cx="607" cy="406" rx="7" ry="8"/><rect x="868" y="410" width="9" height="10" fill="#8C5A3C"/><ellipse cx="872" cy="402" rx="9" ry="11"/></g>
+ <g class="fac"><rect x="312" y="300" width="578" height="2.200" fill="var(--facC)"/><rect x="330" y="302" width="550" height="26" fill="url(#gFac)" opacity=".55"/>
+  <rect x="329" y="302" width="2.400" height="118" fill="var(--facC)"/><rect x="605" y="302" width="2" height="118" fill="var(--facC)" opacity=".75"/><rect x="727" y="302" width="2" height="118" fill="var(--facC)" opacity=".75"/><rect x="879" y="302" width="2.400" height="118" fill="var(--facC)"/></g>
+</g>
+
+<!-- CAMERA 2 (upper left) -->
+<g transform="translate(314 314) scale(-1 1)"><polygon class="cone" points="0,0 170,232 70,238"/></g>
+<rect x="314" y="308" width="18" height="9" rx="3" fill="#E4EAF5"/><circle cx="315" cy="312.5" r="3" fill="#0A0F1E"/><circle class="camled" cx="327" cy="311" r="1.5"/>
+
+<!-- GROUND FLOOR -->
+<rect class="conc" x="380" y="432" width="520" height="120"/>
+<rect x="810" y="440" width="80" height="112" fill="url(#woodPat)"/>
+<rect class="shadeW" x="810" y="440" width="80" height="112"/>
+
+<g class="rm" id="rm-living">
+  <rect class="wall" x="392" y="440" width="270" height="112" data-act="light:living"/><g class="acu" data-act="ac"><rect x="520" y="450" width="46" height="14" rx="4" fill="#E9EEF7"/><rect x="524" y="460" width="38" height="1.600" fill="#9AA7BE"/><circle class="acl" cx="560" cy="455" r="1.500"/><g class="acw"><path d="M528 467q-4 6 0 11q4 5 0 11"/><path d="M538 467q-4 6 0 11q4 5 0 11"/><path d="M548 467q-4 6 0 11q4 5 0 11"/><path d="M558 467q-4 6 0 11q4 5 0 11"/></g></g>
+  <rect x="402" y="494" width="80" height="24" rx="2" fill="#07090E" stroke="#5A5F70" stroke-width="1.5"/>
+  <ellipse class="fireGlow" cx="442" cy="508" rx="70" ry="36" fill="url(#gHalo)"/>
+  <g class="fire" data-act="fire">
+    <path d="M410 517c-5-3-3-10 2-14 0 4 3 5 3 1 5 4 5 10-5 13z" fill="#FF8A2E"/><path d="M424 517c-6-4-3-12 2-16 0 4 3 6 3 1 6 5 6 12-5 15z" fill="#FFB347"/><path d="M438 517c-5-3-3-10 2-14 0 4 3 5 3 1 5 4 5 10-5 13z" fill="#FF8A2E"/><path d="M452 517c-6-4-3-12 2-16 0 4 3 6 3 1 6 5 6 12-5 15z" fill="#FFB347"/><path d="M466 517c-5-3-3-10 2-14 0 4 3 5 3 1 5 4 5 10-5 13z" fill="#FF8A2E"/>
+  </g>
+  <polygon id="tvLight" points="592,504 652,504 664,552 566,552" fill="#5A8CFF"/>
+  <g data-act="tv"><rect x="590" y="466" width="64" height="38" rx="2" fill="#05070C" stroke="#2B3550" stroke-width="1.5"/><rect class="tvscr" x="592" y="468" width="60" height="34" fill="url(#gTV)"/></g>
+  <path d="M466 550V472Q466 454 498 454" stroke="#B8AE9C" stroke-width="2" fill="none"/>
+  <circle cx="501" cy="458" r="7" fill="#E9E1D2"/>
+  <rect x="470" y="512" width="112" height="16" rx="6" fill="#C9BFAE"/>
+  <rect x="470" y="526" width="112" height="22" rx="5" fill="#DDD4C5"/>
+  <rect x="464" y="516" width="10" height="32" rx="4" fill="#BDB29F"/><rect x="578" y="516" width="10" height="32" rx="4" fill="#BDB29F"/>
+  <rect x="490" y="518" width="16" height="12" rx="3" fill="#8C9BB8"/><rect x="546" y="518" width="16" height="12" rx="3" fill="#C77E4E"/>
+  <ellipse cx="526" cy="551" rx="92" ry="2.5" fill="#8A7E6C" opacity=".5"/>
+  <rect x="640" y="508" width="14" height="44" rx="3" fill="#1A1D26"/>
+  <g class="eq"><rect x="642" y="518" width="2" height="24" fill="#35E0D8"/><rect x="645" y="518" width="2" height="24" fill="#35E0D8"/><rect x="648" y="518" width="2" height="24" fill="#35E0D8"/><rect x="651" y="518" width="2" height="24" fill="#35E0D8"/></g>
+  <g class="notes"><text x="520" y="496" font-size="15" fill="#9EC4FF">♪</text><text x="548" y="486" font-size="13" fill="#B9F3EE">♫</text><text x="500" y="488" font-size="12" fill="#9EC4FF">♪</text></g>
+  <rect class="fh" x="392" y="542" width="270" height="10" fill="url(#gFH)"/>
+  <rect class="blind" x="392" y="440" width="270" height="112" fill="url(#gBlind)" opacity=".93" data-act="blinds"/>
+  <rect class="glow" x="392" y="440" width="270" height="112" fill="url(#gLamp)"/>
+  <polygon class="glow" points="545,470 508,552 582,552" fill="url(#gCone)" filter="url(#fb)"/>
+  <g id="disco" clip-path="url(#cpLiving)"><polygon points="527,444 492,566 562,566" fill="url(#gD1)"/><polygon points="527,444 492,566 562,566" fill="url(#gD2)"/><polygon points="527,444 492,566 562,566" fill="url(#gD3)"/><rect class="pwash" x="392" y="440" width="270" height="112" fill="#7A5CFF"/></g>
+  <circle id="dball" cx="527" cy="446" r="4.5" fill="#D9E2F2" stroke="#fff" stroke-width=".6"/>
+  <line x1="545" y1="440" x2="545" y2="460" stroke="#55618A" stroke-width="1.2"/><path d="M537 466l4-6h8l4 6z" fill="#2A2F3C"/>
+  <circle class="halo" cx="501" cy="462" r="16" fill="url(#gHalo)"/><circle class="halo" cx="545" cy="468" r="16" fill="url(#gHalo)"/>
+  <circle class="bulb" cx="501" cy="462" r="3"/><circle class="bulb" cx="545" cy="468" r="3"/>
+  <rect class="gref" x="392" y="440" width="270" height="112" fill="url(#gGlassR)"/>
+  <path d="M482 440V552M572 440V552" stroke="#14171E" stroke-width="3"/>
+  <rect x="392" y="440" width="270" height="112" fill="none" stroke="#14171E" stroke-width="4"/>
+</g>
+
+<g class="rm" id="rm-kitchen">
+  <rect class="wall" x="672" y="440" width="128" height="112" data-act="light:kitchen"/>
+  <rect x="678" y="450" width="116" height="24" fill="#2E2A26"/><path d="M716 450v24M756 450v24" stroke="#1A1714" stroke-width="1.5"/>
+  <rect x="678" y="504" width="116" height="4" fill="#CFC6B6"/>
+  <rect x="686" y="518" width="104" height="5" fill="#26262A"/><rect x="690" y="523" width="96" height="29" fill="#E7E1D6"/>
+  <path d="M722 523v29M754 523v29" stroke="#CFC6B6" stroke-width="1"/>
+  <rect class="fh" x="672" y="542" width="128" height="10" fill="url(#gFH)"/>
+  <rect id="kitAlarm" class="alarmRect" x="672" y="440" width="128" height="112" fill="#FF3B4B"/>
+  <g id="haze"><ellipse cx="736" cy="500" rx="50" ry="24" fill="#A5F06B" opacity=".18"/><ellipse cx="760" cy="480" rx="36" ry="18" fill="#A5F06B" opacity=".14"/><ellipse cx="712" cy="482" rx="30" ry="14" fill="#A5F06B" opacity=".12"/></g>
+  <rect class="glow" x="672" y="440" width="128" height="112" fill="url(#gLamp)"/>
+  <polygon class="glow" points="716,492 698,523 734,523" fill="url(#gCone)" filter="url(#fb)"/><polygon class="glow" points="756,492 738,523 774,523" fill="url(#gCone)" filter="url(#fb)"/>
+  <path d="M716 440v40M756 440v40" stroke="#55618A" stroke-width="1"/><path d="M709 488l3-8h8l3 8zM749 488l3-8h8l3 8z" fill="#2A2F3C"/>
+  <circle class="halo" cx="716" cy="490" r="14" fill="url(#gHalo)"/><circle class="halo" cx="756" cy="490" r="14" fill="url(#gHalo)"/>
+  <circle class="bulb" cx="716" cy="489" r="2.6"/><circle class="bulb" cx="756" cy="489" r="2.6"/>
+  <rect class="gref" x="672" y="440" width="128" height="112" fill="url(#gGlassR)"/>
+  <path d="M736 440V552" stroke="#14171E" stroke-width="3"/>
+  <rect x="672" y="440" width="128" height="112" fill="none" stroke="#14171E" stroke-width="4"/>
+</g>
+
+<g class="rm" id="rm-entry">
+  <rect x="830" y="460" width="46" height="92" fill="#FFD9A0" opacity=".55"/>
+  <polygon class="glow" points="814,476 828,476 846,552 796,552" fill="url(#gSpill)"/>
+  <g data-act="lock">
+    <rect id="doorLeaf" x="832" y="462" width="42" height="90" fill="#231912"/>
+    <rect x="866" y="484" width="3" height="40" rx="1.5" fill="#C9A86A"/>
+    <rect x="859" y="500" width="5" height="9" rx="1.5" fill="#0B0F19"/><circle id="lockLed" cx="861.5" cy="503" r="1.6"/>
+  </g>
+  <rect x="830" y="460" width="46" height="92" fill="none" stroke="#14171E" stroke-width="3"/>
+  <rect x="816" y="462" width="8" height="13" rx="2" fill="#1A1D26" data-act="light:entry"/>
+  <circle class="halo" cx="820" cy="476" r="12" fill="url(#gHalo)"/><circle class="bulb" cx="820" cy="476" r="2.6"/>
+</g>
+
+<!-- FASAD: alt mərtəbə -->
+<g pointer-events="none">
+ <rect x="334" y="432" width="11" height="120" fill="url(#stonePat)"/><rect class="shadeW" x="334" y="432" width="11" height="120"/>
+ <rect x="380" y="432" width="12" height="120" fill="url(#stonePat)"/><rect class="shadeW" x="380" y="432" width="12" height="120"/>
+ <rect x="800" y="432" width="11" height="120" fill="url(#stonePat)"/><rect class="shadeW" x="800" y="432" width="11" height="120"/>
+ <rect x="889" y="432" width="11" height="120" fill="url(#stonePat)"/><rect class="shadeW" x="889" y="432" width="11" height="120"/>
+ <rect class="slab" x="806" y="451" width="92" height="5"/><rect x="806" y="451" width="92" height="1" fill="#fff" opacity=".4"/>
+ <rect class="stone" x="818" y="548" width="70" height="4"/>
+ <g class="bplant"><rect x="350" y="536" width="16" height="16" rx="2" fill="#3A4152"/><ellipse cx="358" cy="528" rx="11" ry="12"/><ellipse cx="352" cy="522" rx="6" ry="9"/><rect x="876" y="538" width="13" height="14" rx="2" fill="#3A4152"/><ellipse cx="882" cy="530" rx="8" ry="11"/></g>
+ <text x="884" y="482" text-anchor="middle" font-size="9" font-weight="700" fill="#E8EDF8" font-family="JetBrains Mono,monospace">12</text>
+ <g class="fac"><rect x="318" y="432" width="592" height="2.200" fill="var(--facC)"/><rect x="380" y="434" width="520" height="24" fill="url(#gFac)" opacity=".5"/><rect x="806" y="456" width="92" height="1.800" fill="var(--facC)"/>
+  <polygon points="336,552 344,552 356,440 324,440" fill="url(#gFacU)"/><polygon points="382,552 391,552 402,440 371,440" fill="url(#gFacU)"/><polygon points="801,552 810,552 818,440 793,440" fill="url(#gFacU)"/><polygon points="890,552 899,552 910,440 879,440" fill="url(#gFacU)"/></g>
+</g>
+<g id="robot" pointer-events="none"><rect x="400" y="546" width="22" height="5" rx="2.500" fill="#E9EEF7"/><rect x="407" y="544.500" width="8" height="2" rx="1" fill="#35E0D8"/></g>
+<g id="me" pointer-events="none"><g class="mf"><g class="lg a"><path d="M0 -24V-3" /><path d="M0 -2h5" class="sh"/></g><g class="lg b"><path d="M0 -24V-3"/><path d="M0 -2h5" class="sh"/></g><g class="ar b"><path d="M0 -42V-24"/></g><rect x="-7.500" y="-47" width="15" height="26" rx="6" fill="#2E7DFF"/><g class="ar a"><path d="M0 -42V-24"/></g><circle cx="1" cy="-54" r="7.200" fill="#E3B08A"/><path d="M-6.500 -53a7.600 7.600 0 0 1 14.500 -4q-6 1.500 -10 .5q-1 3 -4.500 3.500z" fill="#2A1C14"/></g></g>
+<g id="visitor" pointer-events="none"><rect x="842" y="507" width="17" height="27" rx="7" fill="#35507E"/><rect x="843" y="530" width="6" height="21" rx="3" fill="#1B2436"/><rect x="852" y="530" width="6" height="21" rx="3" fill="#1B2436"/><circle cx="850.500" cy="499" r="7.500" fill="#D9A47C"/><path d="M843 498a7.500 7.500 0 0 1 15 0q-7-4-15 0z" fill="#2A1C14"/><rect x="856" y="516" width="15" height="13" rx="1.500" fill="#C9975B"/><path d="M856 522h15" stroke="#8A6236"/></g>
+<rect x="380" y="432" width="520" height="22" fill="url(#gAO)" pointer-events="none"/>
+<rect id="siren" x="884" y="436" width="12" height="6" rx="2"/>
+
+<!-- SPILLS -->
+<polygon id="spillL" class="spill" points="392,552 662,552 700,568 356,568" fill="url(#gSpill)" opacity="0"/>
+<polygon id="spillK" class="spill" points="672,552 800,552 818,568 656,568" fill="url(#gSpill)" opacity="0"/>
+<g id="sprinklers"></g><g id="sprHeads"></g>
+
+<!-- SOLAR CONDUIT -->
+<path d="M836 279 H886 V462 H1049 V484" fill="none" stroke="#1F2638" stroke-width="3"/>
+<path id="solarFlow" d="M836 279 H886 V462 H1049 V484" fill="none" stroke="#FFD34D" stroke-width="2" opacity="0"/>
+
+<!-- GARAGE -->
+<polygon class="slabTop" points="894,446 1066,446 1088,434 916,434"/>
+<polygon class="conc" points="1060,456 1082,444 1082,540 1060,552"/><polygon points="1060,456 1082,444 1082,540 1060,552" fill="#000" opacity=".3"/>
+<polygon class="slab" points="1066,446 1088,434 1088,444 1066,456"/><polygon points="1066,446 1088,434 1088,444 1066,456" fill="#000" opacity=".28"/>
+<rect class="slab" x="894" y="446" width="172" height="10"/><rect x="894" y="446" width="172" height="1.5" fill="#fff" opacity=".35"/>
+<rect x="904" y="426" width="152" height="20" fill="#9FD8FF" opacity=".1" stroke="#9FD8FF" stroke-opacity=".3"/>
+<g id="fairy"></g>
+<rect class="conc" x="900" y="456" width="160" height="96"/><rect x="900" y="456" width="160" height="14" fill="url(#gAO)"/>
+<g class="rm" id="rm-garage">
+  <rect class="wall" x="922" y="470" width="116" height="82"/>
+  <rect x="1022" y="490" width="10" height="16" rx="2" fill="#E4EAF5"/><circle id="evLed" cx="1027" cy="494" r="1.6"/>
+  <path d="M1027 506Q1028 530 1018 527" stroke="#1A1D26" stroke-width="2" fill="none"/>
+  <rect class="glow" x="922" y="470" width="116" height="82" fill="url(#gLamp)"/>
+  <circle class="halo" cx="980" cy="474" r="12" fill="url(#gHalo)"/><circle class="bulb" cx="980" cy="474" r="2.6"/>
+</g>
+<rect x="1042" y="484" width="14" height="56" rx="3" fill="#E4EAF5"/>
+<rect id="batLvl" x="1045" y="489" width="8" height="48" rx="2" fill="#36D399"/>
+
+<!-- CAR -->
+<g id="car" style="transform:translateX(0)">
+  <ellipse cx="984" cy="552" rx="58" ry="4.5" fill="#000" opacity=".5"/>
+  <polygon id="carBeam" points="934,526 836,506 836,552 934,540" fill="url(#gHead)" opacity="0"/>
+  <path d="M934 544L934 530Q936 522 948 520L966 506Q974 500 988 500L1006 500Q1018 502 1024 512L1030 520Q1034 524 1034 532L1034 544Z" fill="url(#gCar)"/>
+  <path id="carShade" d="M934 544L934 530Q936 522 948 520L966 506Q974 500 988 500L1006 500Q1018 502 1024 512L1030 520Q1034 524 1034 532L1034 544Z" fill="#04060C" opacity="0"/>
+  <path d="M970 507Q976 503 988 503L1004 503Q1012 505 1017 513L968 513Z" fill="#0D1320"/>
+  <path d="M993 503V513" stroke="#C9D1DE" stroke-width="1.5"/>
+  <path d="M950 523Q990 516 1026 521" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" fill="none"/><path d="M993 514V540" stroke="#8A93A6" stroke-opacity=".5"/>
+  <rect x="934" y="527" width="7" height="3" rx="1" fill="#FFF6D8"/><rect x="1029" y="525" width="5" height="4" rx="1" fill="#FF3B4B"/>
+  <circle cx="955" cy="544" r="8.5" fill="#0A0C12"/><circle cx="955" cy="544" r="3.5" fill="#8A93A6"/>
+  <circle cx="1013" cy="544" r="8.5" fill="#0A0C12"/><circle cx="1013" cy="544" r="3.5" fill="#8A93A6"/>
+  <g class="evc"><rect x="975" y="484" width="20" height="10" rx="2" fill="none" stroke="#36D399" stroke-width="1.5"/><rect x="995" y="487" width="2" height="4" fill="#36D399"/><rect x="977" y="486" width="12" height="6" rx="1" fill="#36D399"/></g>
+</g>
+
+<!-- GARAGE DOOR -->
+<g id="gDoor" data-act="garage">
+  <rect class="slab" x="922" y="470" width="116" height="82"/>
+  <rect class="shadeW" x="922" y="470" width="116" height="82" opacity=".2"/>
+  <path d="M922 480H1038M922 490H1038M922 500H1038M922 510H1038M922 520H1038M922 530H1038M922 540H1038" stroke="#8C8679" stroke-opacity=".5"/>
+</g>
+
+<g pointer-events="none"><g class="fac"><rect x="894" y="456" width="172" height="2" fill="var(--facC)"/><rect x="900" y="458" width="160" height="14" fill="url(#gFac)" opacity=".5"/><polygon points="905,552 914,552 921,466 898,466" fill="url(#gFacU)"/></g>
+<g class="bplant"><ellipse cx="910" cy="540" rx="9" ry="12"/><ellipse cx="907" cy="522" rx="6" ry="9"/><ellipse cx="913" cy="508" rx="5" ry="8"/><ellipse cx="908" cy="494" rx="4" ry="6"/></g></g>
+<!-- CAMERA 1 (garage) -->
+<g transform="translate(1066 460)"><polygon class="cone" points="0,0 128,92 60,96"/></g>
+<rect x="1048" y="454" width="18" height="9" rx="3" fill="#E4EAF5"/><circle cx="1065" cy="458.5" r="3" fill="#0A0F1E"/><circle class="camled" cx="1052" cy="457" r="1.5"/>
+
+<!-- GATE -->
+<rect x="1066" y="486" width="10" height="66" fill="#1A1D26"/>
+<g id="gate" data-act="gate">
+  <rect x="1076" y="496" width="114" height="56" fill="transparent"/>
+  <rect x="1076" y="498" width="114" height="6" fill="#1F232E"/><rect x="1076" y="509" width="114" height="6" fill="#1F232E"/><rect x="1076" y="520" width="114" height="6" fill="#1F232E"/><rect x="1076" y="531" width="114" height="6" fill="#1F232E"/><rect x="1076" y="542" width="114" height="6" fill="#1F232E"/>
+</g>
+<path d="M1150 552 C1148 500 1156 450 1168 410" stroke="#3B2A1E" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g class="tree"><path d="M1168 410 Q1140 388 1108 402 Q1140 396 1168 416Z"/><path d="M1168 410 Q1180 374 1206 370 Q1184 386 1170 414Z"/><path d="M1168 410 Q1152 380 1126 374 Q1154 386 1168 414Z"/><path d="M1168 410 Q1196 396 1214 414 Q1190 404 1170 416Z"/></g>
+<polygon class="gl" points="1142,552 1158,552 1196,400 1120,400" fill="url(#gUp)"/>
+<rect x="1190" y="486" width="10" height="66" fill="#1A1D26"/>
+
+<!-- PERIMETER -->
+<path class="pbeam" d="M0 545H112" stroke="#FF4D5E" stroke-width="1.5"/>
+<path class="pbeam" d="M1076 545H1190" stroke="#FF4D5E" stroke-width="1.5"/>
+
+<!-- PIPES -->
+<path d="M1200 652 H760 V524" fill="none" stroke="#2A2618" stroke-width="6" stroke-linejoin="round"/>
+<path id="gasFlow" class="flow" d="M1200 652 H760 V524" fill="none" stroke="#FFC53D" stroke-width="2.4"/>
+<path d="M1200 676 H806 V426 H700 V388" fill="none" stroke="#18233A" stroke-width="6" stroke-linejoin="round"/>
+<path id="waterFlow" class="flow" d="M1200 676 H806 V426 H700 V388" fill="none" stroke="#4AA8FF" stroke-width="2.4"/>
+<g class="valve" id="vGas" data-act="gas"><circle cx="1120" cy="652" r="16" fill="transparent"/><circle class="ring" cx="1120" cy="652" r="8" fill="#1A2033" stroke="#FFC53D" stroke-width="2"/><rect class="hnd" x="1108" y="649.5" width="24" height="5" rx="2" fill="#E8EDF8"/></g>
+<g class="valve" id="vWater" data-act="water"><circle cx="1120" cy="676" r="16" fill="transparent"/><circle class="ring" cx="1120" cy="676" r="8" fill="#1A2033" stroke="#4AA8FF" stroke-width="2"/><rect class="hnd" x="1108" y="673.5" width="24" height="5" rx="2" fill="#E8EDF8"/></g>
+<text x="1144" y="648" font-size="9" font-weight="700" fill="#C9A44A" font-family="JetBrains Mono">QAZ</text>
+<text x="1144" y="694" font-size="9" font-weight="700" fill="#5E95D6" font-family="JetBrains Mono">SU</text>
+
+<!-- INTRUDER -->
+<g id="intruder">
+  <rect class="leg" x="1123" y="534" width="6" height="18" rx="3" fill="#0B0E18" stroke="#5B6890" stroke-width=".8"/>
+  <rect class="leg b" x="1132" y="534" width="6" height="18" rx="3" fill="#0B0E18" stroke="#5B6890" stroke-width=".8"/>
+  <rect x="1120" y="508" width="20" height="30" rx="8" fill="#0B0E18" stroke="#5B6890" stroke-width=".8"/>
+  <circle cx="1130" cy="498" r="8.5" fill="#0B0E18" stroke="#5B6890" stroke-width=".8"/>
+</g>
+<g id="det">
+  <rect x="1111" y="484" width="38" height="72" fill="none" stroke="#FF4D5E" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <rect x="1111" y="471" width="62" height="12" fill="#FF4D5E"/>
+  <text x="1114" y="480" font-size="8.5" font-weight="700" fill="#fff" font-family="JetBrains Mono">İNSAN 98%</text>
+</g>
+
+<g id="rain"></g>
+</g>
+<rect id="vig" x="0" y="120" width="1200" height="580" fill="url(#gVig)" pointer-events="none"/>
+<rect class="strobeWash" width="1200" height="700"/>
+<g id="hint"><circle cx="527" cy="500" r="14" fill="none" stroke="#35E0D8" stroke-width="2.5"/><circle cx="527" cy="500" r="5" fill="#35E0D8"/></g>
+</svg>
+
+      <div class="shots" id="shots" hidden role="tablist" aria-label="Kadrlar"></div>
+      <div class="bar">
+        <button class="play" id="playBtn" aria-label="Pauza">❚❚</button>
+        <input type="range" id="time" min="0" max="1439" step="1" value="1060" aria-label="Gün vaxtı">
+        <span class="t" id="timeLbl">17:40</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="toasts" id="toasts"></div>
+        <div class="app" id="app">
+          <div class="atop"><div><small>Villa</small><b id="clock">17:40</b></div><div class="wx" id="wx">🌇 8°</div></div>
+          <div class="stats mini">
+            <div><span>İçəri</span><b id="stTemp">19.6°</b></div>
+            <div><span>kW</span><b id="stUse">0.5</b></div>
+            <div><span>Günəş</span><b id="stSun" style="color:#FFD34D">0.0</b></div>
+            <div><span>Batareya</span><b id="stBat" style="color:#36D399">58%</b></div>
+          </div>
+          <div class="scenes s6" id="scenes"></div>
+          <div class="ptabs" id="ptabs">
+            <button data-p="ev" class="on"><svg class="ico"><use href="#i-home"/></svg>Ev</button>
+            <button data-p="heyet"><svg class="ico"><use href="#i-pool"/></svg>Həyət</button>
+            <button data-p="muh"><svg class="ico"><use href="#i-shield"/></svg>Mühafizə</button>
+            <button data-p="en"><svg class="ico"><use href="#i-bolt"/></svg>Enerji</button>
+          </div>
+          <div class="pane on" id="pane-ev"><div class="tiles" id="t-ev"></div></div>
+          <div class="pane" id="pane-heyet"><div class="tiles" id="t-heyet"></div><div class="facBox"><span>Fasad rəngi</span><div id="facs"></div></div></div>
+          <div class="pane" id="pane-muh"><div class="tiles" id="t-muh"></div>
+            <div class="tests">
+              <button data-test="leak"><svg class="ico"><use href="#i-drop"/></svg>Su sızması</button>
+              <button data-test="gas"><svg class="ico"><use href="#i-cloud"/></svg>Qaz sızması</button>
+              <button data-test="motion"><svg class="ico"><use href="#i-bell"/></svg>Oğru</button>
+              <button data-x="bell"><svg class="ico"><use href="#i-intercom"/></svg>Qapı zəngi</button>
+              <button data-x="outage"><svg class="ico"><use href="#i-bolt"/></svg>İşıq kəsildi</button>
+              <button data-x="rain"><svg class="ico"><use href="#i-rain"/></svg>Yağış</button>
+            </div>
+          </div>
+          <div class="pane" id="pane-en">
+            <div class="chartBox"><canvas id="chart"></canvas><div class="lg"><span><i style="background:#4C8DFF"></i>Sərfiyyat</span><span><i style="background:#FFD34D"></i>Günəş</span></div></div>
+            <div class="stats">
+              <div><span>Şəbəkədən</span><b id="stGrid">0.00 kW</b></div>
+              <div><span>Bu gün günəş</span><b id="stDay" style="color:#FFD34D">0.0 kWh</b></div>
+              <div><span>EV şarj</span><b id="stEv">—</b></div>
+              <div><span>Hovuz</span><b id="stPool" style="color:#2FD4E6">24.0°</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="mq"><div class="tr" id="mqTr">
+  <span><svg class="ico"><use href="#i-home"/></svg>Ağıllı villa</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-cam"/></svg>Video müşahidə</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-key"/></svg>Giriş nəzarəti</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-bell"/></svg>Siqnalizasiya</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-gate"/></svg>Darvaza</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-sun"/></svg>Günəş paneli</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-net"/></svg>IT infrastruktur</span><b>◆</b>
+  <span><svg class="ico"><use href="#i-tool"/></svg>Servis</span><b>◆</b>
+</div></div>
+
+<section class="sx" id="xidmet"><div class="wrap">
+  <div class="sh rv"><div><div class="n">01 / XİDMƏTLƏR</div><h2>Hamısı <em>bir yerdə.</em></h2></div></div>
+  <div class="svc2">
+    <button class="s2 spot rv" data-svc="Ağıllı ev"><span class="ib"><svg class="ico"><use href="#i-home"/></svg></span>Ağıllı ev<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Video müşahidə"><span class="ib"><svg class="ico"><use href="#i-cam"/></svg></span>Video müşahidə<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Giriş nəzarəti"><span class="ib"><svg class="ico"><use href="#i-key"/></svg></span>Giriş nəzarəti<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="GSM siqnalizasiya"><span class="ib"><svg class="ico"><use href="#i-bell"/></svg></span>Siqnalizasiya<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Darvaza avtomatikası"><span class="ib"><svg class="ico"><use href="#i-gate"/></svg></span>Darvaza və şlaqbaum<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Günəş panelləri"><span class="ib"><svg class="ico"><use href="#i-sun"/></svg></span>Günəş panelləri<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="IT infrastruktur"><span class="ib"><svg class="ico"><use href="#i-net"/></svg></span>IT infrastruktur<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Proqram təminatı"><span class="ib"><svg class="ico"><use href="#i-code"/></svg></span>Proqram təminatı<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+    <button class="s2 spot rv" data-svc="Təmir və servis"><span class="ib"><svg class="ico"><use href="#i-tool"/></svg></span>Təmir və servis<svg class="ico ar"><use href="#i-arrow"/></svg></button>
+  </div>
+</div></section>
+
+<section class="sx" id="kamera"><div class="wrap">
+  <div class="sh rv"><div><div class="n">02 / VİDEO MÜŞAHİDƏ</div><h2>Hər küncü görün.</h2></div></div>
+  <div class="cam rv">
+    <div>
+      <div class="ctabs" id="ctabs"></div>
+      <div class="recm spot"><span>TÖVSİYƏ</span><div class="big" id="recN">4</div><span id="recT">KAMERA</span><ul id="recF"></ul></div>
+    </div>
+    <div class="nvr">
+      <div class="hd"><span><b>NVR</b> · 4 KANAL · <span id="nvrObj">EV</span></span><span id="nvrClock" class="mono">—</span></div>
+      <div class="feeds" id="feeds"></div>
+      <div class="cfeat"><span><svg class="ico"><use href="#i-moon"/></svg>Gecə görmə</span><span><svg class="ico"><use href="#i-ai"/></svg>AI aşkarlama</span><span><svg class="ico"><use href="#i-cloud"/></svg>Bulud arxiv</span><span><svg class="ico"><use href="#i-phone"/></svg>Mobil baxış</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sx" id="giris"><div class="wrap">
+  <div class="sh rv"><div><div class="n">03 / GİRİŞ NƏZARƏTİ</div><h2>Kim, nə vaxt, <em>haradan.</em></h2></div></div>
+  <div class="acc">
+    <div class="prods">
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-turn"/></svg></div><b>Turnike</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-bar"/></svg></div><b>Şlaqbaum</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-intercom"/></svg></div><b>Domofon</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-card"/></svg></div><b>Kart / QR</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-finger"/></svg></div><b>Barmaq izi</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-face"/></svg></div><b>Üz tanıma</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-gate"/></svg></div><b>Darvaza</b></div>
+      <div class="pr spot rv"><div class="ib"><svg class="ico"><use href="#i-road"/></svg></div><b>Yol təhlükəsizliyi</b></div>
+    </div>
+    <div class="log rv">
+      <div class="hd">
+        <div class="t"><span class="rec"></span><b>GİRİŞ JURNALI</b> · CANLI</div>
+        <div class="gatev"><svg viewBox="0 0 96 44"><rect x="6" y="12" width="9" height="30" rx="2" fill="#2A3350"/><circle id="glight" cx="10.5" cy="8" r="4" fill="#3A4256"/><g id="arm"><rect x="13" y="20" width="80" height="5" rx="2.5" fill="#E4EAF5"/><path d="M28 20h8v5h-8zM48 20h8v5h-8zM68 20h8v5h-8z" fill="#FF4D5E"/></g></svg></div>
+      </div>
+      <div class="cnts"><div><span>Bu gün</span><b id="cIn">247</b></div><div><span>İçəridə</span><b id="cNow" style="color:var(--cyan)">86</b></div><div><span>Rədd</span><b id="cNo" style="color:var(--red)">3</b></div></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sx" id="elaqe"><div class="wrap">
+  <div class="ct2">
+    <div class="rv">
+      <div class="sh"><div class="n">04 / ƏLAQƏ</div><h2>Villanızı <em>ağıllı edək.</em></h2></div>
+      <div class="cbtn"><a class="btn p" data-wa target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn g" data-tel><svg class="ico"><use href="#i-phone"/></svg><span class="telTxt">+994 XX XXX XX XX</span></a></div>
+    </div>
+    <form class="form spot rv" id="form" novalidate>
+      <div class="fg">
+        <div class="fld" id="fName"><label>Ad</label><input name="ad" placeholder="Ad Soyad" autocomplete="name"></div>
+        <div class="fld" id="fTel"><label>Telefon</label><input name="tel" type="tel" placeholder="+994 __ ___ __ __" autocomplete="tel"></div>
+      </div>
+      <div class="fld"><label>Xidmət</label><select name="svc" id="svcSel">
+        <option>Ağıllı ev</option><option>Video müşahidə</option><option>Giriş nəzarəti</option><option>GSM siqnalizasiya</option><option>Darvaza avtomatikası</option><option>Günəş panelləri</option><option>IT infrastruktur</option><option>Proqram təminatı</option><option>Təmir və servis</option>
+      </select></div>
+      <div class="fld"><label>Obyekt</label><div class="objs" id="objs"><button type="button" class="on">Villa</button><button type="button">Mənzil</button><button type="button">Ofis</button><button type="button">Mağaza</button><button type="button">Anbar</button></div></div>
+      <button class="send" type="submit"><svg class="ico"><use href="#i-wa"/></svg>Göndər</button>
+    </form>
+  </div>
+</div></section>
+
+<footer class="ft"><div class="wrap"><a href="#" class="logo"><img src="logo-smart.webp" alt="smart systems" width="62" height="26"><span class="lgT">smartsystem.az</span></a><a href="https://smartsystem.az/">© 2026 · smartsystem.az</a></div></footer>
+
+<button class="fab camfab" data-cams type="button" aria-label="Kameraları aç"><svg class="ico"><use href="#i-cam"/></svg></button>
+<div class="pip" id="pip" hidden><canvas id="pipCv" width="480" height="300"></canvas><span class="pipN" id="pipN"></span><div class="pipB"><button data-pip="prev" aria-label="Əvvəlki kamera"><svg class="ico"><use href="#i-left"/></svg></button><button data-pip="next" aria-label="Növbəti kamera"><svg class="ico"><use href="#i-right"/></svg></button><button data-pip="open" aria-label="Böyüt"><svg class="ico"><use href="#i-grid"/></svg></button><button data-pip="close" aria-label="Bağla"><svg class="ico"><use href="#i-x"/></svg></button></div></div>
+<div class="cc" id="cc" hidden role="dialog" aria-modal="true" aria-label="Kamera mərkəzi">
+  <div class="ccH"><b><span class="rec"></span>Kamera mərkəzi</b><span id="ccClock" class="mono"></span>
+    <div class="ccV" id="ccV"><button data-v="1">1</button><button data-v="4">4</button><button data-v="8" class="on">8</button></div>
+    <button class="ccX" id="ccX" aria-label="Bağla"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="ccG v8" id="ccG"></div>
+  <div class="ccF" id="ccF">
+    <div class="ptz"><button data-z="l" aria-label="Sola"><svg class="ico"><use href="#i-left"/></svg></button><button data-z="r" aria-label="Sağa"><svg class="ico"><use href="#i-right"/></svg></button><button data-z="u" aria-label="Yuxarı"><svg class="ico"><use href="#i-up"/></svg></button><button data-z="d" aria-label="Aşağı"><svg class="ico"><use href="#i-dn"/></svg></button><button data-z="+">+</button><button data-z="-">−</button></div>
+    <button data-c="nv"><svg class="ico"><use href="#i-moon"/></svg><span>Gecə görmə</span></button>
+    <button data-c="tour"><svg class="ico"><use href="#i-eye"/></svg><span>Avto növbə</span></button>
+    <button data-c="save"><svg class="ico"><use href="#i-save"/></svg><span>Kadrı saxla</span></button>
+    <button data-c="pip"><svg class="ico"><use href="#i-pip"/></svg><span>Mini pəncərə</span></button>
+  </div>
 </div>
-<div id="shade"></div>
-<script src="scene.js?v=5"></script><script>document.getElementById('wab').href='https://wa.me/'+(window.SS_CONFIG?SS_CONFIG.WA:'994509999697')+'?text='+encodeURIComponent('Salam! Ağıllı villa demosundan yazıram, qiymət barədə məlumat istəyirəm.')</script><script src="app.js?v=5"></script>
+<a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+<script src="villa6.js?v=6"></script>
+<script src="plus.js?v=6"></script>
+<script src="site.js"></script>
 </body>
 </html>
