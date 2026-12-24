@@ -1,15 +1,15 @@
 [
  {
-  "slug": "sensorlu-acarlar",
-  "name": "Sensorlu elektrik açarları",
-  "desc": "Toxunuşla işləyən açar, rozetka və yuvalar. Bir seriya, dörd rəng: divarda hər şey eyni üslubda görünür.",
-  "art": "switch:2"
- },
- {
   "slug": "idareetme-modullari",
   "name": "Ağıllı ev modulları",
   "desc": "Şitdə quraşdırılan aktuatorlar, server və qida blokları. Ağıllı evin işini görən hissə buradır.",
   "art": "din:12|EL1-SA-12M"
+ },
+ {
+  "slug": "sensorlu-acarlar",
+  "name": "Sensorlu elektrik açarları",
+  "desc": "Toxunuşla işləyən açar, rozetka və yuvalar. Bir seriya, dörd rəng: divarda hər şey eyni üslubda görünür.",
+  "art": "switch:2"
  },
  {
   "slug": "sensorlar",

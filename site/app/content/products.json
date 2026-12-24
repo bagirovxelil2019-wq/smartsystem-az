@@ -1,5 +1,691 @@
 [
  {
+  "slug": "merkezi-server-el1-s-44m",
+  "cat": "idareetme-modullari",
+  "name": "Mərkəzi server (kontroller)",
+  "model": "EL1-S-44M",
+  "art": "din:6|EL1-S-44M",
+  "img": "/images/products/merkezi-server-el1-s-44m-1.webp",
+  "short": "Bütün modulları birləşdirən \"beyin\": ssenarilər və uzaqdan idarə buradadır.",
+  "desc": "Ağıllı evin mərkəzi qurğusu. Modullardan və sensorlardan məlumat alır, ssenariləri işlədir, telefondan idarəni təmin edir. Daxili saatı olduğu üçün vaxta bağlı rejimlər də buradan işləyir.",
+  "spec": [
+   [
+    "Əməliyyat sistemi",
+    "Linux"
+   ],
+   [
+    "Operativ yaddaş",
+    "1 GB"
+   ],
+   [
+    "Yaddaş",
+    "8 GB eMMC"
+   ],
+   [
+    "Şəbəkə",
+    "Ethernet 10/100 Mbps"
+   ],
+   [
+    "Sensor girişi",
+    "5"
+   ],
+   [
+    "USB",
+    "3"
+   ],
+   [
+    "Protokollar",
+    "MODBUS, TCP/IP, MQTT, HTTPS"
+   ],
+   [
+    "Qida",
+    "12 V DC"
+   ],
+   [
+    "Ölçü",
+    "107.5 × 89.5 × 60.5 mm, 6 modul"
+   ],
+   [
+    "Çəki",
+    "250 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": [
+   "/images/products/merkezi-server-el1-s-44m-2.webp"
+  ]
+ },
+ {
+  "slug": "kommutasiya-aktuatoru-12-kanal",
+  "cat": "idareetme-modullari",
+  "name": "İşıq (kommutasiya) aktuatoru, 12 kanal",
+  "model": "EL1-SA-12M",
+  "art": "din:12|EL1-SA-12M",
+  "img": "/images/products/kommutasiya-aktuatoru-12-kanal-1.webp",
+  "short": "12 işıq və ya elektrik xəttini bir moduldan qoşub söndürür.",
+  "desc": "Şitdə quraşdırılan rele modulu: 12 ayrı xətt, hər biri 10 A-a qədər. 12 düymə girişinə əlavə olaraq 4 ssenari girişi var, yəni \"evdən çıxıram\" kimi rejimi adi düyməyə də bağlamaq olur.",
+  "spec": [
+   [
+    "Çıxış",
+    "12 kanal, NA quru kontakt"
+   ],
+   [
+    "Kanal üzrə yük",
+    "10 A, 250 V AC (rezistiv)"
+   ],
+   [
+    "Giriş",
+    "16 (12 düymə + 4 ssenari)"
+   ],
+   [
+    "Qida",
+    "12 V DC, 500 mA"
+   ],
+   [
+    "Açıq kontaktın izolyasiya gərginliyi",
+    "750 V"
+   ],
+   [
+    "Rabitə",
+    "MODBUS"
+   ],
+   [
+    "Qoşulma klemması",
+    "maks. 2.5 / 1.5 mm²"
+   ],
+   [
+    "Ölçü",
+    "107 × 87 × 59 mm, 9 modul"
+   ],
+   [
+    "Çəki",
+    "335 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": [
+   "/images/products/kommutasiya-aktuatoru-12-kanal-2.webp"
+  ]
+ },
+ {
+  "slug": "kommutasiya-aktuatoru-8-kanal",
+  "cat": "idareetme-modullari",
+  "name": "İşıq (kommutasiya) aktuatoru, 8 kanal",
+  "model": "EL1-SA-88M",
+  "art": "din:8|EL1-SA-88M",
+  "img": "/images/products/kommutasiya-aktuatoru-8-kanal-1.webp",
+  "short": "Mənzil və kiçik obyektlər üçün 8 xətli rele modulu.",
+  "desc": "8 işıq və ya elektrik xəttinin idarəsi üçün kompakt həll. Hər kanalın öz düymə girişi var. Az xətli mənzillərdə 12 kanallı modula artıq pul verməmək üçün seçilir.",
+  "spec": [
+   [
+    "Çıxış",
+    "8 kanal, NA quru kontakt"
+   ],
+   [
+    "Kanal üzrə yük",
+    "7 A, 250 V AC (rezistiv)"
+   ],
+   [
+    "Giriş",
+    "8 düymə"
+   ],
+   [
+    "Qida",
+    "12 V DC, 500 mA"
+   ],
+   [
+    "Açıq kontaktın izolyasiya gərginliyi",
+    "750 V"
+   ],
+   [
+    "Rabitə",
+    "MODBUS"
+   ],
+   [
+    "Qoşulma klemması",
+    "maks. 2.5 / 1.5 mm²"
+   ],
+   [
+    "Ölçü",
+    "107 × 87 × 59 mm, 9 modul"
+   ],
+   [
+    "Çəki",
+    "330 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": [
+   "/images/products/kommutasiya-aktuatoru-8-kanal-2.webp"
+  ]
+ },
+ {
+  "slug": "perde-aktuatoru-4-kanal",
+  "cat": "idareetme-modullari",
+  "name": "Pərdə aktuatoru, 4 kanal",
+  "model": "EL1-CA-44M",
+  "art": "din:4|EL1-CA-44M",
+  "img": "/images/products/perde-aktuatoru-4-kanal-1.webp",
+  "short": "4 pərdəyə qədər olan mənzillər üçün modul.",
+  "desc": "Mənzil ölçüsündə pərdə idarəsi: 4 motor, hər biri üçün açma və bağlama relesi. Az enerji çəkir, 9 modulluq yer tutur.",
+  "spec": [
+   [
+    "Çıxış",
+    "4 kanal, hər birində 2 rele"
+   ],
+   [
+    "Kanal üzrə yük",
+    "7 A, 250 V AC (rezistiv)"
+   ],
+   [
+    "Giriş",
+    "4 düymə"
+   ],
+   [
+    "Qida",
+    "12 V DC, 260 mA"
+   ],
+   [
+    "Açıq kontaktın izolyasiya gərginliyi",
+    "750 V"
+   ],
+   [
+    "Rabitə",
+    "MODBUS"
+   ],
+   [
+    "Qoşulma klemması",
+    "maks. 2.5 / 1.5 mm²"
+   ],
+   [
+    "Ölçü",
+    "107 × 87 × 59 mm, 9 modul"
+   ],
+   [
+    "Çəki",
+    "335 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": [
+   "/images/products/perde-aktuatoru-4-kanal-2.webp"
+  ]
+ },
+ {
+  "slug": "perde-aktuatoru-6-kanal",
+  "cat": "idareetme-modullari",
+  "name": "Pərdə aktuatoru, 6 kanal",
+  "model": "EL1-CA-66M",
+  "art": "din:6|EL1-CA-66M",
+  "img": "/images/products/perde-aktuatoru-6-kanal-1.webp",
+  "short": "6 motorlu pərdə və ya jalüzün mərkəzi idarəsi.",
+  "desc": "Hər kanalda iki rele var: biri açmaq, biri bağlamaq üçün. 6 pərdəni ayrıca, qrup halında və ya ssenari ilə idarə etmək olur, məsələn \"kino\" rejimində hamısı birdən bağlanır.",
+  "spec": [
+   [
+    "Çıxış",
+    "6 kanal, hər birində 2 rele"
+   ],
+   [
+    "Kanal üzrə yük",
+    "10 A, 250 V AC (rezistiv)"
+   ],
+   [
+    "Giriş",
+    "10 (6 düymə + 4 ssenari)"
+   ],
+   [
+    "Qida",
+    "12 V DC, 500 mA"
+   ],
+   [
+    "Açıq kontaktın izolyasiya gərginliyi",
+    "750 V"
+   ],
+   [
+    "Rabitə",
+    "MODBUS"
+   ],
+   [
+    "Qoşulma klemması",
+    "maks. 2.5 / 1.5 mm²"
+   ],
+   [
+    "Ölçü",
+    "107 × 87 × 59 mm, 9 modul"
+   ],
+   [
+    "Çəki",
+    "335 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": [
+   "/images/products/perde-aktuatoru-6-kanal-2.webp"
+  ]
+ },
+ {
+  "slug": "universal-aktuator-12-kanal",
+  "cat": "idareetme-modullari",
+  "name": "Universal aktuator, 12 kanal",
+  "model": "EL1-UA-12M",
+  "art": "din:12|EL1-UA-12M",
+  "img": "/images/products/universal-aktuator-12-kanal-1.webp",
+  "short": "İşıq və istiliyi bir moduldan idarə edir: 6 düymə və 6 termostat girişi.",
+  "desc": "İşıqlandırma və isitmə üçün ayrı-ayrı modul almaq istəməyənlər üçün. 6 düymə, 6 termostat və 4 ssenari girişi var, çıxışlar isə işıq xəttinə də, radiator və ya döşəmə istiliyi klapanına da verilə bilər.",
+  "spec": [
+   [
+    "Çıxış",
+    "12 kanal, NA quru kontakt"
+   ],
+   [
+    "Kanal üzrə yük",
+    "10 A, 250 V AC (rezistiv)"
+   ],
+   [
+    "Giriş",
+    "16 (6 düymə + 6 termostat + 4 ssenari)"
+   ],
+   [
+    "Qida",
+    "12 V DC, 500 mA"
+   ],
+   [
+    "Rütubət",
+    "maks. 80 %"
+   ],
+   [
+    "Açıq kontaktın izolyasiya gərginliyi",
+    "750 V"
+   ],
+   [
+    "Rabitə",
+    "MODBUS"
+   ],
+   [
+    "Qoşulma klemması",
+    "maks. 2.5 / 1.5 mm²"
+   ],
+   [
+    "Ölçü",
+    "107 × 87 × 59 mm, 9 modul"
+   ],
+   [
+    "Çəki",
+    "330 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": [
+   "/images/products/universal-aktuator-12-kanal-2.webp"
+  ]
+ },
+ {
+  "slug": "siqnalizasiya-aktuatoru-12-kanal",
+  "cat": "idareetme-modullari",
+  "name": "Siqnalizasiya aktuatoru, 12 kanal",
+  "model": "EL1-AA-12M",
+  "art": "din:12|EL1-AA-12M",
+  "img": "/images/products/siqnalizasiya-aktuatoru-12-kanal-1.webp",
+  "short": "12 sensoru bir yerə yığır və həyəcan zamanı lazımi xətti işə salır.",
+  "desc": "Hərəkət, qapı, tüstü, qaz və su sensorlarını qoşmaq üçün modul. 12 detektor girişi və GSM idarəetmə panelinin statusu üçün 4 giriş var. Sensor işə düşəndə modul sirenanı, işığı və ya klapanı özü idarə edə bilir.",
+  "spec": [
+   [
+    "Çıxış",
+    "12 kanal, NO quru kontakt"
+   ],
+   [
+    "Kanal üzrə yük",
+    "10 A, 250 V AC (rezistiv)"
+   ],
+   [
+    "Giriş",
+    "16 (12 detektor + 4 GSM status)"
+   ],
+   [
+    "Qida",
+    "12 V DC, 520 mA"
+   ],
+   [
+    "Açıq kontaktın izolyasiya gərginliyi",
+    "750 V"
+   ],
+   [
+    "Rabitə",
+    "MODBUS"
+   ],
+   [
+    "Qoşulma klemması",
+    "maks. 2.5 / 1.5 mm²"
+   ],
+   [
+    "Ölçü",
+    "158 × 87 × 59 mm, 9 modul"
+   ],
+   [
+    "Çəki",
+    "335 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": []
+ },
+ {
+  "slug": "reqemsal-termostat",
+  "cat": "idareetme-modullari",
+  "name": "Rəqəmsal termostat",
+  "model": "EL1-TR-20W",
+  "art": "thermo",
+  "img": "/images/products/reqemsal-termostat-1.webp",
+  "short": "Otaq və döşəmə temperaturunu həftəlik qrafiklə saxlayır.",
+  "desc": "Daxili otaq sensoru var, döşəmə istiliyi üçün kənar sensor da qoşulur. İş günləri və həftəsonu üçün ayrı qrafik qurulur: siz evdə olmayanda isitmə boşuna işləmir.",
+  "spec": [
+   [
+    "Qida",
+    "220 V AC"
+   ],
+   [
+    "Sensor",
+    "daxili otaq sensoru + kənar döşəmə sensoru girişi"
+   ],
+   [
+    "Rejim",
+    "əl ilə və ya həftəlik 5+2 / 7 gün"
+   ],
+   [
+    "Ekran",
+    "real və təyin olunmuş temperatur, °C / °F"
+   ],
+   [
+    "Rabitə",
+    "EL-BUS / MBUS"
+   ],
+   [
+    "Ölçü",
+    "86 × 86 × 13.3 mm"
+   ],
+   [
+    "Çəki",
+    "110 q"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": []
+ },
+ {
+  "slug": "led-dimmer-aktuatoru",
+  "cat": "idareetme-modullari",
+  "name": "LED dimmer aktuatoru",
+  "model": "EL1-DH-40MH / EL1-DA-88M",
+  "art": "din:4|EL1-DH-40MH",
+  "img": "/images/products/led-dimmer-aktuatoru-1.webp",
+  "short": "İşığın parlaqlığını tənzimləyir: 4 və 8 kanallı variant.",
+  "desc": "Dimmerlənən lampaların parlaqlığını düymədən, paneldən və ya ssenaridən dəyişmək üçün. EL1-DH-40MH 4 kanallı, EL1-DA-88M isə 8 kanallı modeldir.\n\nLampaların dimmerlənən olması şərtdir: adi LED titrəyə bilər.",
+  "spec": [
+   [
+    "Çıxış",
+    "4 × 400 W və ya 8 × 400 W, AC"
+   ],
+   [
+    "Giriş",
+    "4 və ya 8 quru kontakt"
+   ],
+   [
+    "Qida",
+    "230 V AC, 50/60 Hz"
+   ],
+   [
+    "Rabitə",
+    "EL-BUS / MBUS"
+   ],
+   [
+    "Ölçü",
+    "107 × 87 × 59 mm (4 kanal), 158 × 87 × 59 mm (8 kanal)"
+   ],
+   [
+    "Çəki",
+    "140 q / 280 q"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715), paylayıcı şit"
+   ],
+   [
+    "Mühafizə dərəcəsi",
+    "IP20 (qurğu), IP40 (şitdə)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": []
+ },
+ {
+  "slug": "audio-seslendirici",
+  "cat": "idareetme-modullari",
+  "name": "Audio səsləndirici",
+  "model": "EL1-MA-01B",
+  "art": "box:AUDIO",
+  "img": "/images/products/audio-seslendirici-1.webp",
+  "short": "Musiqi və bildirişləri ağıllı ev sisteminə qoşan media modulu.",
+  "desc": "Səs sistemini ağıllı ev ssenarilərinə bağlayır: səhər rejimində musiqi, qapı zəngində səsli bildiriş. Şəbəkəyə RJ45 ilə, səs gücləndiricisinə 3.5 mm çıxışla qoşulur.",
+  "spec": [
+   [
+    "Prosessor",
+    "4 nüvə, 1.2 GHz"
+   ],
+   [
+    "Operativ yaddaş",
+    "1 GB"
+   ],
+   [
+    "Çıxışlar",
+    "audio 3.5 mm, HDMI 1080p"
+   ],
+   [
+    "Şəbəkə",
+    "Ethernet 10/100 Mbps"
+   ],
+   [
+    "Portlar",
+    "4 USB, 1 micro USB, micro SD"
+   ],
+   [
+    "Qida",
+    "12 V DC, 2 A"
+   ],
+   [
+    "Ölçü",
+    "94 × 63 × 30 mm"
+   ],
+   [
+    "Çəki",
+    "95 q"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+55 °C"
+   ],
+   [
+    "Saxlanma temperaturu",
+    "-30…+70 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": []
+ },
+ {
+  "slug": "qida-bloku-el1-ps",
+  "cat": "idareetme-modullari",
+  "name": "Qida bloku, 12 V və 24 V",
+  "model": "EL1-PS-4/12M, 2/24M, 7/12M, 4/24M",
+  "art": "din:2|EL1-PS",
+  "img": "/images/products/qida-bloku-el1-ps-1.webp",
+  "short": "Ağıllı ev modulları üçün sabit cərəyan mənbəyi, 54 W-dan 100 W-a qədər.",
+  "desc": "Aktuator, server və sensorların qidalanması üçün DIN reykalı blok. Artıq yüklənmə və artıq gərginlikdən qorunur, səbəb aradan qalxanda özü bərpa olunur.\n\nDörd variant var: 12 V / 4.5 A, 24 V / 2.5 A, 12 V / 7.5 A və 24 V / 4.2 A. Hansının lazım olduğu modulların sayından asılıdır, layihədə hesablayırıq.",
+  "spec": [
+   [
+    "Giriş",
+    "88–264 V AC, 47–63 Hz"
+   ],
+   [
+    "Çıxış",
+    "12 V və ya 24 V DC"
+   ],
+   [
+    "Güc",
+    "54 / 60 / 90 / 100.8 W"
+   ],
+   [
+    "Effektivlik",
+    "82–89 %"
+   ],
+   [
+    "Qoruma",
+    "artıq yüklənmə, artıq gərginlik"
+   ],
+   [
+    "Standartlar",
+    "UL60950-1, EN60950-1, EN50178"
+   ],
+   [
+    "Montaj",
+    "DIN reyka (EN 60715)"
+   ],
+   [
+    "İşləmə temperaturu",
+    "-20…+60 °C"
+   ]
+  ],
+  "on": 1,
+  "imgs": []
+ },
+ {
   "slug": "sensorlu-elektrik-acari-1-duyme",
   "cat": "sensorlu-acarlar",
   "name": "Sensorlu elektrik açarı, 1 düymə",
@@ -264,692 +950,6 @@
    [
     "Rənglər",
     "ağ, qara, boz, qızılı"
-   ]
-  ],
-  "on": 1,
-  "imgs": []
- },
- {
-  "slug": "kommutasiya-aktuatoru-12-kanal",
-  "cat": "idareetme-modullari",
-  "name": "Kommutasiya aktuatoru, 12 kanal",
-  "model": "EL1-SA-12M",
-  "art": "din:12|EL1-SA-12M",
-  "img": "/images/products/kommutasiya-aktuatoru-12-kanal-1.webp",
-  "short": "12 işıq və ya elektrik xəttini bir moduldan qoşub söndürür.",
-  "desc": "Şitdə quraşdırılan rele modulu: 12 ayrı xətt, hər biri 10 A-a qədər. 12 düymə girişinə əlavə olaraq 4 ssenari girişi var, yəni \"evdən çıxıram\" kimi rejimi adi düyməyə də bağlamaq olur.",
-  "spec": [
-   [
-    "Çıxış",
-    "12 kanal, NA quru kontakt"
-   ],
-   [
-    "Kanal üzrə yük",
-    "10 A, 250 V AC (rezistiv)"
-   ],
-   [
-    "Giriş",
-    "16 (12 düymə + 4 ssenari)"
-   ],
-   [
-    "Qida",
-    "12 V DC, 500 mA"
-   ],
-   [
-    "Açıq kontaktın izolyasiya gərginliyi",
-    "750 V"
-   ],
-   [
-    "Rabitə",
-    "MODBUS"
-   ],
-   [
-    "Qoşulma klemması",
-    "maks. 2.5 / 1.5 mm²"
-   ],
-   [
-    "Ölçü",
-    "107 × 87 × 59 mm, 9 modul"
-   ],
-   [
-    "Çəki",
-    "335 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": [
-   "/images/products/kommutasiya-aktuatoru-12-kanal-2.webp"
-  ]
- },
- {
-  "slug": "kommutasiya-aktuatoru-8-kanal",
-  "cat": "idareetme-modullari",
-  "name": "Kommutasiya aktuatoru, 8 kanal",
-  "model": "EL1-SA-88M",
-  "art": "din:8|EL1-SA-88M",
-  "img": "/images/products/kommutasiya-aktuatoru-8-kanal-1.webp",
-  "short": "Mənzil və kiçik obyektlər üçün 8 xətli rele modulu.",
-  "desc": "8 işıq və ya elektrik xəttinin idarəsi üçün kompakt həll. Hər kanalın öz düymə girişi var. Az xətli mənzillərdə 12 kanallı modula artıq pul verməmək üçün seçilir.",
-  "spec": [
-   [
-    "Çıxış",
-    "8 kanal, NA quru kontakt"
-   ],
-   [
-    "Kanal üzrə yük",
-    "7 A, 250 V AC (rezistiv)"
-   ],
-   [
-    "Giriş",
-    "8 düymə"
-   ],
-   [
-    "Qida",
-    "12 V DC, 500 mA"
-   ],
-   [
-    "Açıq kontaktın izolyasiya gərginliyi",
-    "750 V"
-   ],
-   [
-    "Rabitə",
-    "MODBUS"
-   ],
-   [
-    "Qoşulma klemması",
-    "maks. 2.5 / 1.5 mm²"
-   ],
-   [
-    "Ölçü",
-    "107 × 87 × 59 mm, 9 modul"
-   ],
-   [
-    "Çəki",
-    "330 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": [
-   "/images/products/kommutasiya-aktuatoru-8-kanal-2.webp"
-  ]
- },
- {
-  "slug": "universal-aktuator-12-kanal",
-  "cat": "idareetme-modullari",
-  "name": "Universal aktuator, 12 kanal",
-  "model": "EL1-UA-12M",
-  "art": "din:12|EL1-UA-12M",
-  "img": "/images/products/universal-aktuator-12-kanal-1.webp",
-  "short": "İşıq və istiliyi bir moduldan idarə edir: 6 düymə və 6 termostat girişi.",
-  "desc": "İşıqlandırma və isitmə üçün ayrı-ayrı modul almaq istəməyənlər üçün. 6 düymə, 6 termostat və 4 ssenari girişi var, çıxışlar isə işıq xəttinə də, radiator və ya döşəmə istiliyi klapanına da verilə bilər.",
-  "spec": [
-   [
-    "Çıxış",
-    "12 kanal, NA quru kontakt"
-   ],
-   [
-    "Kanal üzrə yük",
-    "10 A, 250 V AC (rezistiv)"
-   ],
-   [
-    "Giriş",
-    "16 (6 düymə + 6 termostat + 4 ssenari)"
-   ],
-   [
-    "Qida",
-    "12 V DC, 500 mA"
-   ],
-   [
-    "Rütubət",
-    "maks. 80 %"
-   ],
-   [
-    "Açıq kontaktın izolyasiya gərginliyi",
-    "750 V"
-   ],
-   [
-    "Rabitə",
-    "MODBUS"
-   ],
-   [
-    "Qoşulma klemması",
-    "maks. 2.5 / 1.5 mm²"
-   ],
-   [
-    "Ölçü",
-    "107 × 87 × 59 mm, 9 modul"
-   ],
-   [
-    "Çəki",
-    "330 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": [
-   "/images/products/universal-aktuator-12-kanal-2.webp"
-  ]
- },
- {
-  "slug": "perde-aktuatoru-6-kanal",
-  "cat": "idareetme-modullari",
-  "name": "Pərdə aktuatoru, 6 kanal",
-  "model": "EL1-CA-66M",
-  "art": "din:6|EL1-CA-66M",
-  "img": "/images/products/perde-aktuatoru-6-kanal-1.webp",
-  "short": "6 motorlu pərdə və ya jalüzün mərkəzi idarəsi.",
-  "desc": "Hər kanalda iki rele var: biri açmaq, biri bağlamaq üçün. 6 pərdəni ayrıca, qrup halında və ya ssenari ilə idarə etmək olur, məsələn \"kino\" rejimində hamısı birdən bağlanır.",
-  "spec": [
-   [
-    "Çıxış",
-    "6 kanal, hər birində 2 rele"
-   ],
-   [
-    "Kanal üzrə yük",
-    "10 A, 250 V AC (rezistiv)"
-   ],
-   [
-    "Giriş",
-    "10 (6 düymə + 4 ssenari)"
-   ],
-   [
-    "Qida",
-    "12 V DC, 500 mA"
-   ],
-   [
-    "Açıq kontaktın izolyasiya gərginliyi",
-    "750 V"
-   ],
-   [
-    "Rabitə",
-    "MODBUS"
-   ],
-   [
-    "Qoşulma klemması",
-    "maks. 2.5 / 1.5 mm²"
-   ],
-   [
-    "Ölçü",
-    "107 × 87 × 59 mm, 9 modul"
-   ],
-   [
-    "Çəki",
-    "335 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": [
-   "/images/products/perde-aktuatoru-6-kanal-2.webp"
-  ]
- },
- {
-  "slug": "perde-aktuatoru-4-kanal",
-  "cat": "idareetme-modullari",
-  "name": "Pərdə aktuatoru, 4 kanal",
-  "model": "EL1-CA-44M",
-  "art": "din:4|EL1-CA-44M",
-  "img": "/images/products/perde-aktuatoru-4-kanal-1.webp",
-  "short": "4 pərdəyə qədər olan mənzillər üçün modul.",
-  "desc": "Mənzil ölçüsündə pərdə idarəsi: 4 motor, hər biri üçün açma və bağlama relesi. Az enerji çəkir, 9 modulluq yer tutur.",
-  "spec": [
-   [
-    "Çıxış",
-    "4 kanal, hər birində 2 rele"
-   ],
-   [
-    "Kanal üzrə yük",
-    "7 A, 250 V AC (rezistiv)"
-   ],
-   [
-    "Giriş",
-    "4 düymə"
-   ],
-   [
-    "Qida",
-    "12 V DC, 260 mA"
-   ],
-   [
-    "Açıq kontaktın izolyasiya gərginliyi",
-    "750 V"
-   ],
-   [
-    "Rabitə",
-    "MODBUS"
-   ],
-   [
-    "Qoşulma klemması",
-    "maks. 2.5 / 1.5 mm²"
-   ],
-   [
-    "Ölçü",
-    "107 × 87 × 59 mm, 9 modul"
-   ],
-   [
-    "Çəki",
-    "335 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": [
-   "/images/products/perde-aktuatoru-4-kanal-2.webp"
-  ]
- },
- {
-  "slug": "siqnalizasiya-aktuatoru-12-kanal",
-  "cat": "idareetme-modullari",
-  "name": "Siqnalizasiya aktuatoru, 12 kanal",
-  "model": "EL1-AA-12M",
-  "art": "din:12|EL1-AA-12M",
-  "img": "/images/products/siqnalizasiya-aktuatoru-12-kanal-1.webp",
-  "short": "12 sensoru bir yerə yığır və həyəcan zamanı lazımi xətti işə salır.",
-  "desc": "Hərəkət, qapı, tüstü, qaz və su sensorlarını qoşmaq üçün modul. 12 detektor girişi və GSM idarəetmə panelinin statusu üçün 4 giriş var. Sensor işə düşəndə modul sirenanı, işığı və ya klapanı özü idarə edə bilir.",
-  "spec": [
-   [
-    "Çıxış",
-    "12 kanal, NO quru kontakt"
-   ],
-   [
-    "Kanal üzrə yük",
-    "10 A, 250 V AC (rezistiv)"
-   ],
-   [
-    "Giriş",
-    "16 (12 detektor + 4 GSM status)"
-   ],
-   [
-    "Qida",
-    "12 V DC, 520 mA"
-   ],
-   [
-    "Açıq kontaktın izolyasiya gərginliyi",
-    "750 V"
-   ],
-   [
-    "Rabitə",
-    "MODBUS"
-   ],
-   [
-    "Qoşulma klemması",
-    "maks. 2.5 / 1.5 mm²"
-   ],
-   [
-    "Ölçü",
-    "158 × 87 × 59 mm, 9 modul"
-   ],
-   [
-    "Çəki",
-    "335 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": []
- },
- {
-  "slug": "led-dimmer-aktuatoru",
-  "cat": "idareetme-modullari",
-  "name": "LED dimmer aktuatoru",
-  "model": "EL1-DH-40MH / EL1-DA-88M",
-  "art": "din:4|EL1-DH-40MH",
-  "img": "/images/products/led-dimmer-aktuatoru-1.webp",
-  "short": "İşığın parlaqlığını tənzimləyir: 4 və 8 kanallı variant.",
-  "desc": "Dimmerlənən lampaların parlaqlığını düymədən, paneldən və ya ssenaridən dəyişmək üçün. EL1-DH-40MH 4 kanallı, EL1-DA-88M isə 8 kanallı modeldir.\n\nLampaların dimmerlənən olması şərtdir: adi LED titrəyə bilər.",
-  "spec": [
-   [
-    "Çıxış",
-    "4 × 400 W və ya 8 × 400 W, AC"
-   ],
-   [
-    "Giriş",
-    "4 və ya 8 quru kontakt"
-   ],
-   [
-    "Qida",
-    "230 V AC, 50/60 Hz"
-   ],
-   [
-    "Rabitə",
-    "EL-BUS / MBUS"
-   ],
-   [
-    "Ölçü",
-    "107 × 87 × 59 mm (4 kanal), 158 × 87 × 59 mm (8 kanal)"
-   ],
-   [
-    "Çəki",
-    "140 q / 280 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": []
- },
- {
-  "slug": "reqemsal-termostat",
-  "cat": "idareetme-modullari",
-  "name": "Rəqəmsal termostat",
-  "model": "EL1-TR-20W",
-  "art": "thermo",
-  "img": "/images/products/reqemsal-termostat-1.webp",
-  "short": "Otaq və döşəmə temperaturunu həftəlik qrafiklə saxlayır.",
-  "desc": "Daxili otaq sensoru var, döşəmə istiliyi üçün kənar sensor da qoşulur. İş günləri və həftəsonu üçün ayrı qrafik qurulur: siz evdə olmayanda isitmə boşuna işləmir.",
-  "spec": [
-   [
-    "Qida",
-    "220 V AC"
-   ],
-   [
-    "Sensor",
-    "daxili otaq sensoru + kənar döşəmə sensoru girişi"
-   ],
-   [
-    "Rejim",
-    "əl ilə və ya həftəlik 5+2 / 7 gün"
-   ],
-   [
-    "Ekran",
-    "real və təyin olunmuş temperatur, °C / °F"
-   ],
-   [
-    "Rabitə",
-    "EL-BUS / MBUS"
-   ],
-   [
-    "Ölçü",
-    "86 × 86 × 13.3 mm"
-   ],
-   [
-    "Çəki",
-    "110 q"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": []
- },
- {
-  "slug": "audio-seslendirici",
-  "cat": "idareetme-modullari",
-  "name": "Audio səsləndirici",
-  "model": "EL1-MA-01B",
-  "art": "box:AUDIO",
-  "img": "/images/products/audio-seslendirici-1.webp",
-  "short": "Musiqi və bildirişləri ağıllı ev sisteminə qoşan media modulu.",
-  "desc": "Səs sistemini ağıllı ev ssenarilərinə bağlayır: səhər rejimində musiqi, qapı zəngində səsli bildiriş. Şəbəkəyə RJ45 ilə, səs gücləndiricisinə 3.5 mm çıxışla qoşulur.",
-  "spec": [
-   [
-    "Prosessor",
-    "4 nüvə, 1.2 GHz"
-   ],
-   [
-    "Operativ yaddaş",
-    "1 GB"
-   ],
-   [
-    "Çıxışlar",
-    "audio 3.5 mm, HDMI 1080p"
-   ],
-   [
-    "Şəbəkə",
-    "Ethernet 10/100 Mbps"
-   ],
-   [
-    "Portlar",
-    "4 USB, 1 micro USB, micro SD"
-   ],
-   [
-    "Qida",
-    "12 V DC, 2 A"
-   ],
-   [
-    "Ölçü",
-    "94 × 63 × 30 mm"
-   ],
-   [
-    "Çəki",
-    "95 q"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": []
- },
- {
-  "slug": "merkezi-server-el1-s-44m",
-  "cat": "idareetme-modullari",
-  "name": "Mərkəzi server (kontroller)",
-  "model": "EL1-S-44M",
-  "art": "din:6|EL1-S-44M",
-  "img": "/images/products/merkezi-server-el1-s-44m-1.webp",
-  "short": "Bütün modulları birləşdirən \"beyin\": ssenarilər və uzaqdan idarə buradadır.",
-  "desc": "Ağıllı evin mərkəzi qurğusu. Modullardan və sensorlardan məlumat alır, ssenariləri işlədir, telefondan idarəni təmin edir. Daxili saatı olduğu üçün vaxta bağlı rejimlər də buradan işləyir.",
-  "spec": [
-   [
-    "Əməliyyat sistemi",
-    "Linux"
-   ],
-   [
-    "Operativ yaddaş",
-    "1 GB"
-   ],
-   [
-    "Yaddaş",
-    "8 GB eMMC"
-   ],
-   [
-    "Şəbəkə",
-    "Ethernet 10/100 Mbps"
-   ],
-   [
-    "Sensor girişi",
-    "5"
-   ],
-   [
-    "USB",
-    "3"
-   ],
-   [
-    "Protokollar",
-    "MODBUS, TCP/IP, MQTT, HTTPS"
-   ],
-   [
-    "Qida",
-    "12 V DC"
-   ],
-   [
-    "Ölçü",
-    "107.5 × 89.5 × 60.5 mm, 6 modul"
-   ],
-   [
-    "Çəki",
-    "250 q"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715), paylayıcı şit"
-   ],
-   [
-    "Mühafizə dərəcəsi",
-    "IP20 (qurğu), IP40 (şitdə)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+55 °C"
-   ],
-   [
-    "Saxlanma temperaturu",
-    "-30…+70 °C"
-   ]
-  ],
-  "on": 1,
-  "imgs": [
-   "/images/products/merkezi-server-el1-s-44m-2.webp"
-  ]
- },
- {
-  "slug": "qida-bloku-el1-ps",
-  "cat": "idareetme-modullari",
-  "name": "Qida bloku, 12 V və 24 V",
-  "model": "EL1-PS-4/12M, 2/24M, 7/12M, 4/24M",
-  "art": "din:2|EL1-PS",
-  "img": "/images/products/qida-bloku-el1-ps-1.webp",
-  "short": "Ağıllı ev modulları üçün sabit cərəyan mənbəyi, 54 W-dan 100 W-a qədər.",
-  "desc": "Aktuator, server və sensorların qidalanması üçün DIN reykalı blok. Artıq yüklənmə və artıq gərginlikdən qorunur, səbəb aradan qalxanda özü bərpa olunur.\n\nDörd variant var: 12 V / 4.5 A, 24 V / 2.5 A, 12 V / 7.5 A və 24 V / 4.2 A. Hansının lazım olduğu modulların sayından asılıdır, layihədə hesablayırıq.",
-  "spec": [
-   [
-    "Giriş",
-    "88–264 V AC, 47–63 Hz"
-   ],
-   [
-    "Çıxış",
-    "12 V və ya 24 V DC"
-   ],
-   [
-    "Güc",
-    "54 / 60 / 90 / 100.8 W"
-   ],
-   [
-    "Effektivlik",
-    "82–89 %"
-   ],
-   [
-    "Qoruma",
-    "artıq yüklənmə, artıq gərginlik"
-   ],
-   [
-    "Standartlar",
-    "UL60950-1, EN60950-1, EN50178"
-   ],
-   [
-    "Montaj",
-    "DIN reyka (EN 60715)"
-   ],
-   [
-    "İşləmə temperaturu",
-    "-20…+60 °C"
    ]
   ],
   "on": 1,

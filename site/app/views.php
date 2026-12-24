@@ -22,7 +22,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-cache');
     /* köhnə statik saytı yaddaşında saxlayan brauzerlər yenisini görsün deyə bir dəfəlik (yanvarın ortasına kimi) */
     if (!isset($_COOKIE['ss_c']) && time() < 1800000000 && !headers_sent()) { header('Clear-Site-Data: "cache"'); setcookie('ss_c', '1', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'secure' => true, 'httponly' => true]); }
-    $v = '13';
+    $v = '14';
     ?><!DOCTYPE html>
 <html lang="az">
 <head><meta charset="utf-8">
@@ -43,7 +43,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
 </head>
 <body>
 <a class="skip" href="#esas">Məzmuna keç</a>
-<div class="topbar"><div class="wrap"><span class="tb-dealer">ELSMART qurğularının quraşdırılması, 3 il zəmanət və servis</span><a href="<?= tel() ?>"><?= ic('phone') . e(cfg('phone')) ?></a><a class="tb-mail" href="mailto:<?= e(cfg('email')) ?>"><?= ic('mail') . e(cfg('email')) ?></a></div></div>
+<div class="topbar"><div class="wrap"><span class="tb-dealer">Ağıllı ev qurğularının quraşdırılması, 3 il zəmanət və servis</span><a href="<?= tel() ?>"><?= ic('phone') . e(cfg('phone')) ?></a><a class="tb-mail" href="mailto:<?= e(cfg('email')) ?>"><?= ic('mail') . e(cfg('email')) ?></a></div></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="/images/logo-smart.webp" alt="smart systems" width="94" height="40"><span>smartsystem.az</span></a>
   <nav class="main" id="mainnav" aria-label="Əsas menyu">
@@ -66,13 +66,13 @@ function layout(string $path, string $title, string $desc, callable $body, array
 <?php if (empty($o['nocta'])) cta(); ?>
 <footer><div class="wrap">
  <div class="fgrid">
-  <div><a class="logo" href="/"><img src="/images/logo-smart.webp" alt="smart systems" width="94" height="40"><span>smartsystem.az</span></a><p>Ağıllı ev, bina idarəetmə və təhlükəsizlik sistemləri. ELSMART qurğularının satışı və quraşdırılması. 3 il zəmanət və servis.</p>
+  <div><a class="logo" href="/"><img src="/images/logo-smart.webp" alt="smart systems" width="94" height="40"><span>smartsystem.az</span></a><p>Ağıllı ev, bina idarəetmə və təhlükəsizlik sistemləri. Qurğuların satışı və quraşdırılması. 3 il zəmanət və servis.</p>
    <div class="soc"><?php foreach (['instagram'=>['ig','Instagram'],'facebook'=>['fb','Facebook'],'linkedin'=>['in','LinkedIn'],'tiktok'=>['tt','TikTok'],'youtube'=>['yt','YouTube']] as $k => [$i, $n]) if (cfg($k) !== ''): ?><a href="<?= e(cfg($k)) ?>" target="_blank" rel="noopener" aria-label="<?= $n ?>"><?= ic($i) ?></a><?php endif; ?></div></div>
   <div><h5>Xidmətlər</h5><ul><?php foreach (array_slice(array_values(array_filter(load('services'), fn($s) => in_array($s['slug'], ['agilli-ev-sistemi','bina-idareetme-sistemi','agilli-otel-sistemi','girise-nezaret-sistemi','plc-scada','su-idareetmesi']))), 0, 6) as $s): ?><li><a href="/xidmet/<?= e($s['slug']) ?>.html"><?= e($s['name']) ?></a></li><?php endforeach; ?><li><a href="/xidmetler.html">Bütün xidmətlər</a></li></ul></div>
   <div><h5>Məhsullar</h5><ul><?php foreach (load('categories') as $k): ?><li><a href="/mehsullar/<?= e($k['slug']) ?>.html"><?= e($k['name']) ?></a></li><?php endforeach; ?></ul></div>
   <div><h5>Əlaqə</h5><ul><li><?= e(cfg('address')) ?></li><li><a href="<?= tel() ?>"><?= e(cfg('phone')) ?></a></li><li><a href="mailto:<?= e(cfg('email')) ?>"><?= e(cfg('email')) ?></a></li><li><?= e(cfg('hours')) ?></li><li><a href="/haqqimizda.html">Haqqımızda</a></li><li><a href="/teqdimatlar.html">Təqdimatlar və kataloq</a></li><li><a href="/layihe-numunesi.html">Layihə nümunəsi</a></li><li><a href="/sertifikatlar.html">Sertifikatlar</a></li><li><a href="/bloq.html">Bloq</a></li></ul></div>
  </div>
- <div class="fbot"><span>© <?= date('Y') ?> smartsystem.az. Bütün hüquqlar qorunur.</span><span>ELSMART və ACCESSO adları müvafiq sahiblərinə məxsusdur.</span></div>
+ <div class="fbot"><span>© <?= date('Y') ?> smartsystem.az. Bütün hüquqlar qorunur.</span><span>Məhsul adları və əmtəə nişanları müvafiq sahiblərinə məxsusdur.</span></div>
 </div></footer>
 <a class="wa" href="<?= e(wa()) ?>" target="_blank" rel="noopener" aria-label="WhatsApp ilə yazın"><?= ic('wa') ?></a>
 <script src="/js/site.js?v=<?= $v ?>" defer></script>
@@ -113,10 +113,10 @@ function ext(string $u): string { return str_starts_with($u, 'https://') && !str
 function slider(): void {
     $b = array_values(array_filter(load('banners'), fn($x) => !empty($x['on']) && ($x['title'] ?? '') !== '')); if (!$b) return; $n = count($b); ?>
 <section class="hero sld" id="sld" aria-roledescription="karusel" aria-label="Əsas bannerlər"><div class="slides">
-<?php foreach ($b as $i => $x): $v = $x['vis'] ?? ''; ?><div class="sl v-<?= e($v) ?><?= $i ? '' : ' on' ?><?= mb_strtoupper($x['title']) === $x['title'] ? ' caps' : '' ?>" role="group" aria-roledescription="slayd" aria-label="<?= $i + 1 ?> / <?= $n ?>"<?= $i ? ' inert' : '' ?>>
+<?php foreach ($b as $i => $x): $v = $x['vis'] ?? ''; ?><div class="sl v-<?= e($v) ?><?= $i ? '' : ' on' ?><?= mb_strtoupper($x['title']) === $x['title'] ? ' caps' : '' ?><?= str_contains($x['text'] ?? '', "\n- ") ? ' has-ul' : '' ?>" role="group" aria-roledescription="slayd" aria-label="<?= $i + 1 ?> / <?= $n ?>"<?= $i ? ' inert' : '' ?>>
 <?php if ($v === 'photo' && ($x['img'] ?? '') !== ''): ?><img class="sl-bg" src="<?= e($x['img']) ?>" alt="" style="--px:<?= (int)($x['pos'] ?? 50) ?>%" <?= $i ? 'fetchpriority="low"' : 'fetchpriority="high"' ?> decoding="async"><?php endif; ?>
 <div class="wrap"><div class="sl-tx"><?= $i ? '<h2>' : '<h1>' ?><?= e($x['title']) ?><?= $i ? '</h2>' : '</h1>' ?>
-  <?php if (($x['text'] ?? '') !== ''): ?><?php foreach (preg_split('/\R+/u', $x['text']) as $ln): ?><p class="lead"><?= e($ln) ?></p><?php endforeach; ?><?php endif; ?>
+  <?php if (($x['text'] ?? '') !== ''): ?><?php $ul = false; foreach (preg_split('/\R+/u', trim($x['text'])) as $ln): $li = str_starts_with($ln, '- '); if ($li !== $ul) { echo $li ? '<ul class="sl-ul">' : '</ul>'; $ul = $li; } if ($li): ?><li><?= ic('ok') . e(substr($ln, 2)) ?></li><?php else: ?><p class="lead"><?= e($ln) ?></p><?php endif; endforeach; if ($ul) echo '</ul>'; ?><?php endif; ?>
   <div class="hero-actions"><?php if (($x['btn'] ?? '') !== '' && ($x['url'] ?? '') !== ''): ?><a class="btn btn-primary" href="<?= e($x['url']) ?>"<?= ext($x['url']) ?>><?= e($x['btn']) ?></a><?php endif; if (($x['btn2'] ?? '') !== '' && ($x['url2'] ?? '') !== ''): ?><a class="btn btn-ghost" href="<?= e($x['url2']) ?>"<?= ext($x['url2']) ?>><?= e($x['btn2']) ?></a><?php endif; ?></div></div>
 <?php if ($v === 'panel') sl_panel(); elseif ($v === 'products') sl_products(); elseif ($v === 'projects') sl_projects(); ?></div></div>
 <?php endforeach; ?></div>
@@ -135,7 +135,7 @@ function sl_products(): void { $l = load('products'); ?><div class="fan"><?php f
 function sl_projects(): void { ?><div class="mos"><?php foreach (array_slice(load('projects'), 0, 5) as $p) if (($p['img'] ?? '') !== ''): ?><a href="/gorulen-isler.html"><img src="<?= e($p['img']) ?>" alt="" loading="lazy"><span><?= e($p['name']) ?></span></a><?php endif; ?></div><?php }
 
 function page_home(): void {
-    layout('/', 'Ağıllı ev və bina idarəetmə sistemləri Bakıda | SmartSystem', 'Ağıllı ev, bina idarəetmə, girişə nəzarət və PLC SCADA sistemləri. ELSMART qurğularının satışı, quraşdırılması və servisi. Ölçü götürmə ödənişsizdir.', function () {
+    layout('/', 'Ağıllı ev və bina idarəetmə sistemləri Bakıda | SmartSystem', 'Ağıllı ev, bina idarəetmə, girişə nəzarət və PLC SCADA sistemləri. Qurğuların satışı, quraşdırılması və servisi. Ölçü götürmə ödənişsizdir.', function () {
         $svc = load('services'); $pr = load('projects'); ?>
 <?php slider(); ?>
 
@@ -143,23 +143,23 @@ function page_home(): void {
  <div class="grid g3"><?php foreach (['agilli-ev-sistemi','bina-idareetme-sistemi','agilli-otel-sistemi','girise-nezaret-sistemi','plc-scada','su-idareetmesi','yangin-siqnalizasiya-sistemi','iot-cihazlar','proqram-teminati'] as $sl) if ($s = by_slug($svc, $sl)) svc_card($s); ?></div>
  <p class="more"><a href="/xidmetler.html">Bütün xidmətlər (<?= count($svc) + 2 ?>) <?= ic('arr') ?></a></p></div></section>
 
-<section class="soft"><div class="wrap"><div class="sec-head split"><div><h2>ELSMART qurğuları</h2><p>Sensorlu açarlar, idarəetmə modulları, sensorlar və otel sistemləri. Satış, quraşdırma, 3 il zəmanət və servis.</p></div><a class="btn btn-line" href="/mehsullar.html">Kataloqa bax</a></div>
+<section class="soft"><div class="wrap"><div class="sec-head split"><div><h2>Ağıllı ev qurğuları</h2><p>Ağıllı ev modulları, sensorlu açarlar, sensorlar və otel sistemləri. Satış, quraşdırma, 3 il zəmanət və servis.</p></div><a class="btn btn-line" href="/mehsullar.html">Kataloqa bax</a></div>
  <div class="cats"><?php $ps = products_live(); foreach (load('categories') as $k): $n = count(array_filter($ps, fn($p) => $p['cat'] === $k['slug'])); $f = null; foreach ($ps as $p) if ($p['cat'] === $k['slug'] && $p['img'] !== '') { $f = $p; break; } ?><a class="cat" href="/mehsullar/<?= e($k['slug']) ?>.html"><span class="pic"><?= $f ? pimg($f) : art($k['art']) ?></span><b><?= e($k['name']) ?></b><i><?= $n ?> məhsul</i></a><?php endforeach; ?></div></div></section>
 
-<section><div class="wrap"><div class="sec-head split"><div><h2>Görülən işlər</h2><p>ELSMART sistemləri quraşdırılan dövlət obyektləri, yaşayış kompleksləri, restoran və showroomlar.</p></div><a class="btn btn-line" href="/gorulen-isler.html">Bütün layihələr</a></div>
+<section><div class="wrap"><div class="sec-head split"><div><h2>Görülən işlər</h2><p>Dövlət obyektləri, yaşayış kompleksləri, restoran və showroomlar.</p></div><a class="btn btn-line" href="/gorulen-isler.html">Bütün layihələr</a></div>
  </div>
  <div class="strip" data-strip tabindex="0" role="region" aria-label="Görülən işlərin şəkilləri"><div><?php foreach ($pr as $p) media($p); ?></div></div></section>
 
 <section class="soft"><div class="wrap two"><div><h2>İş necə gedir</h2><ol class="steps"><li><b>Obyektə baxış</b><span>Ölçü götürürük, mövcud kabel və avadanlığı yoxlayırıq. Ödənişsizdir.</span></li><li><b>Layihə və qiymət</b><span>Zonaların siyahısı, avadanlıq və yekun məbləğ yazılı şəkildə.</span></li><li><b>Quraşdırma</b><span>Montaj, proqramlaşdırma, sınaq və istifadəçi təlimi.</span></li><li><b>Servis</b><span>3 il zəmanət və servis xidməti.</span></li></ol></div>
  <div><h2>Tez-tez verilən suallar</h2><?php faq(home_faq()); ?></div></div></section>
 
-<section><div class="wrap"><div class="sec-head"><h2>Layihə nümunəsi və təqdimatlar</h2><p>Layihələrimizdən bir nümunə, SmartSystem və ELSMART təqdimatları, ELSMART kataloqu.</p></div><?php doc_cards(true); ?></div></section>
+<section><div class="wrap"><div class="sec-head"><h2>Layihə nümunəsi və təqdimatlar</h2><p>Layihələrimizdən bir nümunə, təqdimatlar və məhsul kataloqu.</p></div><?php doc_cards(true); ?></div></section>
 
 <?php if ($bp = array_slice(posts_live(), 0, 3)): ?><section class="soft"><div class="wrap"><div class="sec-head split"><div><h2>Bloq</h2><p>Sifarişdən əvvəl bilməli olduğunuz məsələlər.</p></div><a class="btn btn-line" href="/bloq.html">Bütün yazılar</a></div><div class="grid g3"><?php foreach ($bp as $p) post_card($p); ?></div></div></section><?php endif;
     }, ['ld' => [faq_ld(home_faq()), ['@context'=>'https://schema.org','@type'=>'WebSite','name'=>cfg('name'),'url'=>url('/')]]]);
 }
 function home_faq(): array { return [
- ['Zəmanət nə qədərdir?','3 il. Layihəni hazırlayırıq, ELSMART qurğularını quraşdırırıq və 3 il zəmanət, servis xidmətimizlə yanınızda oluruq.'],
+ ['Zəmanət nə qədərdir?','3 il. Layihəni hazırlayırıq, qurğuları quraşdırırıq və 3 il zəmanət, servis xidmətimizlə yanınızda oluruq.'],
  ['Ağıllı evin qiyməti nə qədərdir?','Qiymət idarə olunan zonaların sayından asılıdır: işıq xətti, pərdə, istilik zonası, sensor. Planı göndərin, zonaları sayıb yazılı təklif verək.'],
  ['Təmiri bitmiş mənzildə quraşdırmaq olar?','Bəli, simsiz Zigbee qurğuları ilə divarı sökmədən. Təmir gedirsə, kabelli sistemi əvvəlcədən planlaşdırmaq daha sərfəlidir.'],
  ['İnternet kəsiləndə sistem dayanır?','Divar açarları və lokal ssenarilər işləməyə davam edir. İnternet yalnız kənardan idarə üçün lazımdır.'],
@@ -203,14 +203,14 @@ function page_about(): void {
     layout('/haqqimizda.html', 'Haqqımızda: ELSMART qurğularının satışı və quraşdırılması | SmartSystem', 'SmartSystem ELSMART qurğularının satışını, quraşdırılmasını və servisini həyata keçirir: ağıllı ev, bina idarəetmə, otel və sənaye avtomatlaşdırması.', function () {
         phero('Haqqımızda', 'Ağıllı ev, bina idarəetmə və təhlükəsizlik sistemlərinin layihəsi, quraşdırılması və servisi.', [['Haqqımızda', '']]); ?>
 <section><div class="wrap two"><div class="prose"><h2>Biz kimik</h2><p>SmartSystem ağıllı ev və bina avtomatlaşdırması istiqamətində fəaliyyət göstərir. Məqsədimiz sizə rahat, təhlükəsiz, sığortalı, ekonomik və maraqlı həyat təqdim etməkdir.</p><p> Mənzillərdən başlamışıq, bu gün yaşayış kompleksləri, restoranlar, biznes mərkəzləri və dövlət obyektlərində işləyirik.</p><p>Hər layihə obyektə baxışla başlayır. Avadanlığı hazır şablona görə deyil, binanın planına və sahibinin istəyinə görə seçirik. Quraşdırmadan sonra 3 il zəmanət və servis xidmətimizlə yanınızdayıq.</p>
-<div class="dealer"><h3>SmartSystem və ELSMART</h3><p>SmartSystem olaraq <strong>ELSMART qurğularının satışını həyata keçiririk</strong>. ELSMART 2013-cü ildən ağıllı ev, PLC / SCADA, IoT və bina avtomatlaşdırması cihazları istehsal edən Azərbaycan brendidir. 100-dən çox adda məhsulu var, elektron dövrələrin (PCB) dizaynını, mikroçiplərin və mobil tətbiqlərin (iOS, Android) proqramını öz mühəndisləri hazırlayır.</p><p>Sizin üçün bunun mənası sadədir: cihazı, quraşdırmanı, proqramlaşdırmanı və servisi bir yerdən alırsınız.</p><div class="row"><a class="btn btn-primary" href="/mehsullar.html">ELSMART məhsulları</a><a class="btn btn-line" href="/teqdimatlar.html">Təqdimatlar və kataloq</a></div></div>
+<div class="dealer"><h3>SmartSystem və ELSMART</h3><p>SmartSystem olaraq <strong>ELSMART qurğularının satışını həyata keçiririk</strong>. ELSMART 2013-cü ildən ağıllı ev, PLC / SCADA, IoT və bina avtomatlaşdırması cihazları istehsal edən Azərbaycan brendidir. 100-dən çox adda məhsulu var, elektron dövrələrin (PCB) dizaynını, mikroçiplərin və mobil tətbiqlərin (iOS, Android) proqramını öz mühəndisləri hazırlayır.</p><p>"Görülən işlər" bölməsindəki obyektlərdə ELSMART sistemləri quraşdırılıb.</p><p>Sizin üçün bunun mənası sadədir: cihazı, quraşdırmanı, proqramlaşdırmanı və servisi bir yerdən alırsınız.</p><div class="row"><a class="btn btn-primary" href="/mehsullar.html">ELSMART məhsulları</a><a class="btn btn-line" href="/teqdimatlar.html">Təqdimatlar və kataloq</a></div></div>
 <h2>Ağıllı ev layihəsinə nələr daxildir</h2><ul class="check c2"><?php foreach (EV12 as $x): ?><li><?= ic('ok') . e($x) ?></li><?php endforeach; ?></ul></div>
 <div><h2>Nə edirik</h2><ul class="check"><?php foreach (['Ağıllı ev sistemləri','Bina avtomatlaşdırması (BMS)','Təhlükəsizlik və giriş nəzarəti','Audio-video interkom sistemləri','Multimedia sistemlərinin satışı və quraşdırılması','PLC və SCADA ilə sənaye avtomatlaşdırması','Proqram təminatı və inteqrasiya'] as $x): ?><li><?= ic('ok') . e($x) ?></li><?php endforeach; ?></ul><h2 class="mt">Necə işləyirik</h2><div class="feats one"><div><h3>Əvvəl plan, sonra qiymət</h3><p>Zonaları birlikdə sayırıq. Lazım olmayan funksiyanı siyahıdan çıxarırıq.</p></div><div><h3>Qiymət barədə açıq danışırıq</h3><p>Hansı hissənin nəyə görə bu qədər olduğunu izah edirik, ucuz alternativ varsa deyirik.</p></div><div><h3>Bildiyimizi öyrədirik</h3><p>Təslim edəndə sistemi sizə və ailənizə göstəririk.</p></div></div></div></div></section>
 <?php }, ['crumb' => [['Haqqımızda', '']]]);
 }
 function page_projects(): void {
     layout('/gorulen-isler.html', 'Görülən işlər: ağıllı ev və bina layihələri | SmartSystem', 'Heydər Əliyev Mərkəzi, Şuşa İcra Hakimiyyəti, DOST Mərkəzi, KOBİA, Sea Breeze və digər obyektlərdə görülən işlər.', function () {
-        phero('Görülən işlər', 'ELSMART sistemləri quraşdırılan dövlət obyektləri, yaşayış kompleksləri, restoran, otel və istehsalat.', [['Görülən işlər', '']]);
+        phero('Görülən işlər', 'Dövlət obyektləri, yaşayış kompleksləri, restoran, otel və istehsalat.', [['Görülən işlər', '']]);
         $pr = load('projects'); $cs = array_values(array_unique(array_column($pr, 'cat'))); ?>
 <section class="tight"><div class="wrap"><div class="filt" role="group" aria-label="Layihə növü"><button type="button" class="on" data-f="">Hamısı</button><?php foreach ($cs as $c): ?><button type="button" data-f="<?= e($c) ?>"><?= e($c) ?></button><?php endforeach; ?></div><div class="grid g3" id="prj"><?php foreach ($pr as $p) media($p); ?></div></div></section>
 <?php }, ['crumb' => [['Görülən işlər', '']]]);
@@ -221,7 +221,7 @@ const DOCS = [
  ['ELSMART təqdimatı', 'İstehsalat sahəsi, PLC / SCADA qurğuları, ağıllı otel, sayğac və su idarəetmə layihələri.', '/senedler/elsmart-teqdimat-2026.pdf', 'elsmart', 'PDF, 21 səhifə, 5,2 MB'],
  ['ELSMART kataloqu 2025', 'Sensorlu açarlar, termostatlar, aktuatorlar, sensorlar, qapı kilidləri və texniki göstəricilər.', '/senedler/elsmart-kataloq-2025.pdf', 'kataloq', 'PDF, 32 səhifə, 7,3 MB'],
 ];
-function doc_cards(bool $luks = false): void { ?><div class="docs<?= $luks ? ' d4' : '' ?>"><?php if ($luks): ?><a href="/layihe-numunesi.html"><span class="dp"><img src="/images/sened/luks-plan-s.webp" alt="Lüks Residence: ağıllı ev qurğularının planı" loading="lazy"></span><b>Lüks Residence</b><span>Layihələrimizdən bir nümunə. Layihələrimizi bu formada təqdim edirik.</span><i>Plan və kabel cədvəli</i></a><?php endif; foreach (DOCS as [$n, $d, $u, $i, $m]): ?><a href="<?= $u ?>" target="_blank" rel="noopener"><span class="dp"><img src="/images/sened/<?= $i ?>.webp" alt="<?= e($n) ?>" loading="lazy"></span><b><?= e($n) ?></b><span><?= e($d) ?></span><i><?= e($m) ?></i></a><?php endforeach; ?></div><?php }
+function doc_cards(bool $luks = false): void { ?><div class="docs<?= $luks ? ' d4' : '' ?>"><?php if ($luks): ?><a href="/layihe-numunesi.html"><span class="dp"><img src="/images/sened/luks-plan-s.webp" alt="Lüks Residence: ağıllı ev qurğularının planı" loading="lazy"></span><b>Lüks Residence</b><span>Layihələrimizdən bir nümunə. Layihələrimizi bu formada təqdim edirik.</span><i>Plan və kabel cədvəli</i></a><?php endif; foreach (DOCS as [$n, $d, $u, $i, $m]): if ($luks) $n = ['elsmart' => 'İstehsalat təqdimatı', 'kataloq' => 'Məhsul kataloqu 2025'][$i] ?? $n; ?><a href="<?= $u ?>" target="_blank" rel="noopener"><span class="dp"><img src="/images/sened/<?= $i ?>.webp" alt="<?= e($n) ?>" loading="lazy"></span><b><?= e($n) ?></b><span><?= e($d) ?></span><i><?= e($m) ?></i></a><?php endforeach; ?></div><?php }
 function page_docs(): void {
     layout('/teqdimatlar.html', 'Təqdimatlar və ELSMART kataloqu (PDF) | SmartSystem', 'SmartSystem təqdimatı, ELSMART təqdimatı və ELSMART kataloqu 2025: PDF sənədləri açın və ya yükləyin.', function () {
         phero('Təqdimatlar və kataloq', 'SmartSystem və ELSMART haqqında sənədlər. Açın, baxın və ya yükləyin.', [['Haqqımızda', '/haqqimizda.html'], ['Təqdimatlar və kataloq', '']]); ?>
@@ -245,9 +245,9 @@ function page_certs(): void {
     }, ['crumb' => [['Haqqımızda', '/haqqimizda.html'], ['Sertifikatlar', '']]]);
 }
 function page_products(): void {
-    layout('/mehsullar.html', 'ELSMART məhsulları: sensorlu açar, sensor, modul | SmartSystem', 'ELSMART kataloqu: sensorlu elektrik açarları, ağıllı ev modulları, sensorlar, otel açarları və kilidləri, PLC SCADA avadanlığı.', function () {
+    layout('/mehsullar.html', 'Ağıllı ev məhsulları: server, modul, sensor, açar | SmartSystem', 'Məhsul kataloqu: ağıllı ev modulları, sensorlu elektrik açarları, sensorlar, otel açarları və kilidləri, PLC SCADA avadanlığı.', function () {
         $ps = products_live();
-        phero('Məhsullar', 'ELSMART qurğuları və təhlükəsizlik avadanlığı. Qiymət sayına və konfiqurasiyaya görə verilir.', [['Məhsullar', '']], '<div class="search"><input type="search" id="q" placeholder="Ad və ya model: termostat, EL1-SA-12M" aria-label="Məhsul axtarışı"></div>'); ?>
+        phero('Məhsullar', 'Ağıllı ev qurğuları və təhlükəsizlik avadanlığı. Qiymət sayına və konfiqurasiyaya görə verilir.', [['Məhsullar', '']], '<div class="search"><input type="search" id="q" placeholder="Ad və ya model: termostat, EL1-SA-12M" aria-label="Məhsul axtarışı"></div>'); ?>
 <section class="tight"><div class="wrap"><p id="qn" class="note c" hidden>Heç nə tapılmadı. Modeli WhatsApp-a yazın, dəqiqləşdirək.</p><?php foreach (load('categories') as $k): $l = array_filter($ps, fn($p) => $p['cat'] === $k['slug']); if (!$l) continue; ?><div class="cblock"><div class="sec-head split"><div><h2><?= e($k['name']) ?></h2><p><?= e($k['desc']) ?></p></div><a href="/mehsullar/<?= e($k['slug']) ?>.html">Bölməyə keç <?= ic('arr') ?></a></div><div class="pgrid"><?php foreach ($l as $p) prod_card($p); ?></div></div><?php endforeach; ?></div></section>
 <?php }, ['crumb' => [['Məhsullar', '']]]);
 }

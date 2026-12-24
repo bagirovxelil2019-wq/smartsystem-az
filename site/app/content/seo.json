@@ -1,7 +1,7 @@
 {
  "/": {
   "t": "Ağıllı ev və bina idarəetmə sistemləri, Bakı | SmartSystem",
-  "d": "Evinizin işıq, su, qaz, pərdə, istilik və kondisionerinin idarəsi vahid sistemdə. ELSMART qurğuları, 3 il zəmanət və servis, ödənişsiz baxış.",
+  "d": "Evinizin işıq, su, qaz, pərdə, istilik və kondisionerinin idarəsi vahid sistemdə. Layihə, quraşdırma, 3 il zəmanət və servis, ödənişsiz baxış.",
   "n": 0
  },
  "/xidmetler.html": {
@@ -26,12 +26,12 @@
  },
  "/mehsullar.html": {
   "t": "Ağıllı ev məhsulları: sensorlu açar, sensor, modul | Bakı",
-  "d": "ELSMART kataloqu: sensorlu elektrik açarları, hərəkət, su və qaz sensorları, aktuatorlar, otel kilidləri. Satış, quraşdırma və zəmanət Bakıda.",
+  "d": "Məhsul kataloqu: mərkəzi server, aktuatorlar, sensorlu elektrik açarları, hərəkət, su və qaz sensorları, otel kilidləri. Satış, quraşdırma və zəmanət Bakıda.",
   "n": 0
  },
  "/gorulen-isler.html": {
   "t": "Görülən işlər: ağıllı bina və ev layihələri | SmartSystem",
-  "d": "ELSMART sistemləri quraşdırılan obyektlər: Heydər Əliyev Mərkəzi, Şuşa İcra Hakimiyyəti, DOST Mərkəzi, KOBİA, Sea Breeze, Port Baku və digərləri.",
+  "d": "Ağıllı ev və bina sistemləri quraşdırılan obyektlər: Heydər Əliyev Mərkəzi, Şuşa İcra Hakimiyyəti, DOST Mərkəzi, KOBİA, Sea Breeze, Port Baku və digərləri.",
   "n": 0
  },
  "/haqqimizda.html": {
@@ -155,7 +155,7 @@
   "n": 0
  },
  "/mehsullar/idareetme-modullari.html": {
-  "t": "Ağıllı ev modulları: aktuator, dimmer, server | ELSMART",
+  "t": "Ağıllı ev modulları: aktuator, dimmer, server | SmartSystem",
   "d": "Kommutasiya, pərdə və universal aktuatorlar, LED dimmer, termostat, mərkəzi server və qida blokları. Texniki göstəricilər və qiymət sorğusu.",
   "n": 0
  },

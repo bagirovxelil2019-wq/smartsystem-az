@@ -2,7 +2,7 @@
  {
   "tab": "Ağıllı ev",
   "title": "AĞILLI EV VƏ BİNA İDARƏETMƏ SİSTEMLƏRİ",
-  "text": "Evinizin işıq, su, qaz, pərdə, istilik, kondisioner və digər elektron əşyalarının idarə olunması vahid bir sistemdə.\nLayihəni hazırlayaraq ELSMART qurğularını quraşdırırıq. 3 il zəmanət və servis xidmətimizlə yanınızdayıq.",
+  "text": "Evinizin işıq, su, qaz, pərdə, istilik, kondisioner və digər elektron əşyalarının idarə olunması vahid bir sistemdə.\nLayihəni hazırlayaraq qurğuları quraşdırırıq. 3 il zəmanət və servis xidmətimizlə yanınızdayıq.",
   "btn": "Ödənişsiz baxış sifariş et",
   "url": "/elaqe.html",
   "btn2": "Layihələrə bax",
@@ -14,9 +14,9 @@
  },
  {
   "tab": "Canlı demo",
-  "title": "Ağıllı villanı indi özünüz idarə edin",
-  "text": "Evdən çıxın və uzaqdan baxın: işıq, kondisioner, televizor sönür, pərdələr bağlanır. Qaz xətti, mühafizə və oğru rejimi də var.",
-  "btn": "Demonu aç",
+  "title": "Siz evdən çıxın, eviniz özü-özünü idarə etsin!",
+  "text": "Evdən çıxarkən sadəcə “Mən evdən çıxıram” deməyiniz kifayətdir. Ağıllı ev sisteminiz avtomatik işə düşür:\n- İşıqlar, televizor və kondisionerlər sönür.\n- İstilik sistemi təyin etdiyiniz rejimə keçir.\n- Pərdələr bağlanır, qapılar kilidlənir.\n- Su və qaz xətləri üçün nəzərdə tutulmuş qoruma ssenariləri aktivləşir.\n- Mühafizə və təhlükəsizlik sistemi işə düşür.\nRahatlıq, enerji qənaəti və təhlükəsizlik – bir sözünüzlə, vahid sistemdə!",
+  "btn": "Canlı demoda sınayın",
   "url": "https://smartsystem-smarthome.vercel.app/",
   "btn2": "",
   "url2": "",
@@ -28,7 +28,7 @@
  {
   "tab": "Qurğular",
   "title": "Sensorlu açardan mərkəzi serverə qədər",
-  "text": "ELSMART açarları, sensorları, modulları və otel kilidləri. Məhsulu seçin, səbətə atın, qiymət təklifini alın.",
+  "text": "Ağıllı ev modulları, sensorlar, sensorlu açarlar və otel kilidləri. Məhsulu seçin, səbətə atın, qiymət təklifini alın.",
   "btn": "Kataloqa bax",
   "url": "/mehsullar.html",
   "btn2": "",
@@ -41,7 +41,7 @@
  {
   "tab": "Layihələr",
   "title": "Heydər Əliyev Mərkəzindən bağ evinə qədər",
-  "text": "ELSMART sistemləri quraşdırılan dövlət obyektləri, yaşayış kompleksləri, otellər və villalar.",
+  "text": "Dövlət obyektləri, yaşayış kompleksləri, otellər və villalar.",
   "btn": "Görülən işlər",
   "url": "/gorulen-isler.html",
   "btn2": "Qiymət al",
