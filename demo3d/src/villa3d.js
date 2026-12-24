@@ -601,7 +601,7 @@ const FLOWTX=[['i-bulb','İşıqlar, televizor və kondisionerlər sönür.'],['
 const FLOW={on:false},flEl=document.createElement('div');flEl.className='flow3';flEl.id='flow3';flEl.setAttribute('role','status');
 flEl.innerHTML=`<div class="fl-h"><b>“Mən evdən çıxıram”</b><button type="button" aria-label="Bağla">${ico('i-x')}</button></div><ul>${FLOWTX.map(([i,x])=>`<li><i>${ico(i)}</i><span>${x}</span></li>`).join('')}</ul><div class="fl-e"><p>Rahatlıq, enerji qənaəti və təhlükəsizlik – bir sözünüzlə, vahid sistemdə!</p><div><button type="button" data-f="thief">Oğru gəlsə?</button><button type="button" data-f="home">Evə qayıdıram</button></div></div>`;
 wrap.appendChild(flEl);
-{const mq=matchMedia('(max-width:820px)'),pl=()=>{if(mq.matches)wrap.after(flEl);else wrap.appendChild(flEl)};if(mq.addEventListener)mq.addEventListener('change',pl);pl()}
+{const mq=matchMedia('(max-width:1040px)'),pl=()=>{if(mq.matches)wrap.after(flEl);else wrap.appendChild(flEl)};if(mq.addEventListener)mq.addEventListener('change',pl);pl()}
 function flowHide(){FLOW.on=false;flEl.classList.remove('on','fin');wrap.classList.remove('flowing')}
 function flowStep(n){Q('li',flEl).forEach((l,i)=>{l.classList.toggle('do',i===n);l.classList.toggle('ok',i<n)})}
 flEl.querySelector('.fl-h button').onclick=flowHide;
@@ -942,7 +942,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(DTC,(now-last
  else if(orbitOn){const sp=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));sp.theta+=dt*.17;camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sp))}
  else if(now-lastInt>9000&&viewName==='umumi'){if(!drift){const o=camera.position.clone().sub(controls.target);drift={s:new THREE.Spherical().setFromVector3(o),ph:0}}drift.ph+=dt*.09;const sp=drift.s.clone();sp.theta+=Math.sin(drift.ph)*.32;camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sp))}
  controls.update();
- {const o=ap('voff',FLOW.on&&W>820?Math.min(190,W*.15):0,3,dt);if(o>.5)camera.setViewOffset(W,H,-o,0,W,H);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
+ {const o=ap('voff',FLOW.on&&innerWidth>1040?Math.min(190,W*.15):0,3,dt);if(o>.5)camera.setViewOffset(W,H,-o,0,W,H);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
  // rooms
  for(const k in ROOM){const r=ROOM[k],v=ap('L'+k,S.L[k],5,dt);r.l.intensity=v*r.I*.8;r.m.emissiveIntensity=v*(k==='living'?3.4:3)}
  monitor.emissiveIntensity=A.Loffice*2.2;M.frost.emissiveIntensity=A.Lbath*.55*(.35+.65*night);
