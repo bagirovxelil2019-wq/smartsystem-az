@@ -94,3 +94,7 @@ footer{background:var(--navy);color:#a7b9da;padding:56px 0 0;font-size:15px}.fgr
 @media(max-width:600px){.docs,.docs.d4{grid-template-columns:1fr}.logo img{width:80px}.logo{gap:9px;font-size:18px}.sl.caps h1{font-size:26px!important}.hero .lead+.lead{margin-top:-8px}}
 .check.c2{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.dealer .row{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:600px){.check.c2{grid-template-columns:1fr}}
+/* v13: bannerlərin hamısı foto */
+.sl-bg{object-position:var(--px,50%) 45%!important}
+.sld .v-photo .wrap{grid-template-columns:minmax(0,1fr)}.sld .v-photo .sl-tx{max-width:620px}
+@media(max-width:860px){.v-photo>.wrap{padding-bottom:300px!important}.sl-bg{height:270px!important}.v-photo::before{background:linear-gradient(0deg,rgba(7,13,32,.15) 0,rgba(7,13,32,0) 200px,#070d20 271px,#070d20 100%)!important}}

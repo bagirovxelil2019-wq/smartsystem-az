@@ -22,7 +22,7 @@ function layout(string $path, string $title, string $desc, callable $body, array
     header('Content-Type: text/html; charset=utf-8'); header('Cache-Control: no-cache');
     /* köhnə statik saytı yaddaşında saxlayan brauzerlər yenisini görsün deyə bir dəfəlik (yanvarın ortasına kimi) */
     if (!isset($_COOKIE['ss_c']) && time() < 1800000000 && !headers_sent()) { header('Clear-Site-Data: "cache"'); setcookie('ss_c', '1', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'secure' => true, 'httponly' => true]); }
-    $v = '12';
+    $v = '13';
     ?><!DOCTYPE html>
 <html lang="az">
 <head><meta charset="utf-8">
@@ -114,7 +114,7 @@ function slider(): void {
     $b = array_values(array_filter(load('banners'), fn($x) => !empty($x['on']) && ($x['title'] ?? '') !== '')); if (!$b) return; $n = count($b); ?>
 <section class="hero sld" id="sld" aria-roledescription="karusel" aria-label="Əsas bannerlər"><div class="slides">
 <?php foreach ($b as $i => $x): $v = $x['vis'] ?? ''; ?><div class="sl v-<?= e($v) ?><?= $i ? '' : ' on' ?><?= mb_strtoupper($x['title']) === $x['title'] ? ' caps' : '' ?>" role="group" aria-roledescription="slayd" aria-label="<?= $i + 1 ?> / <?= $n ?>"<?= $i ? ' inert' : '' ?>>
-<?php if ($v === 'photo' && ($x['img'] ?? '') !== ''): ?><img class="sl-bg" src="<?= e($x['img']) ?>" alt="" <?= $i ? 'fetchpriority="low"' : 'fetchpriority="high"' ?> decoding="async"><?php endif; ?>
+<?php if ($v === 'photo' && ($x['img'] ?? '') !== ''): ?><img class="sl-bg" src="<?= e($x['img']) ?>" alt="" style="--px:<?= (int)($x['pos'] ?? 50) ?>%" <?= $i ? 'fetchpriority="low"' : 'fetchpriority="high"' ?> decoding="async"><?php endif; ?>
 <div class="wrap"><div class="sl-tx"><?= $i ? '<h2>' : '<h1>' ?><?= e($x['title']) ?><?= $i ? '</h2>' : '</h1>' ?>
   <?php if (($x['text'] ?? '') !== ''): ?><?php foreach (preg_split('/\R+/u', $x['text']) as $ln): ?><p class="lead"><?= e($ln) ?></p><?php endforeach; ?><?php endif; ?>
   <div class="hero-actions"><?php if (($x['btn'] ?? '') !== '' && ($x['url'] ?? '') !== ''): ?><a class="btn btn-primary" href="<?= e($x['url']) ?>"<?= ext($x['url']) ?>><?= e($x['btn']) ?></a><?php endif; if (($x['btn2'] ?? '') !== '' && ($x['url2'] ?? '') !== ''): ?><a class="btn btn-ghost" href="<?= e($x['url2']) ?>"<?= ext($x['url2']) ?>><?= e($x['btn2']) ?></a><?php endif; ?></div></div>

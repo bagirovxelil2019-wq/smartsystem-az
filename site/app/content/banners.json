@@ -7,9 +7,10 @@
   "url": "/elaqe.html",
   "btn2": "Layihələrə bax",
   "url2": "/gorulen-isler.html",
-  "vis": "panel",
-  "img": "",
-  "on": 1
+  "vis": "photo",
+  "img": "/images/banner-ev.webp",
+  "on": 1,
+  "pos": 78
  },
  {
   "tab": "Canlı demo",
@@ -20,8 +21,9 @@
   "btn2": "",
   "url2": "",
   "vis": "photo",
-  "img": "/images/banner-villa-3.webp",
-  "on": 1
+  "img": "/images/banner-otaq.webp",
+  "on": 1,
+  "pos": 35
  },
  {
   "tab": "Qurğular",
@@ -31,9 +33,10 @@
   "url": "/mehsullar.html",
   "btn2": "",
   "url2": "",
-  "vis": "products",
-  "img": "",
-  "on": 1
+  "vis": "photo",
+  "img": "/images/banner-qurgu.webp",
+  "on": 1,
+  "pos": 100
  },
  {
   "tab": "Layihələr",
@@ -43,8 +46,9 @@
   "url": "/gorulen-isler.html",
   "btn2": "Qiymət al",
   "url2": "/elaqe.html",
-  "vis": "projects",
-  "img": "",
-  "on": 1
+  "vis": "photo",
+  "img": "/images/banner-merkez.webp",
+  "on": 1,
+  "pos": 72
  }
 ]
